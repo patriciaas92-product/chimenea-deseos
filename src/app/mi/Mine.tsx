@@ -77,6 +77,17 @@ export function Mine() {
     } catch {}
   };
 
+  const salir = () => {
+    try {
+      localStorage.removeItem(KEY);
+    } catch {}
+    window.history.replaceState(null, '', '/mi');
+    setCh(null);
+    setCode('');
+    setError('');
+    setState('login');
+  };
+
   const pick = (s: Sobre) => {
     if (!ch?.open) return;
     markRead(s);
@@ -152,6 +163,7 @@ export function Mine() {
             {n > 0 && <p className="help">{t('de', { list: ch.sobres.map((s) => s.from_name).join(', ') })}</p>}
             <span className="label">{t('masSobres')}</span>
             <Share link={link} slug={ch.slug} />
+            <button type="button" className="link-btn" style={{ marginTop: 24 }} onClick={salir}>{t('salir')}</button>
             <Footer />
           </div>
         ) : (
@@ -178,6 +190,7 @@ export function Mine() {
                 )}
               </>
             )}
+            <button type="button" className="link-btn" style={{ marginTop: 24 }} onClick={salir}>{t('salir')}</button>
             <Footer />
           </div>
         )}
