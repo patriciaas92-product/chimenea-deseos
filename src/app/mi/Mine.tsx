@@ -201,7 +201,7 @@ export function Mine() {
                 </button>
               ))}
             </div>
-            <button type="button" className="link-btn" style={{ marginTop: 24 }} onClick={salir}>{t('salir')}</button>
+            <div style={{ marginTop: 28, paddingTop: 16, borderTop: '1px solid var(--line)' }}><button type="button" className="link-btn" onClick={salir}>{t('salir')}</button></div>
             <Footer />
           </div>
         ) : (
@@ -232,12 +232,12 @@ export function Mine() {
                     <p className="help">{t('pdfNota')}</p>
                   </>
                 ) : (
-                  <button type="button" className="link-btn" style={{ marginTop: 18 }} onClick={descargarPdf} disabled={pdfBusy}>{pdfBusy ? t('pdfCreando') : t('pdfPeque')}</button>
+                  <div style={{ marginTop: 18 }}><button type="button" className="link-btn" onClick={descargarPdf} disabled={pdfBusy}>{pdfBusy ? t('pdfCreando') : t('pdfPeque')}</button></div>
                 )}
                 {pdfErr && <p className="error" role="alert">{t('pdfError')}</p>}
               </>
             )}
-            <button type="button" className="link-btn" style={{ marginTop: 24 }} onClick={salir}>{t('salir')}</button>
+            <div style={{ marginTop: 28, paddingTop: 16, borderTop: '1px solid var(--line)' }}><button type="button" className="link-btn" onClick={salir}>{t('salir')}</button></div>
             <Footer />
           </div>
         )}
