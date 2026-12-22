@@ -86,6 +86,27 @@ export function Mine() {
     if (!r?.ok) setCh((c) => (c ? { ...c, wall: prev } : c));
   };
 
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfErr, setPdfErr] = useState(false);
+  const descargarPdf = async () => {
+    setPdfBusy(true);
+    setPdfErr(false);
+    try {
+      const r = await fetch('/api/pdf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, lang }) });
+      if (!r.ok) throw new Error();
+      const blob = await r.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = t('pdfArchivo');
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } catch {
+      setPdfErr(true);
+    } finally {
+      setPdfBusy(false);
+    }
+  };
+
   const salir = () => {
     try {
       localStorage.removeItem(KEY);
@@ -205,6 +226,15 @@ export function Mine() {
                     </ul>
                   </>
                 )}
+                {readCount === n ? (
+                  <>
+                    <button type="button" className="btn block" style={{ marginTop: 26 }} onClick={descargarPdf} disabled={pdfBusy}>{pdfBusy ? t('pdfCreando') : t('pdf')}</button>
+                    <p className="help">{t('pdfNota')}</p>
+                  </>
+                ) : (
+                  <button type="button" className="link-btn" style={{ marginTop: 18 }} onClick={descargarPdf} disabled={pdfBusy}>{pdfBusy ? t('pdfCreando') : t('pdfPeque')}</button>
+                )}
+                {pdfErr && <p className="error" role="alert">{t('pdfError')}</p>}
               </>
             )}
             <button type="button" className="link-btn" style={{ marginTop: 24 }} onClick={salir}>{t('salir')}</button>
