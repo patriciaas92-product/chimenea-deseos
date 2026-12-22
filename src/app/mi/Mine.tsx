@@ -7,7 +7,7 @@ import { Envelope } from '@/components/Envelope';
 import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
 import { Titulo, useLang } from '@/components/Lang';
-import { WALLS, type Chimenea, type Sobre, type Wall } from '@/lib/catalogo';
+import { MAX_SOBRES, WALLS, type Chimenea, type Sobre, type Wall } from '@/lib/catalogo';
 import type { Key } from '@/lib/i18n';
 
 const KEY = 'chimenea-code';
@@ -40,7 +40,7 @@ export function Mine() {
   const load = useCallback(async (c: string, silent = false) => {
     const res = await fetch('/api/mi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: c }) }).catch(() => null);
     if (!res || !res.ok) {
-      if (!silent) setError('codigo');
+      if (!silent) setError(res?.status === 429 ? 'limite' : 'codigo');
       setState('login');
       return;
     }
@@ -137,7 +137,7 @@ export function Mine() {
           <form onSubmit={(e) => { e.preventDefault(); load(code.trim().toUpperCase()); }}>
             <label className="label" htmlFor="code">{t('tuCodigo')}</label>
             <input id="code" className="input" value={code} onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 9))} placeholder="ABCD-2345" autoComplete="off" style={{ font: '600 22px var(--display)', letterSpacing: '.12em', color: 'var(--gold-2)' }} />
-            {error && <p className="error" role="alert">{t('errCodigo')}</p>}
+            {error && <p className="error" role="alert">{error === 'limite' ? t('errLimite') : t('errCodigo')}</p>}
             <button type="submit" className="btn block" style={{ marginTop: 22 }}>{t('entrar')}</button>
           </form>
           <div style={{ marginTop: 28, paddingTop: 20, borderTop: '1px solid rgba(201,162,74,0.25)' }}>
@@ -190,7 +190,7 @@ export function Mine() {
             <div className="kicker">{t('tuChimenea')}</div>
             <h1 className="h1">{n === 0 ? t('sinSobres') : n >= 12 ? t('uvasN', { n }) : t('nDe12', { n })}</h1>
             <div className="grapes" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} className={`grape ${i < n ? 'on' : ''}`} />)}</div>
-            {n > 12 && <p className="help">{t('enCesta')}</p>}
+            {n > 12 && <p className="help">{n >= MAX_SOBRES ? t('llenaMia') : t('enCesta')}</p>}
             <p className="lead" style={{ marginTop: 18 }}>{t('seAbrenEn')} <strong style={{ color: 'var(--gold-2)' }}>{cd?.text}</strong>{t('seAbrenCuando')}</p>
             {n > 0 && <p className="help">{t('de', { list: ch.sobres.map((s) => s.from_name).join(', ') })}</p>}
             <span className="label">{t('masSobres')}</span>

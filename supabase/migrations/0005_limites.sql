@@ -22,7 +22,7 @@ begin
   select * into v_c from chimeneas where slug = p_slug for update;
   if not found then raise exception 'no_existe'; end if;
   if now() >= coalesce(v_c.unlock_override, unlock_at(v_c.tz)) then raise exception 'cerrada'; end if;
-  if (select count(*) from sobres where chimenea_id = v_c.id) >= 200 then raise exception 'llena'; end if;
+  if (select count(*) from sobres where chimenea_id = v_c.id) >= 25 then raise exception 'llena'; end if;
   insert into sobres (chimenea_id, from_name, msg, size, shape, color, finish, seal, seal_color)
   values (v_c.id, trim(p_from), trim(p_msg), p_size, p_shape, p_color, p_finish, p_seal, p_seal_color)
   returning id into v_id;

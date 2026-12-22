@@ -7,7 +7,7 @@ import { Envelope } from '@/components/Envelope';
 import { Footer } from '@/components/Footer';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
-import { COLORS, SEAL_COLORS, SIZES, SHAPES, FINISHES, SEALS, MAX_MSG, MAX_NAME, type Chimenea, type Sobre, type ColorId, type SealColorId } from '@/lib/catalogo';
+import { COLORS, SEAL_COLORS, SIZES, SHAPES, FINISHES, SEALS, MAX_MSG, MAX_NAME, MAX_SOBRES, type Chimenea, type Sobre, type ColorId, type SealColorId } from '@/lib/catalogo';
 
 type Look = Pick<Sobre, 'size' | 'shape' | 'color' | 'finish' | 'seal' | 'seal_color'>;
 
@@ -49,7 +49,7 @@ export function Visit() {
     setBusy(false);
     if (!res || !res.ok) {
       const code = res ? (await res.json().catch(() => ({}))).error : '';
-      setError(code === 'cerrada' ? t('errCerrada') : t('errSobre'));
+      setError(code === 'cerrada' ? t('errCerrada') : code === 'llena' ? t('errLlena') : res?.status === 429 ? t('errLimite') : t('errSobre'));
       return;
     }
     const { id } = await res.json();
@@ -79,6 +79,13 @@ export function Visit() {
       <div className="panel">
         {!ch ? (
           <p className="lead">{t('encendiendo')}</p>
+        ) : !ch.open && n >= MAX_SOBRES && !sent ? (
+          <div>
+            <h1 className="h1">{t('llenaTitulo')}</h1>
+            <p className="lead">{t('llenaLead', { name: ch.owner_name })}</p>
+            <Link className="btn block" href="/" style={{ marginTop: 22 }}>{t('crearMia')}</Link>
+            <Footer />
+          </div>
         ) : ch.open ? (
           <div>
             <h1 className="h1">{t('yaAbiertaTitulo')}</h1>
