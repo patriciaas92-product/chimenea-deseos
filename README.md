@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La chimenea de deseos 2027
 
-## Getting Started
+Web para que tus amigos te dejen deseos en sobres que se abren el 1 de enero de 2027 a las 00:00 (en tu zona horaria).
 
-First, run the development server:
+- **Next.js** (App Router) en **Vercel**.
+- **Supabase** (Postgres) para chimeneas y sobres. Todo pasa por funciones de la base de datos (`supabase/migrations`), que impiden leer los deseos antes de la apertura.
+- **Resend** para el correo con el código.
+
+## Variables de entorno
+
+| Variable | Para qué |
+| --- | --- |
+| `SUPABASE_URL` | URL del proyecto de Supabase |
+| `SUPABASE_PUBLISHABLE_KEY` | Clave publicable (solo permite llamar a las funciones) |
+| `RECOVERY_SECRET` | Secreto para recuperar el código por correo. Su huella SHA-256 va en `app_config.recovery_secret_sha256` |
+| `RESEND_API_KEY` | Clave de Resend. Sin ella no se envían correos |
+| `EMAIL_FROM` | Remitente, p. ej. `La chimenea de deseos <hola@tudominio.com>` (dominio verificado en Resend) |
+| `SITE_URL` | URL pública, p. ej. `https://chimenea-deseos.vercel.app` |
+| `NEXT_PUBLIC_COFFEE_URL` | Opcional: enlace de Buy Me a Coffee |
+
+## Probar la apertura antes de tiempo
+
+`update chimeneas set unlock_override = now() where slug = '...';` abre solo esa chimenea.
+
+## Desarrollo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

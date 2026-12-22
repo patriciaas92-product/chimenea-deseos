@@ -1,0 +1,44 @@
+import 'server-only';
+import { createClient } from '@supabase/supabase-js';
+import { randomInt } from 'node:crypto';
+
+// La clave publicable solo permite llamar a las funciones de la base de datos,
+// que son las que hacen cumplir las reglas (ver supabase/migrations).
+export function db() {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) throw new Error('Faltan SUPABASE_URL o SUPABASE_PUBLISHABLE_KEY');
+  return createClient(url, key, { auth: { persistSession: false } });
+}
+
+// Sin letras ni números que se confundan (0/O, 1/I/L).
+const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const pick = (n: number) => Array.from({ length: n }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
+
+/** Código privado tipo «VELA-48QT»: 8 caracteres aleatorios (~40 bits). */
+export function nuevoCodigo() {
+  return `${pick(4)}-${pick(4)}`;
+}
+
+export function nuevoSlug(name: string) {
+  const base = name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 20) || 'chimenea';
+  return `${base}-${pick(4).toLowerCase()}`;
+}
+
+export function siteUrl(req?: Request) {
+  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '');
+  if (req) return new URL(req.url).origin;
+  return 'http://localhost:3000';
+}
+
+export const validEmail = (s: unknown): s is string =>
+  typeof s === 'string' && s.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.trim());
+
+export const cleanText = (s: unknown, max: number) =>
+  typeof s === 'string' ? s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max) : '';
