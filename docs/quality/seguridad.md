@@ -69,3 +69,12 @@ Hay un control **Alto en FALLA** (S4.5, sin limitación de peticiones) y dos **M
 9. **(Baja · S5.6) Carrera en el límite de 200.** En `dejar_sobre`, `select … from chimeneas where slug = p_slug for update` antes de contar.
 10. **(Baja · S5.4) Fuentes.** Servir la fuente del PDF/imagen localmente para no enviar nombres de usuarios a Google Fonts.
 11. **(Desviación) Entornos.** Cuando sea posible, crear un Supabase de desarrollo y apuntar Preview/Development a él; quitar `RECOVERY_SECRET` de Preview.
+
+## Actualización 22/12/2026, 15:30 (tras los arreglos)
+- Límite de intentos (control ALTA): **corregido**. Tabla `limites` y función `limite()` en Supabase; 30 intentos de código cada 10 min por IP, 10 chimeneas por hora por IP y 5 al día por correo, 30 sobres por hora por IP, 5 recuperaciones por hora por IP y 3 al día por correo. Probado: el intento 31 devuelve 429.
+- Máximo de sobres: 25 por chimenea (decisión de Patricia), con bloqueo `for update` para que no se salte con envíos simultáneos.
+- Cabeceras: **corregido** (CSP frame-ancestors, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy), comprobado en producción.
+- Código en la URL: **corregido** (se borra de la barra al cargar /mi).
+- Recuperar: responde al momento y hace el trabajo después; ya no delata por tiempos.
+- Validación de colores con `Object.hasOwn`: **corregido**.
+- Pendiente: dominio verificado en Resend + EMAIL_FROM; borrar chimeneas de prueba; recuperación en dos pasos y antispam al crear (propuestas).
