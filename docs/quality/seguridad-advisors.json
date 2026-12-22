@@ -1,0 +1,29 @@
+{
+  "proyecto": "hivltfqgffrzdgekoqlr",
+  "fecha": "2026-12-22T13:17:04Z",
+  "tipo": "security",
+  "lints": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 3,
+      "findings": ["public.app_config", "public.chimeneas", "public.sobres"],
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "level": "WARN",
+      "count": 7,
+      "findings": [
+        "public.abrir_chimenea(p_code text)",
+        "public.cambiar_pared(p_code text, p_wall text)",
+        "public.chimeneas_de_correo(p_email text, p_secret text)",
+        "public.crear_chimenea(p_slug, p_name, p_wall, p_email, p_code, p_tz, p_news, p_lang)",
+        "public.dejar_sobre(p_slug, p_from, p_msg, p_size, p_shape, p_color, p_finish, p_seal, p_seal_color)",
+        "public.nuevo_codigo(p_slug text, p_code text, p_secret text)",
+        "public.ver_chimenea(p_slug text)"
+      ],
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    }
+  ]
+}

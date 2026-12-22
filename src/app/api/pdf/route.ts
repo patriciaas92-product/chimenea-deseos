@@ -1,4 +1,4 @@
-import { db, siteUrl } from '@/lib/server';
+import { db, demasiados, ipDe, limitar, siteUrl } from '@/lib/server';
 import { deseosPdf } from '@/lib/pdf';
 import { isLang } from '@/lib/i18n';
 import type { Chimenea } from '@/lib/catalogo';
@@ -6,6 +6,7 @@ import type { Chimenea } from '@/lib/catalogo';
 // Descarga de todos los deseos en PDF. Solo con el código y solo cuando la chimenea ya se ha abierto.
 export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
+  if (!(await limitar(`codigo:${ipDe(req)}`, 30, 600))) return demasiados();
   const code = typeof b.code === 'string' ? b.code.trim().toUpperCase() : '';
   if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) return Response.json({ error: 'codigo' }, { status: 400 });
   const { data, error } = await db().rpc('abrir_chimenea', { p_code: code });

@@ -43,3 +43,20 @@ export const validEmail = (s: unknown): s is string =>
 
 export const cleanText = (s: unknown, max: number) =>
   typeof s === 'string' ? s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max) : '';
+
+/** IP de quien hace la petición (Vercel la pone en x-forwarded-for). */
+export function ipDe(req: Request) {
+  return (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('x-real-ip') || 'desconocida';
+}
+
+/**
+ * Limita intentos: como mucho `max` peticiones por `secs` segundos para cada clave.
+ * Si la función de la base de datos falla, deja pasar (para no tumbar la web).
+ */
+export async function limitar(clave: string, max: number, secs: number) {
+  const { data, error } = await db().rpc('limite', { p_k: clave, p_max: max, p_secs: secs });
+  if (error) return true;
+  return data !== false;
+}
+
+export const demasiados = () => Response.json({ error: 'limite' }, { status: 429 });

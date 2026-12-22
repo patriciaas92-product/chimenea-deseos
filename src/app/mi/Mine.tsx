@@ -57,6 +57,8 @@ export function Mine() {
 
   useEffect(() => {
     const c = params.get('c') || (typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : '') || '';
+    // El código no se queda en la barra de direcciones ni en el historial.
+    if (params.get('c')) window.history.replaceState(null, '', '/mi');
     if (c) {
       setCode(c);
       load(c, !params.get('c'));

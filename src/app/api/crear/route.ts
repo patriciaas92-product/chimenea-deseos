@@ -1,4 +1,4 @@
-import { db, nuevoCodigo, nuevoSlug, siteUrl, validEmail, cleanText } from '@/lib/server';
+import { db, nuevoCodigo, nuevoSlug, siteUrl, validEmail, cleanText, demasiados, ipDe, limitar } from '@/lib/server';
 import { correoBienvenida } from '@/lib/email';
 import { WALLS, has, MAX_NAME } from '@/lib/catalogo';
 import { isLang } from '@/lib/i18n';
@@ -11,6 +11,7 @@ export async function POST(req: Request) {
   const lang = isLang(body.lang) ? body.lang : 'es';
   const tz = typeof body.tz === 'string' ? body.tz.slice(0, 64) : 'Europe/Madrid';
   if (!name || !validEmail(email)) return Response.json({ error: 'datos' }, { status: 400 });
+  if (!(await limitar(`crear:${ipDe(req)}`, 10, 3600)) || !(await limitar(`crear-correo:${email}`, 5, 86400))) return demasiados();
 
   for (let i = 0; i < 3; i++) {
     const slug = nuevoSlug(name), code = nuevoCodigo();
