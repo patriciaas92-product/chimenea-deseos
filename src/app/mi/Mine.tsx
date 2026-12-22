@@ -2,12 +2,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Scene } from '@/components/Scene';
+import { Scene, WallSwatch } from '@/components/Scene';
 import { Envelope } from '@/components/Envelope';
 import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
 import { Titulo, useLang } from '@/components/Lang';
-import type { Chimenea, Sobre } from '@/lib/catalogo';
+import { WALLS, type Chimenea, type Sobre, type Wall } from '@/lib/catalogo';
+import type { Key } from '@/lib/i18n';
 
 const KEY = 'chimenea-code';
 
@@ -75,6 +76,14 @@ export function Mine() {
     try {
       localStorage.setItem(`leidos-${ch.slug}`, JSON.stringify(next));
     } catch {}
+  };
+
+  const cambiarPared = async (w: Wall) => {
+    if (!ch || w === ch.wall) return;
+    const prev = ch.wall;
+    setCh({ ...ch, wall: w });
+    const r = await fetch('/api/pared', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, wall: w }) }).catch(() => null);
+    if (!r?.ok) setCh((c) => (c ? { ...c, wall: prev } : c));
   };
 
   const salir = () => {
@@ -163,6 +172,14 @@ export function Mine() {
             {n > 0 && <p className="help">{t('de', { list: ch.sobres.map((s) => s.from_name).join(', ') })}</p>}
             <span className="label">{t('masSobres')}</span>
             <Share link={link} slug={ch.slug} />
+            <span className="label" id="pared-mi" style={{ marginTop: 32 }}>{t('pared')}</span>
+            <div className="walls" role="group" aria-labelledby="pared-mi">
+              {WALLS.map((w) => (
+                <button key={w.id} type="button" className="wall-btn" aria-pressed={ch.wall === w.id} onClick={() => cambiarPared(w.id)}>
+                  <WallSwatch wall={w.id} /> {t(`wall_${w.id}` as Key)}
+                </button>
+              ))}
+            </div>
             <button type="button" className="link-btn" style={{ marginTop: 24 }} onClick={salir}>{t('salir')}</button>
             <Footer />
           </div>
