@@ -188,11 +188,18 @@ export function SceneDefs() {
   );
 }
 
-/** Muestra redonda de la pared para los selectores. */
+/** Muestra redonda de la pared para los selectores: el dibujo, reducido para que se vea entero. */
+const SWATCH_SCALE: Record<Wall, number> = { madera: 0.22, ladrillo: 0.3, vichy: 0.26, rayas: 0.18, universo: 0.35, fiesta: 0.3 };
 export function WallSwatch({ wall, size = 24 }: { wall: Wall; size?: number }) {
+  const k = SWATCH_SCALE[wall], r = size / 2 - 1, id = `sw-${wall}-${size}`;
   return (
-    <svg width={size} height={size} aria-hidden="true">
-      <circle cx={size / 2} cy={size / 2} r={size / 2 - 1} fill={`url(#pt-${wall})`} stroke="rgba(239,230,214,0.3)" />
+    <svg width={size} height={size} aria-hidden="true" style={{ flex: 'none' }}>
+      <defs><clipPath id={id}><circle cx={size / 2} cy={size / 2} r={r} /></clipPath></defs>
+      <g clipPath={`url(#${id})`}>
+        <rect width={size / k} height={size / k} transform={`scale(${k})`} fill={`url(#pt-${wall})`} />
+        {wall === 'universo' && <rect width={size} height={size} fill="url(#w-nebula)" />}
+      </g>
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(239,230,214,0.3)" />
     </svg>
   );
 }
