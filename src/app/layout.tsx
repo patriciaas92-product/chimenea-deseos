@@ -7,7 +7,7 @@ const cormorant = Cormorant_Garamond({ variable: '--font-cormorant', subsets: ['
 const fraunces = Fraunces({ variable: '--font-fraunces', subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'] });
 const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
 
-const site = process.env.SITE_URL || 'http://localhost:3000';
+const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),

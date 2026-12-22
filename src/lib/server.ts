@@ -33,6 +33,7 @@ export function nuevoSlug(name: string) {
 
 export function siteUrl(req?: Request) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '');
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   if (req) return new URL(req.url).origin;
   return 'http://localhost:3000';
 }
