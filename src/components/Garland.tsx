@@ -1,6 +1,8 @@
+'use client';
 import type { Wall } from '@/lib/catalogo';
+import { GARLAND_CHARS, type Lang } from '@/lib/i18n';
+import { useLang } from './Lang';
 
-const CHARS = ['F', 'E', 'L', 'I', 'Z', '', '2', '0', '2', '7'];
 const STEP = 0.0844, T0 = 0.12;
 
 function at(t: number) {
@@ -9,7 +11,8 @@ function at(t: number) {
   return `translate(${x.toFixed(1)} ${(y - 1).toFixed(1)}) rotate(${ang.toFixed(1)})`;
 }
 
-const letters = CHARS.flatMap((c, i) => (c ? [{ c, t: at(T0 + i * STEP) }] : [])).map((l, k) => ({ ...l, k }));
+const lettersFor = (chars: string[]) => chars.flatMap((c, i) => (c ? [{ c, t: at(T0 + i * STEP) }] : [])).map((l, k) => ({ ...l, k }));
+const LETTERS: Record<Lang, ReturnType<typeof lettersFor>> = { es: lettersFor(GARLAND_CHARS.es), en: lettersFor(GARLAND_CHARS.en) };
 const mids: string[] = [];
 for (let i = -1; i < 10; i++) {
   if (i === 4 || i === 5) continue;
@@ -17,8 +20,15 @@ for (let i = -1; i < 10; i++) {
   if (t > 0.03 && t < 0.97) mids.push(at(t));
 }
 const leaves: { t: string; r: string; fill: string }[] = [];
-for (let t = 0.02, k = 0; t < 0.985; t += 0.016, k++)
-  leaves.push({ t: at(t), r: `rotate(${k % 2 ? 35 : -35}) translate(${k % 2 ? 6 : -6} ${k % 2 ? 4 : -2})`, fill: k % 3 ? '#3f6b3a' : '#5b8a4c' });
+const hollies: string[] = [];
+for (let t = 0.02, k = 0; t < 0.985; t += 0.016, k++) {
+  if (k % 7 === 3) {
+    const x = 10 + 1000 * t, y = 24 + 2 * t * (1 - t) * 146;
+    const ang = (Math.atan((292 * (1 - 2 * t)) / 1000) * 180) / Math.PI;
+    hollies.push(`translate(${x.toFixed(1)} ${(y + 2).toFixed(1)}) rotate(${ang.toFixed(1)})`);
+  } else leaves.push({ t: at(t), r: `rotate(${k % 2 ? 35 : -35}) translate(${k % 2 ? 6 : -6} ${k % 2 ? 4 : -2})`, fill: k % 3 ? '#3f6b3a' : '#5b8a4c' });
+}
+const HOLLY_LEAF = 'M0 0 C4 -3 6 -2 9 -5 C9 -2 12 -1 15 -3 C14 0 16 2 18 2 C15 3 14 6 15 8 C12 6 9 7 9 10 C6 7 4 8 0 0 Z';
 const discos = ([[0.05, 60], [T0 + 5 * STEP, 70], [0.95, 56]] as const).map(([t, drop]) => ({ t: at(t), drop }));
 
 const CURVE = 'M10 24 Q510 170 1010 24';
@@ -26,7 +36,9 @@ const TRAD = ['#a3202c', '#f3e6cf', '#2f5d45'];
 const PLANETS = ['#f3c76b', '#e8907a', '#8fd3fe', '#c3a6ff', '#f6f1e7'];
 
 export function Garland({ wall }: { wall: Wall }) {
-  const label = 'Guirnalda: Feliz 2027';
+  const { lang, t } = useLang();
+  const label = t('guirnalda');
+  const letters = LETTERS[lang];
   if (wall === 'ladrillo')
     return (
       <svg className="garland" width="1020" height="200" viewBox="0 0 1020 200" role="img" aria-label={label}>
@@ -76,6 +88,14 @@ export function Garland({ wall }: { wall: Wall }) {
         <path d={CURVE} fill="none" stroke="#5c4a2e" strokeWidth="2" />
         {leaves.map((l, i) => (
           <g key={i} transform={l.t}><ellipse rx="12" ry="5" fill={l.fill} transform={l.r} /></g>
+        ))}
+        {hollies.map((t, i) => (
+          <g key={`h${i}`} transform={t}>
+            <path d={HOLLY_LEAF} fill="#2f5a2c" transform="rotate(-150) translate(0 -2)" />
+            <path d={HOLLY_LEAF} fill="#3d6e36" transform="rotate(-30) translate(0 -2)" />
+            <circle cx="-3" cy="6" r="4" fill="#b3202c" /><circle cx="4" cy="7" r="4" fill="#c8303a" /><circle cx="0.5" cy="1" r="4" fill="#a3202c" />
+            <circle cx="-4" cy="4.5" r="1.1" fill="#fff" opacity="0.6" /><circle cx="3" cy="5.5" r="1.1" fill="#fff" opacity="0.6" />
+          </g>
         ))}
         {letters.map((l) => (
           <g key={l.k} transform={l.t}>

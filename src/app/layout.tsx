@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Fraunces, Inter } from 'next/font/google';
 import { SceneDefs } from '@/components/Scene';
+import { LangProvider, LangSwitch } from '@/components/Lang';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({ variable: '--font-cormorant', subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'] });
@@ -11,7 +12,7 @@ const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL 
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: 'La chimenea de deseos · 2027',
+  title: 'La chimenea de deseos · 2027 · Wishing fireplace',
   description: 'Enciende tu chimenea y deja que tus amigos te dejen sus deseos en sobres. Se abren el 1 de enero, uno por cada uva.',
   openGraph: { title: 'La chimenea de deseos · 2027', description: 'Tus amigos te dejan sus deseos en sobres. Se abren el 1 de enero.', locale: 'es_ES', type: 'website' },
 };
@@ -23,7 +24,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="es" className={`${cormorant.variable} ${fraunces.variable} ${inter.variable}`}>
       <body>
         <SceneDefs />
-        {children}
+        <LangProvider>
+          <LangSwitch />
+          {children}
+        </LangProvider>
       </body>
     </html>
   );

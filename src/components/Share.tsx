@@ -1,72 +1,121 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useLang } from './Lang';
 
-const MSG = '¿Me dejas un sobre con tu deseo para 2027? Se abre el 1 de enero 🔥';
+/** Iconos monolínea en dorado (heredan el color del texto si se pide). */
+function Icon({ children, color = 'var(--gold)' }: { children: ReactNode; color?: string }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}>
+      {children}
+    </svg>
+  );
+}
+const I = {
+  share: (c?: string) => <Icon color={c}><path d="M12 3v12" /><path d="M8 7l4-4 4 4" /><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" /></Icon>,
+  wa: () => <Icon><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.4-1.6-1-2-2l1-1-1-2L9 9.5z" /></Icon>,
+  mail: () => <Icon><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="M3.5 6l8.5 7 8.5-7" /></Icon>,
+  ig: () => <Icon><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="var(--gold)" /></Icon>,
+  dl: () => <Icon><path d="M12 4v11" /><path d="M7.5 10.5L12 15l4.5-4.5" /><path d="M5 19h14" /></Icon>,
+  copy: () => <Icon><rect x="8" y="8" width="12" height="12" rx="1.5" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></Icon>,
+};
+
+async function toClipboard(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function download(blob: Blob, name: string) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 
 export function Share({ link, slug }: { link: string; slug: string }) {
+  const { lang, t } = useLang();
   const [copied, setCopied] = useState(false);
+  const [msgCopied, setMsgCopied] = useState(false);
   const [note, setNote] = useState('');
   const [native, setNative] = useState(false);
   useEffect(() => setNative(typeof navigator !== 'undefined' && 'share' in navigator), []);
 
+  const msg = t('shareMsg');
+  const full = `${msg}\n${link}`;
+
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopied(true);
-      return true;
-    } catch {
-      return false;
-    }
+    const ok = await toClipboard(link);
+    setCopied(ok);
+    return ok;
   };
+
+  const image = (kind: 'historia' | 'imagen') => fetch(`/c/${slug}/${kind}?lang=${lang}`).then((r) => r.blob());
 
   const story = async () => {
     const ok = await copy();
-    const res = await fetch(`/c/${slug}/historia`);
-    const blob = await res.blob();
-    const file = new File([blob], 'mi-chimenea-2027.png', { type: 'image/png' });
+    const blob = await image('historia');
+    const file = new File([blob], t('archivoHistoria'), { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({ files: [file] });
-        setNote(ok ? 'Tu enlace ya está copiado: en Instagram, añade el sticker «Enlace» y pégalo.' : 'En Instagram, añade el sticker «Enlace» y pega tu enlace.');
+        setNote(ok ? t('notaHistoriaCopiado') : t('notaHistoria'));
         return;
       } catch {
         /* cancelado: seguimos con la descarga */
       }
     }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'mi-chimenea-2027.png';
-    a.click();
-    URL.revokeObjectURL(a.href);
-    setNote('Imagen descargada. Súbela a tu historia y añade el sticker «Enlace» con tu enlace' + (ok ? ', que ya está copiado.' : '.'));
+    download(blob, t('archivoHistoria'));
+    setNote(ok ? t('notaDescargadaCopiado') : t('notaDescargada'));
+  };
+
+  const post = async () => {
+    download(await image('imagen'), t('archivoPost'));
+    setNote(t('notaPost'));
   };
 
   const nativeShare = async () => {
     try {
-      await navigator.share({ title: 'Mi chimenea de deseos', text: MSG, url: link });
+      await navigator.share({ title: t('shareTitle'), text: msg, url: link });
     } catch {
       /* cancelado */
     }
   };
 
-  const wa = `https://wa.me/?text=${encodeURIComponent(`He encendido mi chimenea de deseos. ${MSG}\n${link}`)}`;
-  const mail = `mailto:?subject=${encodeURIComponent('¿Me dejas un deseo para 2027?')}&body=${encodeURIComponent(`¡Hola!\n\nHe encendido mi chimenea de deseos. ${MSG}\n\n${link}\n\n¡Gracias!`)}`;
+  const wa = `https://wa.me/?text=${encodeURIComponent(full)}`;
+  const mail = `mailto:?subject=${encodeURIComponent(t('mailSubject'))}&body=${encodeURIComponent(t('mailBody', { msg, link }))}`;
 
   return (
     <div>
       <div className="copy-row">
         <span>{link.replace(/^https?:\/\//, '')}</span>
-        <button type="button" onClick={copy}>{copied ? 'Copiado ✓' : 'Copiar'}</button>
+        <button type="button" onClick={copy}>{copied ? t('copiado') : t('copiar')}</button>
       </div>
       <div className="share-list">
         {native && (
-          <button type="button" className="btn block" onClick={nativeShare}>Compartir</button>
+          <button type="button" className="btn block" onClick={nativeShare}>{I.share('var(--ink)')} {t('compartir')}</button>
         )}
-        <a className="btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span> WhatsApp</a>
-        <a className="btn-ghost" href={mail}><span aria-hidden="true">✉️</span> Correo</a>
-        <button type="button" className="btn-ghost" onClick={story}><span aria-hidden="true">📸</span> Historia de Instagram o estado</button>
+        <a className="btn-ghost share-item" href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>
+        <a className="btn-ghost share-item" href={mail}>{I.mail()} {t('correo')}</a>
+        <button type="button" className="btn-ghost share-item" onClick={story}>{I.ig()} {t('historia')}</button>
+        <button type="button" className="btn-ghost share-item" onClick={post}>{I.dl()} {t('descargar')}</button>
       </div>
       {note && <p className="note" role="status">{note}</p>}
+
+      <span className="label">{t('mensajeCopiar')}</span>
+      <div className="share-msg">
+        {msg}
+        <br />
+        <span>{link}</span>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8 }}>
+        <button type="button" className="btn-ghost small" onClick={async () => setMsgCopied(await toClipboard(full))}>
+          {I.copy()} {msgCopied ? t('mensajeCopiado') : t('copiarMensaje')}
+        </button>
+      </div>
     </div>
   );
 }

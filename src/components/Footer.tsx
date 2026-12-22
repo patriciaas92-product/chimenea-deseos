@@ -1,14 +1,17 @@
+'use client';
 import { BRAND } from '@/lib/catalogo';
+import { useLang } from './Lang';
 
 export function Footer() {
+  const { t } = useLang();
   return (
     <div className="footer">
       <span>
-        Una idea de{' '}
+        {t('ideaDe')}{' '}
         <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer">@{BRAND.instagram}</a>
       </span>
       {BRAND.coffeeUrl && (
-        <a href={BRAND.coffeeUrl} target="_blank" rel="noopener noreferrer">🍇 Invítame a una uva</a>
+        <a href={BRAND.coffeeUrl} target="_blank" rel="noopener noreferrer">{t('invitaUva')}</a>
       )}
     </div>
   );

@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { Scene } from '@/components/Scene';
 import { Envelope } from '@/components/Envelope';
 import { Footer } from '@/components/Footer';
+import { Titulo, useLang } from '@/components/Lang';
+import type { Key } from '@/lib/i18n';
 import { COLORS, SEAL_COLORS, SIZES, SHAPES, FINISHES, SEALS, MAX_MSG, MAX_NAME, type Chimenea, type Sobre, type ColorId, type SealColorId } from '@/lib/catalogo';
 
 type Look = Pick<Sobre, 'size' | 'shape' | 'color' | 'finish' | 'seal' | 'seal_color'>;
@@ -19,6 +21,7 @@ export function Visit() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     fetch(`/api/chimenea/${slug}`)
@@ -33,7 +36,7 @@ export function Visit() {
     ev.preventDefault();
     if (!ch) return;
     if (!from.trim() || !msg.trim()) {
-      setError('Escribe tu nombre y tu deseo para dejar el sobre.');
+      setError(t('errSobreDatos'));
       return;
     }
     setBusy(true);
@@ -46,7 +49,7 @@ export function Visit() {
     setBusy(false);
     if (!res || !res.ok) {
       const code = res ? (await res.json().catch(() => ({}))).error : '';
-      setError(code === 'cerrada' ? 'Esta chimenea ya se ha abierto: ya no admite sobres.' : 'No hemos podido dejar tu sobre. Inténtalo de nuevo.');
+      setError(code === 'cerrada' ? t('errCerrada') : t('errSobre'));
       return;
     }
     const { id } = await res.json();
@@ -59,9 +62,9 @@ export function Visit() {
     return (
       <main className="center-card">
         <div className="card">
-          <h1 className="h1">No encontramos esta chimenea</h1>
-          <p className="lead">Revisa el enlace que te han enviado. O enciende la tuya.</p>
-          <Link className="btn block" href="/" style={{ marginTop: 22 }}>Crear mi chimenea</Link>
+          <h1 className="h1">{t('noEncontrada')}</h1>
+          <p className="lead">{t('noEncontradaLead')}</p>
+          <Link className="btn block" href="/" style={{ marginTop: 22 }}>{t('crearMia')}</Link>
         </div>
       </main>
     );
@@ -70,55 +73,55 @@ export function Visit() {
   return (
     <main className="layout">
       <div className="stage">
-        {ch && <p className="stage-title">La chimenea de {ch.owner_name}</p>}
+        {ch && <Titulo name={ch.owner_name} />}
         {ch && <Scene wall={ch.wall} sobres={ch.sobres} landedId={sent} />}
       </div>
       <div className="panel">
         {!ch ? (
-          <p className="lead">Encendiendo…</p>
+          <p className="lead">{t('encendiendo')}</p>
         ) : ch.open ? (
           <div>
-            <h1 className="h1">Esta chimenea ya se ha abierto</h1>
-            <p className="lead">{ch.owner_name} ya está leyendo sus deseos. ¿Y si enciendes la tuya para el año que viene?</p>
-            <Link className="btn block" href="/" style={{ marginTop: 22 }}>Crear mi chimenea</Link>
+            <h1 className="h1">{t('yaAbiertaTitulo')}</h1>
+            <p className="lead">{t('yaAbiertaLead', { name: ch.owner_name })}</p>
+            <Link className="btn block" href="/" style={{ marginTop: 22 }}>{t('crearMia')}</Link>
             <Footer />
           </div>
         ) : (
           <form onSubmit={send} noValidate>
-            <div className="kicker">{n >= 12 ? `¡12 uvas! ${n} sobres en total` : `${n} de 12 uvas`}</div>
-            <h1 className="h1">Deja tu deseo a {ch.owner_name}</h1>
-            <p className="lead">Elige tu sobre. Se quedará cerrado en la repisa hasta el 1 de enero.</p>
+            <div className="kicker">{n >= 12 ? t('uvasCompletas', { n }) : t('nDe12', { n })}</div>
+            <h1 className="h1">{t('dejaTuDeseo', { name: ch.owner_name })}</h1>
+            <p className="lead">{t('eligeSobre')}</p>
 
             <div className="preview" aria-hidden="true"><Envelope e={look} scale={1.7} /></div>
 
-            <Pills label="Tamaño" list={SIZES} value={look.size} onPick={(v) => set('size', v)} />
-            <Pills label="Forma" list={SHAPES} value={look.shape} onPick={(v) => set('shape', v)} />
-            <span className="label" id="color-l">Color</span>
+            <Pills label={t('tamano')} group="size" list={SIZES} value={look.size} onPick={(v) => set('size', v)} />
+            <Pills label={t('forma')} group="shape" list={SHAPES} value={look.shape} onPick={(v) => set('shape', v)} />
+            <span className="label" id="color-l">{t('color')}</span>
             <div className="swatches" role="group" aria-labelledby="color-l">
               {(Object.keys(COLORS) as ColorId[]).map((k) => (
-                <button key={k} type="button" className="swatch" style={{ background: COLORS[k].hex }} aria-pressed={look.color === k} aria-label={COLORS[k].label} title={COLORS[k].label} onClick={() => set('color', k)} />
+                <button key={k} type="button" className="swatch" style={{ background: COLORS[k].hex }} aria-pressed={look.color === k} aria-label={t(`color_${k}` as Key)} title={t(`color_${k}` as Key)} onClick={() => set('color', k)} />
               ))}
             </div>
-            <Pills label="Acabado" list={FINISHES} value={look.finish} onPick={(v) => set('finish', v)} />
-            <Pills label="Sello de lacre" list={SEALS} value={look.seal} onPick={(v) => set('seal', v)} />
+            <Pills label={t('acabado')} group="finish" list={FINISHES} value={look.finish} onPick={(v) => set('finish', v)} />
+            <Pills label={t('lacre')} group="seal" list={SEALS} value={look.seal} onPick={(v) => set('seal', v)} />
             {look.seal !== 'ninguno' && (
-              <div className="swatches" role="group" aria-label="Color del lacre">
+              <div className="swatches" role="group" aria-label={t('colorLacre')}>
                 {(Object.keys(SEAL_COLORS) as SealColorId[]).map((k) => (
-                  <button key={k} type="button" className="swatch" style={{ background: SEAL_COLORS[k].hex }} aria-pressed={look.seal_color === k} aria-label={SEAL_COLORS[k].label} title={SEAL_COLORS[k].label} onClick={() => set('seal_color', k)} />
+                  <button key={k} type="button" className="swatch" style={{ background: SEAL_COLORS[k].hex }} aria-pressed={look.seal_color === k} aria-label={t(`seal_color_${k}` as Key)} title={t(`seal_color_${k}` as Key)} onClick={() => set('seal_color', k)} />
                 ))}
               </div>
             )}
 
-            <label className="label" htmlFor="de">Tu nombre</label>
-            <input id="de" className="input" value={from} maxLength={MAX_NAME} placeholder={`Cómo te conoce ${ch.owner_name}`} onChange={(e) => setFrom(e.target.value)} />
+            <label className="label" htmlFor="de">{t('tuNombre')}</label>
+            <input id="de" className="input" value={from} maxLength={MAX_NAME} placeholder={t('comoTeConoce', { name: ch.owner_name })} onChange={(e) => setFrom(e.target.value)} />
 
-            <label className="label" htmlFor="deseo">Tu deseo para 2027</label>
-            <textarea id="deseo" className="textarea" value={msg} maxLength={MAX_MSG} placeholder="Que este año…" onChange={(e) => setMsg(e.target.value.slice(0, MAX_MSG))} aria-describedby="deseo-n" />
+            <label className="label" htmlFor="deseo">{t('tuDeseo')}</label>
+            <textarea id="deseo" className="textarea" value={msg} maxLength={MAX_MSG} placeholder={t('deseoPh')} onChange={(e) => setMsg(e.target.value.slice(0, MAX_MSG))} aria-describedby="deseo-n" />
             <div id="deseo-n" className={`counter ${msg.length > 450 ? 'near' : ''}`}>{msg.length}/{MAX_MSG}</div>
 
             {error && <p className="error" role="alert">{error}</p>}
-            <button type="submit" className="btn block" style={{ marginTop: 20 }} disabled={busy}>{busy ? 'Dejando el sobre…' : 'Dejar mi sobre en la repisa'}</button>
-            <p className="help">Solo {ch.owner_name} podrá leerlo, a partir del 1 de enero.</p>
+            <button type="submit" className="btn block" style={{ marginTop: 20 }} disabled={busy}>{busy ? t('dejando') : t('dejar')}</button>
+            <p className="help">{t('soloLeera', { name: ch.owner_name })}</p>
             <Footer />
           </form>
         )}
@@ -126,22 +129,23 @@ export function Visit() {
 
       {sent && (
         <div className="toast" role="status">
-          <span>¡Tu sobre ya está en la repisa! ¿Quieres una chimenea para ti?</span>
-          <Link href="/" style={{ fontWeight: 600, whiteSpace: 'nowrap', color: 'var(--gold-2)' }}>Crea la tuya</Link>
-          <button type="button" aria-label="Cerrar" onClick={() => setSent(null)} style={{ background: 'none', border: 'none', color: 'var(--beige)', fontSize: 18, cursor: 'pointer' }}>×</button>
+          <span>{t('toast')}</span>
+          <Link href="/" style={{ fontWeight: 600, whiteSpace: 'nowrap', color: 'var(--gold-2)' }}>{t('creaLaTuya')}</Link>
+          <button type="button" aria-label={t('cerrar')} onClick={() => setSent(null)} style={{ background: 'none', border: 'none', color: 'var(--beige)', fontSize: 18, cursor: 'pointer' }}>×</button>
         </div>
       )}
     </main>
   );
 }
 
-function Pills<T extends string>({ label, list, value, onPick }: { label: string; list: readonly { id: T; label: string }[]; value: T; onPick: (v: T) => void }) {
+function Pills<T extends string>({ label, group, list, value, onPick }: { label: string; group: string; list: readonly { id: T; label: string }[]; value: T; onPick: (v: T) => void }) {
+  const { t } = useLang();
   return (
     <>
       <span className="label">{label}</span>
       <div className="pills" role="group" aria-label={label}>
         {list.map((o) => (
-          <button key={o.id} type="button" className="pill" aria-pressed={value === o.id} onClick={() => onPick(o.id)}>{o.label}</button>
+          <button key={o.id} type="button" className="pill" aria-pressed={value === o.id} onClick={() => onPick(o.id)}>{t(`${group}_${o.id}` as Key)}</button>
         ))}
       </div>
     </>

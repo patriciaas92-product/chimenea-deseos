@@ -1,5 +1,6 @@
 import { db, nuevoCodigo, siteUrl, validEmail } from '@/lib/server';
 import { correoRecuperar } from '@/lib/email';
+import { isLang } from '@/lib/i18n';
 
 // Siempre responde lo mismo, exista o no el correo, para no revelar quién tiene chimenea.
 export async function POST(req: Request) {
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
       const r = await client.rpc('nuevo_codigo', { p_slug: c.slug, p_code: code, p_secret: secret });
       if (!r.error) items.push({ name: c.owner_name, code, link: `${base}/c/${c.slug}`, mine: `${base}/mi?c=${encodeURIComponent(code)}` });
     }
-    if (items.length) await correoRecuperar({ to: email, items });
+    if (items.length) await correoRecuperar({ to: email, lang: isLang(b.lang) ? b.lang : 'es', items });
   }
   return Response.json({ ok: true });
 }

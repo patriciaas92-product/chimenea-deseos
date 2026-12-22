@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { WALLS, type Sobre, type Wall } from '@/lib/catalogo';
 import { Envelope } from './Envelope';
 import { Garland } from './Garland';
+import { useLang } from './Lang';
 
 const W = 1020, H = 860;
 const TILTS = [-3, 2, -1.5, 3, -2.5, 1.5];
@@ -36,6 +37,7 @@ export function Scene({ wall, sobres, opened = [], waiting, onPick, onBasket, ba
     return () => ro.disconnect();
   }, []);
 
+  const { t } = useLang();
   const light = WALLS.find((w) => w.id === wall)?.light;
   const shelf = sobres.slice(0, 12);
   const basket = sobres.slice(12);
@@ -48,7 +50,7 @@ export function Scene({ wall, sobres, opened = [], waiting, onPick, onBasket, ba
         </div>
       );
     const isOpen = opened.includes(s.id);
-    const label = isOpen ? `Sobre de ${s.from_name}, ya abierto` : onPick ? `Abrir el sobre de ${s.from_name}` : `Sobre de ${s.from_name}`;
+    const label = t(isOpen ? 'sobreAbierto' : onPick ? 'abrirSobreDe' : 'sobreDe', { name: s.from_name });
     const env = <Envelope e={s} open={isOpen} />;
     return (
       <div key={s.id} className="slot">
@@ -106,30 +108,33 @@ export function Scene({ wall, sobres, opened = [], waiting, onPick, onBasket, ba
 
         <div className="abs" style={{ left: 0, top: 860, width: W, height: 40, background: '#2a1712' }} />
 
-        {basket.length > 0 && (
-          <div className="abs" style={{ left: 870, top: 740, width: 130, height: 120 }}>
-            {onBasket ? (
-              <button type="button" className={`basket ${basketGlow ? 'waiting' : ''}`} onClick={onBasket} aria-label={`Cesta con ${basket.length} sobres más`}>
-                <BasketSvg />
-              </button>
-            ) : (
-              <div className="basket" role="img" aria-label={`Cesta con ${basket.length} sobres más`}><BasketSvg /></div>
-            )}
-            <p className="basket-label">{basket.length === 1 ? '1 sobre más' : `${basket.length} sobres más`}</p>
+        <div className="abs" style={{ left: 870, top: 740, width: 130, height: 120 }}>
+          {onBasket && basket.length ? (
+            <button type="button" className={`basket ${basketGlow ? 'waiting' : ''}`} onClick={onBasket} aria-label={t('cestaAria', { n: basket.length })}>
+              <BasketSvg n={basket.length} />
+            </button>
+          ) : (
+            <div className="basket" role="img" aria-label={basket.length ? t('cestaAria', { n: basket.length }) : `${t('cestaVacia')} · ${t('cestaVacia2')}`}><BasketSvg n={basket.length} /></div>
+          )}
+          <div className="basket-tag" aria-hidden="true">
+            <svg width="20" height="44" viewBox="0 0 20 44" className="basket-string"><path d="M8 0 Q2 22 10 44" fill="none" stroke="#c9a24a" strokeWidth="1.5" /></svg>
+            <span className="basket-paper">
+              {basket.length ? (basket.length === 1 ? t('cesta1') : t('cestaN', { n: basket.length })) : <>{t('cestaVacia')}<small>{t('cestaVacia2')}</small></>}
+            </span>
           </div>
-        )}
+        </div>
         {children}
       </div>
     </div>
   );
 }
 
-function BasketSvg() {
+function BasketSvg({ n }: { n: number }) {
   return (
-    <svg width="130" height="100" viewBox="0 0 130 100" aria-hidden="true" style={{ display: 'block' }}>
+    <svg width="130" height="100" viewBox="0 0 130 100" aria-hidden="true" style={{ display: 'block', opacity: n ? 1 : 0.72 }}>
       <path d="M18 20 Q65 -18 112 20" fill="none" stroke="#a87a45" strokeWidth="5" />
-      <rect x="30" y="8" width="34" height="24" rx="2" fill="#E7B7B0" transform="rotate(-10 47 20)" />
-      <rect x="58" y="6" width="38" height="26" rx="2" fill="#2D3E63" transform="rotate(8 77 19)" />
+      {n > 0 && <rect x="30" y="8" width="34" height="24" rx="2" fill="#E7B7B0" transform="rotate(-10 47 20)" />}
+      {n > 1 && <rect x="58" y="6" width="38" height="26" rx="2" fill="#2D3E63" transform="rotate(8 77 19)" />}
       <path d="M8 30 L122 30 L108 98 L22 98 Z" fill="#b8874f" />
       <path d="M14 46 L116 46 M17 62 L113 62 M20 78 L110 78" stroke="#8f6534" strokeWidth="3" />
     </svg>

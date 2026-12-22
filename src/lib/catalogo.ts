@@ -65,6 +65,7 @@ export type Chimenea = {
   slug: string;
   owner_name: string;
   wall: Wall;
+  lang?: 'es' | 'en';
   unlock_at: string;
   open: boolean;
   sobres: Sobre[];

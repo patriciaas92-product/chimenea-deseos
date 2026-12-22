@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { Scene, WallSwatch } from '@/components/Scene';
 import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
+import { Titulo, useLang } from '@/components/Lang';
+import type { Key } from '@/lib/i18n';
 import { WALLS, MAX_NAME, type Sobre, type Wall } from '@/lib/catalogo';
 
 const DEMO: Sobre[] = [
@@ -27,11 +29,12 @@ export function Home() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState<Created | null>(null);
+  const { lang, t } = useLang();
 
   const crear = async (ev: React.FormEvent) => {
     ev.preventDefault();
     if (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
-      setError('Escribe tu nombre y un correo válido para seguir.');
+      setError(t('errCrearDatos'));
       return;
     }
     setBusy(true);
@@ -41,7 +44,7 @@ export function Home() {
       const res = await fetch('/api/crear', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, wall, email, news, tz }),
+        body: JSON.stringify({ name, wall, email, news, tz, lang }),
       });
       if (!res.ok) throw new Error();
       const data: Created = await res.json();
@@ -52,7 +55,7 @@ export function Home() {
       setStep('listo');
       window.scrollTo({ top: 0 });
     } catch {
-      setError('No hemos podido encender tu chimenea. Inténtalo de nuevo en un momento.');
+      setError(t('errCrear'));
     } finally {
       setBusy(false);
     }
@@ -63,59 +66,59 @@ export function Home() {
       <main className="hero">
         <div className="hero-scene"><Scene wall="madera" sobres={DEMO} /></div>
         <div className="hero-text">
-          <div className="kicker">Nochevieja 2026</div>
-          <h1>Tu chimenea<br />de deseos</h1>
-          <p className="lead">Enciéndela, compártela y deja que tus amigos te dejen sus deseos en sobres. Se abren el 1 de enero, uno por cada uva.</p>
+          <div className="kicker">{t('heroKicker')}</div>
+          <h1>{t('heroTitle1')}<br />{t('heroTitle2')}</h1>
+          <p className="lead">{t('heroLead')}</p>
           <div className="hero-ctas">
-            <button type="button" className="btn" onClick={() => setStep('crear')}>Crear mi chimenea</button>
-            <Link className="btn-ghost" href="/mi">Ya tengo una</Link>
+            <button type="button" className="btn" onClick={() => setStep('crear')}>{t('crearMia')}</button>
+            <Link className="btn-ghost" href="/mi">{t('yaTengo')}</Link>
           </div>
-          <p className="help">Gratis y sin registrarte. Solo te pedimos un correo para guardarte el código.</p>
+          <p className="help">{t('heroHelp')}</p>
           <Footer />
         </div>
       </main>
     );
 
-  const displayName = name.trim() || 'tu nombre';
+  const displayName = name.trim() || t('tuNombreDefault');
   return (
     <main className="layout">
       <div className="stage">
-        <p className="stage-title">La chimenea de {displayName}</p>
+        <Titulo name={displayName} />
         <Scene wall={wall} sobres={[]} />
       </div>
       <div className="panel">
         {step === 'crear' && (
           <form onSubmit={crear} noValidate>
-            <button type="button" className="link-btn" onClick={() => setStep('portada')}>← Volver</button>
-            <div className="kicker" style={{ marginTop: 18 }}>Paso 1 de 2</div>
-            <h1 className="h1">Enciende tu chimenea</h1>
+            <button type="button" className="link-btn" onClick={() => setStep('portada')}>{t('volver')}</button>
+            <div className="kicker" style={{ marginTop: 18 }}>{t('paso1')}</div>
+            <h1 className="h1">{t('enciende')}</h1>
 
-            <label className="label" htmlFor="nombre">Tu nombre</label>
-            <input id="nombre" className="input" value={name} maxLength={MAX_NAME} autoComplete="given-name" placeholder="Como te conocen tus amigos" onChange={(e) => setName(e.target.value)} />
+            <label className="label" htmlFor="nombre">{t('tuNombre')}</label>
+            <input id="nombre" className="input" value={name} maxLength={MAX_NAME} autoComplete="given-name" placeholder={t('nombrePh')} onChange={(e) => setName(e.target.value)} />
 
-            <span className="label" id="pared-label">Papel de pared</span>
+            <span className="label" id="pared-label">{t('pared')}</span>
             <div className="walls" role="group" aria-labelledby="pared-label">
               {WALLS.map((w) => (
                 <button key={w.id} type="button" className="wall-btn" aria-pressed={wall === w.id} onClick={() => setWall(w.id)}>
-                  <WallSwatch wall={w.id} /> {w.label}
+                  <WallSwatch wall={w.id} /> {t(`wall_${w.id}` as Key)}
                 </button>
               ))}
             </div>
-            <p className="help">La guirnalda cambia con la pared.</p>
+            <p className="help">{t('paredHelp')}</p>
 
-            <label className="label" htmlFor="correo">Tu correo</label>
-            <input id="correo" className="input" type="email" value={email} autoComplete="email" placeholder="tu@correo.com" onChange={(e) => setEmail(e.target.value)} />
-            <p className="help">Te enviamos tu código privado y un enlace para volver a tu chimenea cuando quieras. Solo lo usamos para eso.</p>
+            <label className="label" htmlFor="correo">{t('tuCorreo')}</label>
+            <input id="correo" className="input" type="email" value={email} autoComplete="email" placeholder={t('correoPh')} onChange={(e) => setEmail(e.target.value)} />
+            <p className="help">{t('correoHelp')} {t('correoIdioma')}</p>
 
             <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginTop: 20, fontSize: 14, lineHeight: 1.5, color: 'var(--muted)', cursor: 'pointer' }}>
               <input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} style={{ width: 18, height: 18, margin: '2px 0 0', accentColor: '#c9a24a', flex: 'none' }} />
-              <span>Quiero enterarme de las próximas creaciones de <strong style={{ color: 'var(--beige)' }}>@patriandart</strong>. Es opcional.</span>
+              <span>{t('news1')} <strong style={{ color: 'var(--beige)' }}>@patriandart</strong>. {t('news2')}</span>
             </label>
 
             {error && <p className="error" role="alert">{error}</p>}
-            <button type="submit" className="btn block" style={{ marginTop: 26 }} disabled={busy}>{busy ? 'Encendiendo…' : 'Encender mi chimenea'}</button>
+            <button type="submit" className="btn block" style={{ marginTop: 26 }} disabled={busy}>{busy ? t('encendiendo') : t('encender')}</button>
             <p className="help" style={{ marginTop: 12 }}>
-              Al crearla aceptas la <Link href="/privacidad">política de privacidad</Link>.
+              {t('aceptas1')} <Link href="/privacidad">{t('aceptas2')}</Link>.
             </p>
             <Footer />
           </form>
@@ -123,24 +126,24 @@ export function Home() {
 
         {step === 'listo' && created && (
           <div>
-            <div className="kicker">Paso 2 de 2</div>
-            <h1 className="h1">¡Está encendida!</h1>
+            <div className="kicker">{t('paso2')}</div>
+            <h1 className="h1">{t('encendida')}</h1>
             <p className="lead">
-              {created.emailSent ? <>Te hemos enviado el código a <strong style={{ color: 'var(--beige)' }}>{email}</strong>. </> : null}
-              Guárdalo también aquí por si acaso.
+              {created.emailSent ? <>{t('codigoEnviado')} <strong style={{ color: 'var(--beige)' }}>{email}</strong>. </> : null}
+              {t('guardaloAqui')}
             </p>
             <div className="code-card">
               <div>
-                <div className="help" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '.1em', fontSize: 11 }}>Tu código privado</div>
+                <div className="help" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '.1em', fontSize: 11 }}>{t('tuCodigo')}</div>
                 <div className="code">{created.code}</div>
               </div>
             </div>
-            <p className="help">Con este código ves tus sobres y los abres el 1 de enero. No lo compartas: lo que compartes es el enlace.</p>
+            <p className="help">{t('codigoHelp')}</p>
 
-            <span className="label">Comparte tu chimenea</span>
+            <span className="label">{t('comparteTu')}</span>
             <Share link={created.link} slug={created.slug} />
 
-            <Link className="btn-ghost" href="/mi" style={{ marginTop: 24, width: '100%' }}>Ver mi chimenea</Link>
+            <Link className="btn-ghost" href="/mi" style={{ marginTop: 24, width: '100%' }}>{t('verMia')}</Link>
             <Footer />
           </div>
         )}

@@ -1,5 +1,6 @@
 import 'server-only';
 import { BRAND } from './catalogo';
+import type { Lang } from './i18n';
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -21,54 +22,115 @@ async function send(to: string, subject: string, html: string, text: string) {
   return res.ok;
 }
 
-function shell(inner: string) {
-  return `<!doctype html><html lang="es"><body style="margin:0;background:#e9e4da;font-family:Helvetica,Arial,sans-serif">
+const T = {
+  es: {
+    madeBy: 'Hecho con cariño por',
+    kicker: 'La chimenea de deseos · 2027',
+    hello: (n: string) => `Hola, ${n}. Tu chimenea ya crepita.`,
+    imgAlt: 'Tu chimenea encendida',
+    imgCap: 'Tu chimenea, con la pared que elegiste',
+    code: 'Tu código privado',
+    cta: 'Ver cómo va mi chimenea',
+    opens: 'Los sobres se abren el 1 de enero a las 00:00.',
+    how: 'Cómo funciona',
+    steps: (link: string) => [
+      `Comparte tu enlace: ${link}`,
+      'Tus amigos eligen su sobre y su lacre y te escriben su deseo.',
+      'Los sobres se quedan cerrados hasta el 1 de enero a las 00:00.',
+      'Para volver, usa el botón de arriba o entra con tu código.',
+    ],
+    keep: 'Guarda este correo. Tu código es privado: lo que compartes es el enlace, no el código.',
+    subject: '🔥 Tu chimenea está encendida. Guarda tu código',
+    textCode: 'Tu código privado',
+    textMine: 'Ver cómo va',
+    textLink: 'Tu enlace para compartir',
+    madeByText: 'Hecho por',
+    fireplaceOf: (n: string) => `La chimenea de ${n}`,
+    enter: 'Entrar →',
+    newCode: 'Aquí tienes tu código nuevo',
+    newCodeLead: 'Por seguridad hemos creado un código nuevo; el anterior ya no sirve.',
+    notYou: 'Si no lo has pedido tú, no pasa nada: entra con este código nuevo.',
+    recSubject: 'Tu código de la chimenea de deseos',
+  },
+  en: {
+    madeBy: 'Made with love by',
+    kicker: 'The wishing fireplace · 2027',
+    hello: (n: string) => `Hi, ${n}. Your fireplace is crackling.`,
+    imgAlt: 'Your fireplace, lit',
+    imgCap: 'Your fireplace, with the wallpaper you chose',
+    code: 'Your private code',
+    cta: 'See how my fireplace is doing',
+    opens: 'The envelopes open on 1 January at 00:00.',
+    how: 'How it works',
+    steps: (link: string) => [
+      `Share your link: ${link}`,
+      'Your friends choose an envelope and a wax seal and write you a wish.',
+      'The envelopes stay sealed until 1 January at 00:00.',
+      'To come back, use the button above or enter your code.',
+    ],
+    keep: 'Keep this email. Your code is private: share the link, not the code.',
+    subject: '🔥 Your fireplace is lit. Keep your code',
+    textCode: 'Your private code',
+    textMine: 'See how it is going',
+    textLink: 'Your link to share',
+    madeByText: 'Made by',
+    fireplaceOf: (n: string) => `${n}'s fireplace`,
+    enter: 'Enter →',
+    newCode: 'Here is your new code',
+    newCodeLead: 'For security we created a new code; the old one no longer works.',
+    notYou: "If you didn't ask for it, don't worry: just use this new code.",
+    recSubject: 'Your wishing fireplace code',
+  },
+} satisfies Record<Lang, unknown>;
+
+function shell(lang: Lang, inner: string) {
+  return `<!doctype html><html lang="${lang}"><body style="margin:0;background:#e9e4da;font-family:Helvetica,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9e4da;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
 ${inner}
 <tr><td style="background:#16140f;padding:20px 32px;color:#cfc4b2;font-size:13px;line-height:1.6">
-Hecho con cariño por <a href="${BRAND.instagramUrl}" style="color:#e4c77a;font-weight:bold;text-decoration:none">@${BRAND.instagram}</a>
+${T[lang].madeBy} <a href="${BRAND.instagramUrl}" style="color:#e4c77a;font-weight:bold;text-decoration:none">@${BRAND.instagram}</a>
 </td></tr></table></td></tr></table></body></html>`;
 }
 
-export async function correoBienvenida(p: { to: string; name: string; code: string; link: string; mine: string }) {
-  const name = esc(p.name), code = esc(p.code), link = esc(p.link), mine = esc(p.mine);
-  const html = shell(`
+export async function correoBienvenida(p: { to: string; lang: Lang; name: string; code: string; link: string; mine: string; image: string }) {
+  const L = T[p.lang];
+  const code = esc(p.code), link = esc(p.link), mine = esc(p.mine), image = esc(p.image);
+  const steps = L.steps(`<a href="${link}" style="color:#8a6a1f">${link}</a>`);
+  const html = shell(p.lang, `
 <tr><td style="background:#0f0e0c;padding:32px;color:#efe6d6">
-<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#c9a24a">La chimenea de deseos · 2027</div>
-<h1 style="margin:12px 0 0;font-family:Georgia,serif;font-weight:normal;font-size:30px;color:#f5ecdc">Hola, ${name}. Tu chimenea ya crepita.</h1>
-<div style="margin-top:24px;padding:16px;border:1px solid #c9a24a;text-align:center">
-<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8f8576">Tu código privado</div>
+<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#c9a24a">${L.kicker}</div>
+<h1 style="margin:12px 0 0;font-family:Georgia,serif;font-weight:normal;font-size:30px;color:#f5ecdc">${esc(L.hello(p.name))}</h1>
+<a href="${mine}" style="display:block;margin-top:22px;border:1.5px solid #c9a24a"><img src="${image}" width="534" alt="${L.imgAlt}" style="display:block;width:100%;height:auto;border:0"></a>
+<div style="margin-top:6px;text-align:center;font-size:12px;color:#a39887">${L.imgCap}</div>
+<div style="margin-top:20px;padding:16px;border:1px solid #c9a24a;text-align:center">
+<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8f8576">${L.code}</div>
 <div style="margin-top:4px;font-family:Georgia,serif;font-size:30px;letter-spacing:4px;color:#e4c77a">${code}</div>
 </div>
-<p style="text-align:center;margin:24px 0 0"><a href="${mine}" style="display:inline-block;padding:14px 28px;background:#c9a24a;color:#0f0e0c;font-weight:bold;text-decoration:none">Ver cómo va mi chimenea</a></p>
-<p style="text-align:center;margin:12px 0 0;font-size:14px;color:#cfc4b2">Los sobres se abren el 1 de enero a las 00:00.</p>
+<p style="text-align:center;margin:24px 0 0"><a href="${mine}" style="display:inline-block;padding:14px 28px;background:#c9a24a;color:#0f0e0c;font-weight:bold;text-decoration:none">${L.cta}</a></p>
+<p style="text-align:center;margin:12px 0 0;font-size:14px;color:#cfc4b2">${L.opens}</p>
 </td></tr>
 <tr><td style="background:#ffffff;padding:28px 32px;color:#3a342c;font-size:15px;line-height:1.6">
-<div style="font-family:Georgia,serif;font-size:18px;color:#1d1a16">Cómo funciona</div>
-<ol style="margin:10px 0 0;padding-left:20px">
-<li>Comparte tu enlace: <a href="${link}" style="color:#8a6a1f">${link}</a></li>
-<li>Tus amigos eligen su sobre y su lacre y te escriben su deseo.</li>
-<li>Los sobres se quedan cerrados hasta el 1 de enero a las 00:00.</li>
-<li>Para volver, usa el botón de arriba o entra con tu código.</li>
-</ol>
-<p style="margin:20px 0 0;font-size:13px;color:#7a7266">Guarda este correo. Tu código es privado: lo que compartes es el enlace, no el código.</p>
+<div style="font-family:Georgia,serif;font-size:18px;color:#1d1a16">${L.how}</div>
+<ol style="margin:10px 0 0;padding-left:20px">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+<p style="margin:20px 0 0;font-size:13px;color:#7a7266">${L.keep}</p>
 </td></tr>`);
-  const text = `Hola, ${p.name}. Tu chimenea ya crepita.\n\nTu código privado: ${p.code}\nVer cómo va: ${p.mine}\nTu enlace para compartir: ${p.link}\n\nLos sobres se abren el 1 de enero a las 00:00.\n\nHecho por @${BRAND.instagram}`;
-  return send(p.to, '🔥 Tu chimenea está encendida. Guarda tu código', html, text);
+  const text = `${L.hello(p.name)}\n\n${L.textCode}: ${p.code}\n${L.textMine}: ${p.mine}\n${L.textLink}: ${p.link}\n\n${L.opens}\n\n${L.madeByText} @${BRAND.instagram}`;
+  return send(p.to, L.subject, html, text);
 }
 
-export async function correoRecuperar(p: { to: string; items: { name: string; code: string; link: string; mine: string }[] }) {
+export async function correoRecuperar(p: { to: string; lang: Lang; items: { name: string; code: string; link: string; mine: string }[] }) {
+  const L = T[p.lang];
   const rows = p.items
     .map((it) => `<div style="margin-top:16px;padding:16px;border:1px solid #c9a24a">
-<div style="font-family:Georgia,serif;font-size:18px;color:#f5ecdc">La chimenea de ${esc(it.name)}</div>
+<div style="font-family:Georgia,serif;font-size:18px;color:#f5ecdc">${esc(L.fireplaceOf(it.name))}</div>
 <div style="margin-top:6px;font-family:Georgia,serif;font-size:26px;letter-spacing:4px;color:#e4c77a">${esc(it.code)}</div>
-<a href="${esc(it.mine)}" style="display:inline-block;margin-top:10px;color:#c9a24a">Entrar →</a></div>`)
+<a href="${esc(it.mine)}" style="display:inline-block;margin-top:10px;color:#c9a24a">${L.enter}</a></div>`)
     .join('');
-  const html = shell(`<tr><td style="background:#0f0e0c;padding:32px;color:#efe6d6">
-<h1 style="margin:0;font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#f5ecdc">Aquí tienes tu código nuevo</h1>
-<p style="color:#cfc4b2;font-size:15px">Por seguridad hemos creado un código nuevo; el anterior ya no sirve.</p>${rows}
-<p style="margin-top:20px;font-size:13px;color:#8f8576">Si no lo has pedido tú, no pasa nada: entra con este código nuevo.</p></td></tr>`);
-  const text = p.items.map((it) => `La chimenea de ${it.name}: ${it.code} · ${it.mine}`).join('\n');
-  return send(p.to, 'Tu código de la chimenea de deseos', html, text);
+  const html = shell(p.lang, `<tr><td style="background:#0f0e0c;padding:32px;color:#efe6d6">
+<h1 style="margin:0;font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#f5ecdc">${L.newCode}</h1>
+<p style="color:#cfc4b2;font-size:15px">${L.newCodeLead}</p>${rows}
+<p style="margin-top:20px;font-size:13px;color:#8f8576">${L.notYou}</p></td></tr>`);
+  const text = p.items.map((it) => `${L.fireplaceOf(it.name)}: ${it.code} · ${it.mine}`).join('\n');
+  return send(p.to, L.recSubject, html, text);
 }

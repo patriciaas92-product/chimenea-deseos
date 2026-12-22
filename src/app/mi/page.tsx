@@ -5,7 +5,7 @@ export const metadata = { title: 'Mi chimenea · La chimenea de deseos', robots:
 
 export default function Page() {
   return (
-    <Suspense fallback={<main className="center-card"><p className="lead">Buscando tu chimenea…</p></main>}>
+    <Suspense fallback={<main className="center-card"><p className="lead">…</p></main>}>
       <Mine />
     </Suspense>
   );

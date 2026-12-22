@@ -44,7 +44,11 @@ button.env-btn { cursor: pointer; }
 button.env-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .basket { all: unset; display: block; position: absolute; bottom: 0; left: 0; }
 button.basket { cursor: pointer; }
-.basket-label { position: absolute; left: 0; top: -14px; width: 130px; margin: 0; text-align: center; font-size: 12px; font-weight: 500; padding: 4px 0; border-radius: 12px; background: rgba(15, 14, 12, .85); color: var(--beige); }
+.basket-tag { position: absolute; right: 0; top: -74px; transform: rotate(-4deg); pointer-events: none; }
+.basket-string { position: absolute; left: 50%; top: 100%; margin-left: -8px; }
+.basket-paper { position: relative; display: block; padding: 6px 12px 6px 22px; background: #f5ecdc; color: #3a2a1c; font: italic 500 20px/1.1 var(--serif); white-space: nowrap; clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%); filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .3)); }
+.basket-paper::before { content: ''; position: absolute; left: 9px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--gold); }
+.basket-paper small { display: block; font-size: 15px; }
 .garland { display: block; transform-origin: 50% 0; animation: sway 4s ease-in-out infinite alternate; }
 .g-serif { font-family: var(--display); }
 .g-grotesk { font-family: var(--sans); }
@@ -68,14 +72,17 @@ button.basket { cursor: pointer; }
 /* ——— Maquetación ——— */
 .layout { display: flex; min-height: 100dvh; }
 .stage { flex: 1; min-width: 0; height: 100dvh; position: sticky; top: 0; background: #2a1712; display: flex; flex-direction: column; }
-.stage-title { margin: 0; padding: 14px 16px; text-align: center; font: italic 500 28px var(--serif); color: var(--cream); background: #1a0f0c; flex: none; }
+.stage-title { margin: 0; padding: 16px 16px 10px; text-align: center; flex: none; background: #2a1712; }
+.plaque { display: inline-block; max-width: 100%; padding: 8px 30px; background: #0f0e0c; border: 1.5px solid var(--gold); box-shadow: 0 0 0 4px #0f0e0c, 0 0 0 5px rgba(201, 162, 74, .5), 0 10px 24px rgba(0, 0, 0, .45); font: italic 500 30px/1.2 var(--serif); color: var(--cream); overflow-wrap: anywhere; }
+.plaque b { font-style: normal; font-weight: 600; color: var(--gold-2); }
 .stage .scene-box { flex: 1; min-height: 0; }
 .panel { width: 440px; flex: none; background: var(--ink); border-left: 1px solid var(--line); padding: 36px 40px 48px; min-height: 100dvh; }
 @media (max-width: 900px) {
   .layout { flex-direction: column; }
   .stage { position: relative; height: auto; width: 100%; }
   .stage .scene-box { flex: none; aspect-ratio: 1020 / 860; height: auto; }
-  .stage-title { font-size: 20px; padding: 10px 12px; }
+  .stage-title { padding: 12px 12px 8px; }
+  .plaque { font-size: 21px; padding: 6px 18px; }
   .panel { width: 100%; border-left: none; border-top: 1px solid var(--line); padding: 24px 20px 40px; min-height: 0; }
 }
 
@@ -146,3 +153,14 @@ button.basket { cursor: pointer; }
 .center-card { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(ellipse at 50% 70%, #3a1d14 0%, var(--ink) 70%); }
 .card { width: min(460px, 100%); padding: 36px 32px; background: var(--ink); border: 1px solid var(--gold); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* ——— Idioma ——— */
+.lang-switch { position: fixed; top: 12px; right: 14px; z-index: 40; display: flex; border: 1px solid rgba(201, 162, 74, .55); background: rgba(15, 14, 12, .82); backdrop-filter: blur(4px); border-radius: 2px; }
+.lang-switch button { min-width: 40px; min-height: 32px; padding: 0 10px; border: none; background: none; color: var(--muted); font: 600 12px var(--sans); letter-spacing: .12em; cursor: pointer; }
+.lang-switch button[aria-pressed='true'] { color: var(--ink); background: var(--gold); }
+
+/* ——— Compartir ——— */
+.share-item { justify-content: flex-start; }
+.share-msg { margin-top: 8px; padding: 14px; background: var(--ink-2); border: 1px dashed rgba(201, 162, 74, .45); font-size: 14px; line-height: 1.5; color: var(--beige); overflow-wrap: anywhere; user-select: all; }
+.share-msg span { color: var(--gold-2); }
+.btn-ghost.small { min-height: 40px; font-size: 14px; padding: 0 14px; }
