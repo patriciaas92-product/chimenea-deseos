@@ -1,4 +1,4 @@
-import { db, cleanText, demasiados, ipDe, limitar } from '@/lib/server';
+import { db, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
 import { COLORS, SEAL_COLORS, SIZES, SHAPES, FINISHES, SEALS, has, MAX_MSG, MAX_NAME } from '@/lib/catalogo';
 
 export async function POST(req: Request) {
@@ -9,6 +9,7 @@ export async function POST(req: Request) {
     typeof b.color === 'string' && Object.hasOwn(COLORS, b.color) && has(FINISHES, b.finish) && has(SEALS, b.seal) &&
     typeof b.seal_color === 'string' && Object.hasOwn(SEAL_COLORS, b.seal_color);
   if (!ok) return Response.json({ error: 'datos' }, { status: 400 });
+  if (pareceRobot(b)) return Response.json({ error: 'datos' }, { status: 400 });
   if (!(await limitar(`sobre:${ipDe(req)}`, 30, 3600))) return demasiados();
   const { data, error } = await db().rpc('dejar_sobre', {
     p_slug: b.slug, p_from: from, p_msg: msg, p_size: b.size, p_shape: b.shape,

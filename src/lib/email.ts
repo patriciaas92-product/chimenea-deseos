@@ -47,10 +47,11 @@ const T = {
     madeByText: 'Hecho por',
     fireplaceOf: (n: string) => `La chimenea de ${n}`,
     enter: 'Entrar →',
-    newCode: 'Aquí tienes tu código nuevo',
-    newCodeLead: 'Por seguridad hemos creado un código nuevo; el anterior ya no sirve.',
-    notYou: 'Si no lo has pedido tú, no pasa nada: entra con este código nuevo.',
-    recSubject: 'Tu código de la chimenea de deseos',
+    newCode: '¿Has perdido tu código?',
+    newCodeLead: 'Pulsa el botón para crear un código nuevo. El enlace solo sirve una vez y caduca en 30 minutos.',
+    newCodeBtn: 'Crear un código nuevo',
+    notYou: 'Si no lo has pedido tú, ignora este correo: tu código de siempre sigue funcionando.',
+    recSubject: 'Crea un código nuevo para tu chimenea',
   },
   en: {
     madeBy: 'Made with love by',
@@ -76,10 +77,11 @@ const T = {
     madeByText: 'Made by',
     fireplaceOf: (n: string) => `${n}'s fireplace`,
     enter: 'Enter →',
-    newCode: 'Here is your new code',
-    newCodeLead: 'For security we created a new code; the old one no longer works.',
-    notYou: "If you didn't ask for it, don't worry: just use this new code.",
-    recSubject: 'Your wishing fireplace code',
+    newCode: 'Lost your code?',
+    newCodeLead: 'Press the button to create a new code. The link works only once and expires in 30 minutes.',
+    newCodeBtn: 'Create a new code',
+    notYou: "If you didn't ask for this, ignore this email: your current code still works.",
+    recSubject: 'Create a new code for your fireplace',
   },
 } satisfies Record<Lang, unknown>;
 
@@ -119,18 +121,17 @@ export async function correoBienvenida(p: { to: string; lang: Lang; name: string
   return send(p.to, L.subject, html, text);
 }
 
-export async function correoRecuperar(p: { to: string; lang: Lang; items: { name: string; code: string; link: string; mine: string }[] }) {
+export async function correoRecuperar(p: { to: string; lang: Lang; items: { name: string; link: string }[] }) {
   const L = T[p.lang];
   const rows = p.items
     .map((it) => `<div style="margin-top:16px;padding:16px;border:1px solid #c9a24a">
 <div style="font-family:Georgia,serif;font-size:18px;color:#f5ecdc">${esc(L.fireplaceOf(it.name))}</div>
-<div style="margin-top:6px;font-family:Georgia,serif;font-size:26px;letter-spacing:4px;color:#e4c77a">${esc(it.code)}</div>
-<a href="${esc(it.mine)}" style="display:inline-block;margin-top:10px;color:#c9a24a">${L.enter}</a></div>`)
+<a href="${esc(it.link)}" style="display:inline-block;margin-top:12px;padding:12px 22px;background:#c9a24a;color:#0f0e0c;font-weight:bold;text-decoration:none">${L.newCodeBtn}</a></div>`)
     .join('');
   const html = shell(p.lang, `<tr><td style="background:#0f0e0c;padding:32px;color:#efe6d6">
 <h1 style="margin:0;font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#f5ecdc">${L.newCode}</h1>
 <p style="color:#cfc4b2;font-size:15px">${L.newCodeLead}</p>${rows}
 <p style="margin-top:20px;font-size:13px;color:#8f8576">${L.notYou}</p></td></tr>`);
-  const text = p.items.map((it) => `${L.fireplaceOf(it.name)}: ${it.code} · ${it.mine}`).join('\n');
+  const text = `${L.newCodeLead}\n\n` + p.items.map((it) => `${L.fireplaceOf(it.name)}: ${it.link}`).join('\n') + `\n\n${L.notYou}`;
   return send(p.to, L.recSubject, html, text);
 }

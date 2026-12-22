@@ -1,10 +1,11 @@
 import { after } from 'next/server';
-import { db, nuevoCodigo, siteUrl, validEmail, demasiados, ipDe, limitar } from '@/lib/server';
+import { randomBytes } from 'node:crypto';
+import { db, siteUrl, validEmail, demasiados, ipDe, limitar } from '@/lib/server';
 import { correoRecuperar } from '@/lib/email';
 import { isLang } from '@/lib/i18n';
 
 // Responde al momento y siempre igual, exista o no el correo, para no revelar quién tiene chimenea.
-// El trabajo (nuevo código y correo) se hace después de responder.
+// El trabajo (enlace de un solo uso y correo) se hace después de responder. El código no cambia hasta que se pulsa el enlace.
 export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
   if (!validEmail(b.email)) return Response.json({ error: 'datos' }, { status: 400 });
@@ -22,9 +23,9 @@ export async function POST(req: Request) {
     if (!list.length) return;
     const items = [];
     for (const c of list.slice(0, 10)) {
-      const code = nuevoCodigo();
-      const r = await client.rpc('nuevo_codigo', { p_slug: c.slug, p_code: code, p_secret: secret });
-      if (!r.error) items.push({ name: c.owner_name, code, link: `${base}/c/${c.slug}`, mine: `${base}/mi?c=${encodeURIComponent(code)}` });
+      const token = randomBytes(24).toString('base64url');
+      const r = await client.rpc('crear_token', { p_slug: c.slug, p_token: token, p_secret: secret });
+      if (!r.error) items.push({ name: c.owner_name, link: `${base}/mi/recuperar?t=${token}` });
     }
     if (items.length) await correoRecuperar({ to: email, lang, items });
   });

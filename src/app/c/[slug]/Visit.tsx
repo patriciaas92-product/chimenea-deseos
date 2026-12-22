@@ -1,10 +1,11 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Scene } from '@/components/Scene';
 import { Envelope } from '@/components/Envelope';
 import { Footer } from '@/components/Footer';
+import { Honeypot } from '@/components/Honeypot';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
 import { COLORS, SEAL_COLORS, SIZES, SHAPES, FINISHES, SEALS, MAX_MSG, MAX_NAME, MAX_SOBRES, type Chimenea, type Sobre, type ColorId, type SealColorId } from '@/lib/catalogo';
@@ -22,6 +23,11 @@ export function Visit() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
   const { t } = useLang();
+  const [web, setWeb] = useState('');
+  const t0 = useRef(0);
+  useEffect(() => {
+    t0.current = Date.now();
+  }, []);
 
   useEffect(() => {
     fetch(`/api/chimenea/${slug}`)
@@ -44,7 +50,7 @@ export function Visit() {
     const res = await fetch('/api/sobre', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, from, msg, ...look }),
+      body: JSON.stringify({ slug, from, msg, ...look, web, t0: t0.current }),
     }).catch(() => null);
     setBusy(false);
     if (!res || !res.ok) {
@@ -95,6 +101,7 @@ export function Visit() {
           </div>
         ) : (
           <form onSubmit={send} noValidate>
+            <Honeypot value={web} onChange={setWeb} />
             <div className="kicker">{n >= 12 ? t('uvasCompletas', { n }) : t('nDe12', { n })}</div>
             <h1 className="h1">{t('dejaTuDeseo', { name: ch.owner_name })}</h1>
             <p className="lead">{t('eligeSobre')}</p>

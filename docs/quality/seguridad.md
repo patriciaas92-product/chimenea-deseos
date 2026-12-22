@@ -78,3 +78,4 @@ Hay un control **Alto en FALLA** (S4.5, sin limitación de peticiones) y dos **M
 - Recuperar: responde al momento y hace el trabajo después; ya no delata por tiempos.
 - Validación de colores con `Object.hasOwn`: **corregido**.
 - Pendiente: dominio verificado en Resend + EMAIL_FROM; borrar chimeneas de prueba; recuperación en dos pasos y antispam al crear (propuestas).
+- 22/12, 15:45: **recuperación en dos pasos** (enlace de un solo uso, caduca en 30 min, el código solo cambia al pulsar «Crear mi código nuevo»; `nuevo_codigo` ya no lo puede ejecutar anon). Probado: primer uso 200, segundo 410, el código nuevo entra. **Trampa para robots** (campo oculto y mínimo 2 s) al crear chimenea y dejar sobre.

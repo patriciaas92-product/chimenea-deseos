@@ -1,9 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Scene, WallSwatch } from '@/components/Scene';
 import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
+import { Honeypot } from '@/components/Honeypot';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
 import { WALLS, MAX_NAME, type Sobre, type Wall } from '@/lib/catalogo';
@@ -30,6 +31,11 @@ export function Home() {
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState<Created | null>(null);
   const { lang, t } = useLang();
+  const [web, setWeb] = useState('');
+  const t0 = useRef(0);
+  useEffect(() => {
+    t0.current = Date.now();
+  }, []);
 
   const crear = async (ev: React.FormEvent) => {
     ev.preventDefault();
@@ -44,7 +50,7 @@ export function Home() {
       const res = await fetch('/api/crear', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, wall, email, news, tz, lang }),
+        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current }),
       });
       if (!res.ok) throw new Error();
       const data: Created = await res.json();
@@ -89,6 +95,7 @@ export function Home() {
       <div className="panel">
         {step === 'crear' && (
           <form onSubmit={crear} noValidate>
+            <Honeypot value={web} onChange={setWeb} />
             <button type="button" className="link-btn" onClick={() => setStep('portada')}>{t('volver')}</button>
             <div className="kicker" style={{ marginTop: 18 }}>{t('paso1')}</div>
             <h1 className="h1">{t('enciende')}</h1>

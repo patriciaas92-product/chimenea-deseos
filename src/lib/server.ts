@@ -60,3 +60,10 @@ export async function limitar(clave: string, max: number, secs: number) {
 }
 
 export const demasiados = () => Response.json({ error: 'limite' }, { status: 429 });
+
+/** Trampa para robots: el campo oculto «web» debe venir vacío y el formulario no puede enviarse en menos de 2 s. */
+export function pareceRobot(b: { web?: unknown; t0?: unknown }) {
+  if (typeof b.web === 'string' && b.web.trim()) return true;
+  const t0 = typeof b.t0 === 'number' ? b.t0 : 0;
+  return t0 > 0 && Date.now() - t0 < 2000;
+}
