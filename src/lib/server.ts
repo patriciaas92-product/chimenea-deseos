@@ -1,6 +1,6 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
-import { randomInt } from 'node:crypto';
+import { randomInt, createHash } from 'node:crypto';
 
 // La clave publicable solo permite llamar a las funciones de la base de datos,
 // que son las que hacen cumplir las reglas (ver supabase/migrations).
@@ -54,7 +54,9 @@ export function ipDe(req: Request) {
  * Si la función de la base de datos falla, deja pasar (para no tumbar la web).
  */
 export async function limitar(clave: string, max: number, secs: number) {
-  const { data, error } = await db().rpc('limite', { p_k: clave, p_max: max, p_secs: secs });
+  // Se guarda solo una huella de la clave (que incluye IP o correo), nunca el dato tal cual.
+  const k = createHash('sha256').update(clave).digest('hex');
+  const { data, error } = await db().rpc('limite', { p_k: k, p_max: max, p_secs: secs });
   if (error) return true;
   return data !== false;
 }
