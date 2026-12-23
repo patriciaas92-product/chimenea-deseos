@@ -51,7 +51,8 @@ export const SEALS = [
 
 export type Sobre = {
   id: string;
-  from_name: string;
+  /** null hasta el 1 de enero: el nombre es sorpresa. */
+  from_name: string | null;
   size: (typeof SIZES)[number]['id'];
   shape: (typeof SHAPES)[number]['id'];
   color: ColorId;

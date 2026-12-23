@@ -9,7 +9,7 @@ const ES: { h: string; items: Q[] }[] = [
   { h: 'Tu chimenea', items: [
     { q: '¿Qué es La chimenea de deseos?', a: 'Una chimenea que enciendes y compartes con tus amigos para que te dejen sus deseos para 2027 en sobres. Los sobres se quedan cerrados hasta el 1 de enero, como las 12 uvas.' },
     { q: '¿Cuesta algo?', a: 'No. Es gratis y no necesitas crear una cuenta: solo tu nombre y tu correo, donde te llega tu código privado.' },
-    { q: '¿Cuándo se abren los sobres?', a: 'El 1 de enero de 2027 a las 00:00, a la medianoche de tu zona horaria. Antes puedes ver cuántos sobres tienes y quién te los ha dejado, pero no lo que dicen.' },
+    { q: '¿Cuándo se abren los sobres?', a: 'El 1 de enero de 2027 a las 00:00, a la medianoche de tu zona horaria. Antes puedes ver cuántos sobres tienes, pero no quién te los ha dejado ni lo que dicen: es sorpresa.' },
     { q: '¿Cuántos sobres caben?', a: `Hasta ${MAX_SOBRES}. Los 12 primeros van en la repisa, uno por cada uva, y el resto en la cesta, que se abre después.` },
     { q: '¿Puedo cambiar la pared de mi chimenea?', a: 'Sí, cuando quieras, desde «Mi chimenea». Los sobres no cambian.' },
     { q: '¿Cómo la comparto?', a: 'Desde «Mi chimenea» la puedes enviar por WhatsApp o correo, subirla a tu historia de Instagram o descargar una imagen con tu enlace. Comparte siempre el enlace, nunca tu código.' },
@@ -18,9 +18,8 @@ const ES: { h: string; items: Q[] }[] = [
     { q: '¿Qué pasa con mis deseos después?', a: 'Puedes leerlos online desde el 1 de enero y descargarlos todos en un PDF de recuerdo. El 31 de enero de 2027 se borra todo, así que descárgalo antes.' },
   ] },
   { h: 'Si vas a dejar un deseo', items: [
-    { q: '¿Quién puede leer mi deseo?', a: 'Solo la persona dueña de la chimenea, y solo a partir del 1 de enero. Nadie más puede verlo, ni siquiera quien tenga el enlace.' },
+    { q: '¿Quién puede leer mi deseo?', a: 'Solo la persona dueña de la chimenea, y solo a partir del 1 de enero. Hasta entonces tampoco sabe que el sobre es tuyo: tu nombre aparece al abrirlo.' },
     { q: '¿Cuánto puedo escribir?', a: 'Hasta 500 caracteres. Lo justo para explayarte sin que sea una carta enorme.' },
-    { q: '¿Puedo cambiar o borrar mi sobre?', a: `Una vez dejado, no se puede cambiar desde la web. Si te has equivocado, escribe a ${BRAND.contact} y lo borramos.` },
     { q: '¿Puedo dejar un sobre después del 1 de enero?', a: 'No. A medianoche la chimenea se cierra y empiezan a abrirse los sobres.' },
     { q: 'Pone que la chimenea está llena', a: `Cada chimenea admite ${MAX_SOBRES} sobres como máximo. Siempre puedes encender la tuya.` },
   ] },
@@ -34,7 +33,7 @@ const EN: { h: string; items: Q[] }[] = [
   { h: 'Your fireplace', items: [
     { q: 'What is The wishing fireplace?', a: 'A fireplace you light and share with your friends so they can leave you their wishes for 2027 in envelopes. The envelopes stay sealed until 1 January.' },
     { q: 'Does it cost anything?', a: 'No. It is free and you do not need an account: just your name and your email, where your private code arrives.' },
-    { q: 'When do the envelopes open?', a: 'On 1 January 2027 at 00:00, at midnight in your time zone. Before that you can see how many envelopes you have and who left them, but not what they say.' },
+    { q: 'When do the envelopes open?', a: 'On 1 January 2027 at 00:00, at midnight in your time zone. Before that you can see how many envelopes you have, but not who left them or what they say: it is a surprise.' },
     { q: 'How many envelopes fit?', a: `Up to ${MAX_SOBRES}. The first 12 go on the mantelpiece, one per grape (a Spanish New Year tradition), and the rest in the basket, which opens afterwards.` },
     { q: 'Can I change my wallpaper?', a: 'Yes, whenever you like, from "My fireplace". The envelopes stay the same.' },
     { q: 'How do I share it?', a: 'From "My fireplace" you can send it by WhatsApp or email, post it to your Instagram story or download an image with your link. Always share the link, never your code.' },
@@ -43,9 +42,8 @@ const EN: { h: string; items: Q[] }[] = [
     { q: 'What happens to my wishes afterwards?', a: 'You can read them online from 1 January and download them all as a keepsake PDF. Everything is deleted on 31 January 2027, so download it before then.' },
   ] },
   { h: 'If you are leaving a wish', items: [
-    { q: 'Who can read my wish?', a: 'Only the owner of the fireplace, and only from 1 January. Nobody else can see it, not even someone with the link.' },
+    { q: 'Who can read my wish?', a: 'Only the owner of the fireplace, and only from 1 January. Until then they do not know the envelope is from you either: your name appears when it is opened.' },
     { q: 'How much can I write?', a: 'Up to 500 characters. Enough to say what you mean without writing a whole letter.' },
-    { q: 'Can I change or delete my envelope?', a: `Once it is left, it cannot be changed on the website. If you made a mistake, write to ${BRAND.contact} and we will delete it.` },
     { q: 'Can I leave an envelope after 1 January?', a: 'No. At midnight the fireplace closes and the envelopes start opening.' },
     { q: 'It says the fireplace is full', a: `Each fireplace holds up to ${MAX_SOBRES} envelopes. You can always light your own.` },
   ] },

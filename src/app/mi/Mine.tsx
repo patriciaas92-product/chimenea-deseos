@@ -192,7 +192,6 @@ export function Mine() {
             <div className="grapes" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} className={`grape ${i < n ? 'on' : ''}`} />)}</div>
             {n > 12 && <p className="help">{n >= MAX_SOBRES ? t('llenaMia') : t('enCesta')}</p>}
             <p className="lead" style={{ marginTop: 18 }}>{t('seAbrenEn')} <strong style={{ color: 'var(--gold-2)' }}>{cd?.text}</strong>{t('seAbrenCuando')}</p>
-            {n > 0 && <p className="help">{t('de', { list: ch.sobres.map((s) => s.from_name).join(', ') })}</p>}
             <span className="label">{t('masSobres')}</span>
             <Share link={link} slug={ch.slug} />
             <span className="label" id="pared-mi" style={{ marginTop: 32 }}>{t('pared')}</span>
@@ -272,7 +271,7 @@ function Letter({ s, kicker, next, nextLabel, onNext, onClose }: { s: Sobre; kic
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="carta-t" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="modal-close" aria-label={t('cerrar')} onClick={onClose} autoFocus>×</button>
         <div className="kicker">{kicker}</div>
-        <h2 id="carta-t" style={{ margin: '8px 0 0', font: '500 28px var(--serif)', color: 'var(--cream)' }}>{t('deseoDe', { name: s.from_name })}</h2>
+        <h2 id="carta-t" style={{ margin: '8px 0 0', font: '500 28px var(--serif)', color: 'var(--cream)' }}>{t('deseoDe', { name: s.from_name ?? '' })}</h2>
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 14 }}><Envelope e={s} open scale={0.9} /></div>
         <div className={`letter ${len > 380 ? 'xlong' : len > 150 ? 'long' : ''}`} key={s.id}>
           <p>{s.msg}</p>

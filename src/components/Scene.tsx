@@ -50,7 +50,7 @@ export function Scene({ wall, sobres, opened = [], waiting, onPick, onBasket, ba
         </div>
       );
     const isOpen = opened.includes(s.id);
-    const label = t(isOpen ? 'sobreAbierto' : onPick ? 'abrirSobreDe' : 'sobreDe', { name: s.from_name });
+    const label = s.from_name ? t(isOpen ? 'sobreAbierto' : onPick ? 'abrirSobreDe' : 'sobreDe', { name: s.from_name }) : t('sobreSorpresa');
     const env = <Envelope e={s} open={isOpen} />;
     return (
       <div key={s.id} className="slot">

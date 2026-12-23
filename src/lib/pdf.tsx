@@ -95,7 +95,7 @@ function Wish({ s, label, serif }: { s: Sobre; label: string; serif: string }) {
       <View style={{ flex: 1, marginLeft: 12 }}>
         <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 7, letterSpacing: 1.6, color: C.label }}>{label}</Text>
         <Text style={{ fontFamily: serif, fontSize: 12.5, lineHeight: 1.45, color: C.text, marginTop: 4 }}>{s.msg}</Text>
-        <Text style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 12.5, color: C.brown, textAlign: 'right', marginTop: 4 }}>— {s.from_name}</Text>
+        <Text style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 12.5, color: C.brown, textAlign: 'right', marginTop: 4 }}>— {s.from_name ?? ''}</Text>
       </View>
     </View>
   );
@@ -108,7 +108,7 @@ export async function deseosPdf(ch: Chimenea, lang: Lang, site: string) {
   const img = await fireplacePng(ch);
   const sobres = ch.sobres.filter((s) => s.msg);
   const shelf = sobres.slice(0, 12), basket = sobres.slice(12);
-  const people = new Set(sobres.map((s) => s.from_name.trim().toLowerCase())).size;
+  const people = new Set(sobres.map((s) => (s.from_name ?? '').trim().toLowerCase())).size;
   const st = StyleSheet.create({
     page: { backgroundColor: C.paper, paddingTop: 44, paddingBottom: 54, paddingHorizontal: 50 },
     head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', borderBottomWidth: 1.2, borderBottomColor: C.gold, paddingBottom: 8, marginBottom: 4 },
