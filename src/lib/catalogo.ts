@@ -76,11 +76,20 @@ export const MAX_SOBRES = 25;
 export const MAX_NAME = 30;
 
 export const BRAND = {
-  instagram: 'patriandart',
-  instagramUrl: 'https://instagram.com/patriandart',
+  name: 'Patricia Álvarez',
+  // UTM para que Patricia vea en su portfolio cuántas visitas llegan desde la chimenea.
+  url: 'https://www.patriciaalvarezsuarez.com/?utm_source=chimenea&utm_medium=referral&utm_campaign=chimenea2027',
+  contact: 'hola@chimeneadedeseos.app',
   // Se rellena si Patricia activa Buy Me a Coffee (decidido: lanzar sin él).
   coffeeUrl: process.env.NEXT_PUBLIC_COFFEE_URL || '',
 };
+
+/** Texto exacto de la casilla de novedades. Se guarda tal cual como prueba del consentimiento. */
+export const CONSENT_VERSION = 'v1-2026-12-23';
+export const CONSENT_TEXT = {
+  es: 'Quiero enterarme de los próximos proyectos de Patricia Álvarez. Es opcional.',
+  en: 'I want to hear about upcoming projects by Patricia Álvarez. Optional.',
+} as const;
 
 export const has = <T extends readonly { id: string }[]>(list: T, v: unknown): v is T[number]['id'] =>
   typeof v === 'string' && list.some((x) => x.id === v);

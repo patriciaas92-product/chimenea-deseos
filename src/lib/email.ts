@@ -52,6 +52,8 @@ const T = {
     newCodeBtn: 'Crear un código nuevo',
     notYou: 'Si no lo has pedido tú, ignora este correo: tu código de siempre sigue funcionando.',
     recSubject: 'Crea un código nuevo para tu chimenea',
+    unsubLead: 'Te apuntaste a los próximos proyectos de Patricia Álvarez. Si cambias de idea:',
+    unsubLink: 'darme de baja',
   },
   en: {
     madeBy: 'Made with love by',
@@ -82,20 +84,22 @@ const T = {
     newCodeBtn: 'Create a new code',
     notYou: "If you didn't ask for this, ignore this email: your current code still works.",
     recSubject: 'Create a new code for your fireplace',
+    unsubLead: 'You signed up for upcoming projects by Patricia Álvarez. If you change your mind:',
+    unsubLink: 'unsubscribe',
   },
 } satisfies Record<Lang, unknown>;
 
-function shell(lang: Lang, inner: string) {
+function shell(lang: Lang, inner: string, extra = '') {
   return `<!doctype html><html lang="${lang}"><body style="margin:0;background:#e9e4da;font-family:Helvetica,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9e4da;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
 ${inner}
 <tr><td style="background:#16140f;padding:20px 32px;color:#cfc4b2;font-size:13px;line-height:1.6">
-${T[lang].madeBy} <a href="${BRAND.instagramUrl}" style="color:#e4c77a;font-weight:bold;text-decoration:none">@${BRAND.instagram}</a>
+${T[lang].madeBy} <a href="${BRAND.url}" style="color:#e4c77a;font-weight:bold;text-decoration:none">${BRAND.name}</a>${extra}
 </td></tr></table></td></tr></table></body></html>`;
 }
 
-export async function correoBienvenida(p: { to: string; lang: Lang; name: string; code: string; link: string; mine: string; image: string }) {
+export async function correoBienvenida(p: { to: string; lang: Lang; name: string; code: string; link: string; mine: string; image: string; unsub?: string }) {
   const L = T[p.lang];
   const code = esc(p.code), link = esc(p.link), mine = esc(p.mine), image = esc(p.image);
   const steps = L.steps(`<a href="${link}" style="color:#8a6a1f">${link}</a>`);
@@ -116,8 +120,8 @@ export async function correoBienvenida(p: { to: string; lang: Lang; name: string
 <div style="font-family:Georgia,serif;font-size:18px;color:#1d1a16">${L.how}</div>
 <ol style="margin:10px 0 0;padding-left:20px">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
 <p style="margin:20px 0 0;font-size:13px;color:#7a7266">${L.keep}</p>
-</td></tr>`);
-  const text = `${L.hello(p.name)}\n\n${L.textCode}: ${p.code}\n${L.textMine}: ${p.mine}\n${L.textLink}: ${p.link}\n\n${L.opens}\n\n${L.madeByText} @${BRAND.instagram}`;
+</td></tr>`, p.unsub ? `<br><span style="color:#8f8576">${L.unsubLead} <a href="${esc(p.unsub)}" style="color:#cfc4b2">${L.unsubLink}</a></span>` : '');
+  const text = `${L.hello(p.name)}\n\n${L.textCode}: ${p.code}\n${L.textMine}: ${p.mine}\n${L.textLink}: ${p.link}\n\n${L.opens}\n\n${L.madeByText} ${BRAND.name} · ${BRAND.url}${p.unsub ? `\n\n${L.unsubLead} ${p.unsub}` : ''}`;
   return send(p.to, L.subject, html, text);
 }
 

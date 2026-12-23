@@ -119,7 +119,7 @@ export function Home() {
 
             <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginTop: 20, fontSize: 14, lineHeight: 1.5, color: 'var(--muted)', cursor: 'pointer' }}>
               <input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} style={{ width: 18, height: 18, margin: '2px 0 0', accentColor: '#c9a24a', flex: 'none' }} />
-              <span>{t('news1')} <strong style={{ color: 'var(--beige)' }}>@patriandart</strong>. {t('news2')}</span>
+              <span>{t('news1')} <strong style={{ color: 'var(--beige)' }}>Patricia Álvarez</strong>. {t('news2')}</span>
             </label>
 
             {error && <p className="error" role="alert">{error}</p>}

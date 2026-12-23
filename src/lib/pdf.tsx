@@ -120,11 +120,11 @@ export async function deseosPdf(ch: Chimenea, lang: Lang, site: string) {
       <Text style={{ fontFamily: 'Helvetica', fontSize: 8, color: C.label }}>{L.title(ch.owner_name)} · 2027</Text>
     </View>
   );
-  const footer = <Text style={st.foot} fixed render={({ pageNumber }) => `by @${BRAND.instagram} · ${pageNumber}`} />;
+  const footer = <Text style={st.foot} fixed render={({ pageNumber }) => `by ${BRAND.name} · ${pageNumber}`} />;
   const host = site.replace(/^https?:\/\//, '');
 
   const doc = (
-    <Document title={L.title(ch.owner_name)} author={`@${BRAND.instagram}`} language={lang}>
+    <Document title={L.title(ch.owner_name)} author={BRAND.name} language={lang}>
       <Page size="A4" style={{ backgroundColor: '#140d0b', padding: 0 }}>
         <View style={{ position: 'absolute', top: 18, left: 18, right: 18, bottom: 18, borderWidth: 0.8, borderColor: C.gold }} />
         <View style={{ position: 'absolute', top: 22, left: 22, right: 22, bottom: 22, borderWidth: 0.5, borderColor: '#5a4a2a' }} />
@@ -136,7 +136,7 @@ export async function deseosPdf(ch: Chimenea, lang: Lang, site: string) {
           <Image src={{ data: img, format: 'png' }} style={{ width: 400, height: 323, marginTop: 34, borderWidth: 1.2, borderColor: C.gold }} />
           <Text style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 17, color: '#efe6d6', marginTop: 26 }}>{sobres.length ? L.count(sobres.length, people) : L.empty}</Text>
         </View>
-        <Text style={{ position: 'absolute', bottom: 44, left: 0, right: 0, textAlign: 'center', fontFamily: 'Helvetica', fontSize: 8.5, color: C.gold }}>by @{BRAND.instagram}</Text>
+        <Text style={{ position: 'absolute', bottom: 44, left: 0, right: 0, textAlign: 'center', fontFamily: 'Helvetica', fontSize: 8.5, color: C.gold }}>by {BRAND.name}</Text>
       </Page>
 
       {shelf.length > 0 && (

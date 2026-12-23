@@ -46,7 +46,7 @@ export async function card(ch: Chimenea | null, kind: 'og' | 'story' | 'square',
   const pill = (size: number) => link && (
     <div style={{ display: 'flex', padding: `${size * 0.6}px ${size * 1.2}px`, borderRadius: 80, background: '#f5ecdc', color: '#0f0e0c', fontSize: size, fontWeight: 600 }}>{link}</div>
   );
-  const by = (size: number) => <div style={{ display: 'flex', fontSize: size, color: '#c9a24a' }}>by @{BRAND.instagram}</div>;
+  const by = (size: number) => <div style={{ display: 'flex', fontSize: size, color: '#c9a24a' }}>by {BRAND.name}</div>;
 
   if (kind === 'story')
     return new ImageResponse(

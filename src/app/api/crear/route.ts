@@ -1,14 +1,15 @@
 import { db, nuevoCodigo, nuevoSlug, siteUrl, validEmail, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
 import { correoBienvenida } from '@/lib/email';
-import { WALLS, has, MAX_NAME } from '@/lib/catalogo';
-import { isLang } from '@/lib/i18n';
+import { WALLS, has, MAX_NAME, CONSENT_TEXT, CONSENT_VERSION } from '@/lib/catalogo';
+import { createHash, randomBytes } from 'node:crypto';
+import { isLang, type Lang } from '@/lib/i18n';
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const name = cleanText(body.name, MAX_NAME);
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   const wall = has(WALLS, body.wall) ? body.wall : 'madera';
-  const lang = isLang(body.lang) ? body.lang : 'es';
+  const lang: Lang = isLang(body.lang) ? body.lang : 'es';
   const tz = typeof body.tz === 'string' ? body.tz.slice(0, 64) : 'Europe/Madrid';
   if (!name || !validEmail(email)) return Response.json({ error: 'datos' }, { status: 400 });
   if (pareceRobot(body)) return Response.json({ error: 'datos' }, { status: 400 });
@@ -26,7 +27,20 @@ export async function POST(req: Request) {
     }
     const base = siteUrl(req);
     const link = `${base}/c/${slug}`;
-    const sent = await correoBienvenida({ to: email, lang, name, code, link, mine: `${base}/mi?c=${encodeURIComponent(code)}`, image: `${link}/imagen?lang=${lang}` });
+    // Casilla de novedades: se guarda la prueba del consentimiento (fecha, texto exacto, versión, huella de IP).
+    let unsub: string | undefined;
+    if (body.news === true) {
+      const token = randomBytes(24).toString('base64url');
+      const { error: e2 } = await db().rpc('registrar_consentimiento', {
+        p_email: email, p_name: name, p_lang: lang, p_slug: slug,
+        p_text: CONSENT_TEXT[lang], p_version: CONSENT_VERSION,
+        p_ip_hash: createHash('sha256').update(ipDe(req)).digest('hex'),
+        p_ua: req.headers.get('user-agent') || '', p_token: token,
+      });
+      if (e2) console.error('[crear] consentimiento', e2.message);
+      else unsub = `${base}/baja?t=${token}`;
+    }
+    const sent = await correoBienvenida({ to: email, lang, name, code, link, mine: `${base}/mi?c=${encodeURIComponent(code)}`, image: `${link}/imagen?lang=${lang}`, unsub });
     return Response.json({ slug, code, link, emailSent: sent });
   }
   return Response.json({ error: 'servidor' }, { status: 500 });
