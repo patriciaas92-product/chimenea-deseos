@@ -79,3 +79,9 @@ Hay un control **Alto en FALLA** (S4.5, sin limitación de peticiones) y dos **M
 - Validación de colores con `Object.hasOwn`: **corregido**.
 - Pendiente: dominio verificado en Resend + EMAIL_FROM; borrar chimeneas de prueba; recuperación en dos pasos y antispam al crear (propuestas).
 - 22/12, 15:45: **recuperación en dos pasos** (enlace de un solo uso, caduca en 30 min, el código solo cambia al pulsar «Crear mi código nuevo»; `nuevo_codigo` ya no lo puede ejecutar anon). Probado: primer uso 200, segundo 410, el código nuevo entra. **Trampa para robots** (campo oculto y mínimo 2 s) al crear chimenea y dejar sobre.
+
+## Actualización 23/12/2026: correo con dominio propio
+- Dominio chimeneadedeseos.app verificado en Resend (DKIM + return-path `send`, región eu-west-1), registros creados por Resend en Vercel DNS.
+- EMAIL_FROM = `La chimenea de deseos <hola@chimeneadedeseos.app>`. Los correos ya no dependen del remitente de pruebas de Resend.
+- Respuestas: MX de ImprovMX en el dominio raíz; hola@ se reenvía al buzón de la dueña. SPF raíz solo para ImprovMX (el envío de Resend usa el subdominio `send`).
+- Pendiente opcional: registro DMARC (`_dmarc`, p=none) para mejorar la entrega.
