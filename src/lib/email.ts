@@ -54,6 +54,10 @@ const T = {
     recSubject: 'Crea un código nuevo para tu chimenea',
     unsubLead: 'Te apuntaste a los próximos proyectos de Patricia Álvarez. Si cambias de idea:',
     unsubLink: 'darme de baja',
+    avisoSubject: 'Te avisaremos de la chimenea de 2028',
+    avisoTitle: 'Apuntado. Te avisaremos.',
+    avisoLead: 'Cuando la chimenea de 2028 esté lista, en diciembre, te escribiremos para que enciendas la tuya. De vez en cuando también te contaremos los próximos proyectos de Patricia Álvarez.',
+    avisoUnsub: 'Si no te apuntaste tú o cambias de idea:',
   },
   en: {
     madeBy: 'Made with love by',
@@ -86,6 +90,10 @@ const T = {
     recSubject: 'Create a new code for your fireplace',
     unsubLead: 'You signed up for upcoming projects by Patricia Álvarez. If you change your mind:',
     unsubLink: 'unsubscribe',
+    avisoSubject: "We'll let you know about the 2028 fireplace",
+    avisoTitle: "You're on the list.",
+    avisoLead: "When the 2028 fireplace is ready in December, we'll write so you can light yours. Now and then we'll also tell you about upcoming projects by Patricia Álvarez.",
+    avisoUnsub: "If you didn't sign up or change your mind:",
   },
 } satisfies Record<Lang, unknown>;
 
@@ -138,4 +146,16 @@ export async function correoRecuperar(p: { to: string; lang: Lang; items: { name
 <p style="margin-top:20px;font-size:13px;color:#8f8576">${L.notYou}</p></td></tr>`);
   const text = `${L.newCodeLead}\n\n` + p.items.map((it) => `${L.fireplaceOf(it.name)}: ${it.link}`).join('\n') + `\n\n${L.notYou}`;
   return send(p.to, L.recSubject, html, text);
+}
+
+export async function correoAviso(p: { to: string; lang: Lang; unsub: string }) {
+  const L = T[p.lang];
+  const unsub = esc(p.unsub);
+  const html = shell(p.lang, `<tr><td style="background:#0f0e0c;padding:32px;color:#efe6d6">
+<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#c9a24a">${L.kicker}</div>
+<h1 style="margin:12px 0 0;font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#f5ecdc">${L.avisoTitle}</h1>
+<p style="color:#cfc4b2;font-size:15px;line-height:1.6">${L.avisoLead}</p></td></tr>`,
+    `<br><span style="color:#8f8576">${L.avisoUnsub} <a href="${unsub}" style="color:#cfc4b2">${L.unsubLink}</a></span>`);
+  const text = `${L.avisoTitle}\n\n${L.avisoLead}\n\n${L.madeByText} ${BRAND.name} · ${BRAND.url}\n\n${L.avisoUnsub} ${p.unsub}`;
+  return send(p.to, L.avisoSubject, html, text);
 }

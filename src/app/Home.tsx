@@ -5,6 +5,7 @@ import { Scene, WallSwatch } from '@/components/Scene';
 import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
 import { Honeypot } from '@/components/Honeypot';
+import { Aviso, useTemporadaCerrada } from '@/components/Aviso';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
 import { WALLS, MAX_NAME, type Sobre, type Wall } from '@/lib/catalogo';
@@ -31,6 +32,7 @@ export function Home() {
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState<Created | null>(null);
   const { lang, t } = useLang();
+  const apagada = useTemporadaCerrada();
   const [web, setWeb] = useState('');
   const t0 = useRef(0);
   useEffect(() => {
@@ -52,6 +54,10 @@ export function Home() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current }),
       });
+      if (res.status === 410) {
+        window.location.reload(); // la temporada acaba de terminar: se enseña la portada de «hasta diciembre»
+        return;
+      }
       if (!res.ok) throw new Error();
       const data: Created = await res.json();
       try {
@@ -66,6 +72,21 @@ export function Home() {
       setBusy(false);
     }
   };
+
+  if (apagada && step !== 'listo')
+    return (
+      <main className="hero">
+        <div className="hero-scene"><Scene wall="madera" sobres={DEMO} /></div>
+        <div className="hero-text">
+          <div className="kicker">{t('apagadaKicker')}</div>
+          <h1>{t('apagadaTitulo')}</h1>
+          <p className="lead">{t('apagadaLead')}</p>
+          <Aviso />
+          <Link className="btn-ghost" href="/mi" style={{ marginTop: 22, width: '100%' }}>{t('apagadaYaTengo')}</Link>
+          <Footer />
+        </div>
+      </main>
+    );
 
   if (step === 'portada')
     return (

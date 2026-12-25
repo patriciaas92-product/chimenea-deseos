@@ -90,5 +90,29 @@ export const CONSENT_TEXT = {
   en: 'I want to hear about upcoming projects by Patricia Álvarez. Optional. | By creating it you accept the privacy policy and confirm you are 14 or older.',
 } as const;
 
+/** Texto exacto del formulario «Avísame» que sale cuando la temporada ya ha terminado. */
+export const AVISO_VERSION = 'aviso-v1-2026-12-25';
+export const AVISO_TEXT = {
+  es: 'Avísame. | Te escribiremos para avisarte de la chimenea de 2028 y de los próximos proyectos de Patricia Álvarez. Puedes darte de baja con un clic. | Al apuntarte aceptas la política de privacidad y confirmas que tienes 14 años o más.',
+  en: 'Let me know. | We will write to tell you about the 2028 fireplace and upcoming projects by Patricia Álvarez. You can unsubscribe in one click. | By signing up you accept the privacy policy and confirm you are 14 or older.',
+} as const;
+
+/**
+ * La temporada termina el 1 de enero de 2027 a las 00:00. En el navegador se mira la hora local.
+ * En el servidor se mira la zona que manda el navegador y, como tope, las 12:00 UTC del 1 de enero
+ * (cuando ya es 1 de enero en todo el mundo), para que una zona inventada no alargue la temporada.
+ */
+export const FIN_TEMPORADA_UTC = Date.UTC(2027, 0, 1, 12);
+export function temporadaCerrada(now = new Date(), tz?: string) {
+  if (now.getTime() >= FIN_TEMPORADA_UTC) return true;
+  if (!tz) return now.getTime() >= new Date(2027, 0, 1).getTime();
+  try {
+    const y = Number(new Intl.DateTimeFormat('en', { timeZone: tz, year: 'numeric' }).format(now));
+    return y >= 2027;
+  } catch {
+    return now.getTime() >= Date.UTC(2026, 11, 31, 10); // zona no válida: la primera del mundo (UTC+14)
+  }
+}
+
 export const has = <T extends readonly { id: string }[]>(list: T, v: unknown): v is T[number]['id'] =>
   typeof v === 'string' && list.some((x) => x.id === v);

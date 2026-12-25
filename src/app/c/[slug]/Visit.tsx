@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Scene } from '@/components/Scene';
 import { Envelope } from '@/components/Envelope';
 import { Footer } from '@/components/Footer';
+import { Aviso, useTemporadaCerrada } from '@/components/Aviso';
 import { Honeypot } from '@/components/Honeypot';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
@@ -23,6 +24,7 @@ export function Visit() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
   const { t } = useLang();
+  const apagada = useTemporadaCerrada();
   const [web, setWeb] = useState('');
   const t0 = useRef(0);
   useEffect(() => {
@@ -95,8 +97,17 @@ export function Visit() {
         ) : ch.open ? (
           <div>
             <h1 className="h1">{t('yaAbiertaTitulo')}</h1>
-            <p className="lead">{t('yaAbiertaLead', { name: ch.owner_name })}</p>
-            <Link className="btn block" href="/" style={{ marginTop: 22 }}>{t('crearMia')}</Link>
+            {apagada ? (
+              <>
+                <p className="lead">{t('yaAbiertaLead2', { name: ch.owner_name })}</p>
+                <Aviso slug={ch.slug} />
+              </>
+            ) : (
+              <>
+                <p className="lead">{t('yaAbiertaLead', { name: ch.owner_name })}</p>
+                <Link className="btn block" href="/" style={{ marginTop: 22 }}>{t('crearMia')}</Link>
+              </>
+            )}
             <Footer />
           </div>
         ) : (

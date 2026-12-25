@@ -178,3 +178,11 @@ button.basket { cursor: pointer; }
 .share-more summary::before { content: '+ '; }
 .share-more[open] summary::before { content: '− '; }
 .share-more .share-list { margin-top: 8px; }
+
+/* «Avísame» (después del 1 de enero) */
+.aviso { margin-top: 18px; }
+.aviso-row { display: flex; gap: 10px; }
+.aviso-row .input { flex: 1; min-width: 0; margin: 0; }
+.aviso-row .btn { flex: none; white-space: nowrap; }
+.aviso-ok { margin-top: 18px; color: var(--beige); }
+@media (max-width: 420px) { .aviso-row { flex-direction: column; } }

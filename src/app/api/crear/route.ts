@@ -1,6 +1,6 @@
 import { db, huella, nuevoCodigo, nuevoSlug, siteUrl, validEmail, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
 import { correoBienvenida } from '@/lib/email';
-import { WALLS, has, MAX_NAME, CONSENT_TEXT, CONSENT_VERSION } from '@/lib/catalogo';
+import { WALLS, has, MAX_NAME, CONSENT_TEXT, CONSENT_VERSION, temporadaCerrada } from '@/lib/catalogo';
 import { randomBytes } from 'node:crypto';
 import { isLang, type Lang } from '@/lib/i18n';
 
@@ -13,6 +13,8 @@ export async function POST(req: Request) {
   const tz = typeof body.tz === 'string' ? body.tz.slice(0, 64) : 'Europe/Madrid';
   if (!name || !validEmail(email)) return Response.json({ error: 'datos' }, { status: 400 });
   if (pareceRobot(body)) return Response.json({ error: 'datos' }, { status: 400 });
+  // Desde el 1 de enero no se crean chimeneas: nacerían abiertas, vacías y se borrarían el 31.
+  if (temporadaCerrada(new Date(), tz)) return Response.json({ error: 'cerrada' }, { status: 410 });
   if (!(await limitar(`crear:${ipDe(req)}`, 10, 3600)) || !(await limitar(`crear-correo:${email}`, 5, 86400))) return demasiados();
 
   for (let i = 0; i < 3; i++) {
