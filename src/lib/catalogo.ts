@@ -81,8 +81,6 @@ export const BRAND = {
   // UTM para que Patricia vea en su portfolio cuántas visitas llegan desde la chimenea.
   url: 'https://www.patriciaalvarezsuarez.com/?utm_source=chimenea&utm_medium=referral&utm_campaign=chimenea2027',
   contact: 'hola@chimeneadedeseos.app',
-  // Se rellena si Patricia activa Buy Me a Coffee (decidido: lanzar sin él).
-  coffeeUrl: process.env.NEXT_PUBLIC_COFFEE_URL || '',
 };
 
 /** Texto exacto de la casilla de novedades. Se guarda tal cual como prueba del consentimiento. */
