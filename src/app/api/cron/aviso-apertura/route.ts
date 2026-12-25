@@ -24,7 +24,7 @@ export async function GET(req: Request) {
   if (!(await limitar('cron:aviso-apertura', 1, 20 * 3600))) return Response.json({ enviados: 0, motivo: 'ya_hoy' });
   const ok = await correosApertura(
     items.map((x) => ({ to: x.email, lang: isLang(x.lang) ? x.lang : 'es', name: x.name, n: Number(x.n) })),
-    `${siteUrl(req)}/mi`,
+    `${siteUrl(req)}/mi?o=aviso`,
   );
   if (!ok) return Response.json({ error: 'envio' }, { status: 502 });
   const { error: e2 } = await db().rpc('marcar_avisos', { p_secret: secret, p_slugs: items.map((x) => x.slug) });

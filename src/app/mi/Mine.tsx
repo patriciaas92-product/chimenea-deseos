@@ -9,7 +9,7 @@ import { Footer } from '@/components/Footer';
 import { Titulo, useLang } from '@/components/Lang';
 import { MAX_SOBRES, WALLS, type Chimenea, type Sobre, type Wall } from '@/lib/catalogo';
 import type { Key } from '@/lib/i18n';
-import { trackOnce } from '@/lib/track';
+import { track, trackOnce } from '@/lib/track';
 import { Opinion } from '@/components/Opinion';
 
 const KEY = 'chimenea-code';
@@ -60,6 +60,17 @@ export function Mine() {
 
   useEffect(() => {
     // El enlace del correo lleva el código tras «#», que el navegador no envía al servidor (no queda en registros).
+    // Botones de los correos: ?o=bienvenida|aviso, para saber si el correo hace volver (sin saber quién).
+    const o = new URLSearchParams(window.location.search).get('o');
+    if (o === 'bienvenida' || o === 'aviso') {
+      try {
+        if (!sessionStorage.getItem(`o-${o}`)) {
+          sessionStorage.setItem(`o-${o}`, '1');
+          track('desde_correo', o);
+        }
+      } catch {}
+      window.history.replaceState(null, '', '/mi' + window.location.hash);
+    }
     const fromHash = new URLSearchParams(window.location.hash.slice(1)).get('c');
     const fromUrl = fromHash || params.get('c');
     const c = fromUrl || (typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : '') || '';

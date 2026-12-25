@@ -1,6 +1,6 @@
 import { evento, ipDe, limitar } from '@/lib/server';
 
-const TIPOS = new Set(['portada', 'crear_inicio', 'compartir', 'visita', 'sobre_inicio', 'mi_entra', 'leidos_todos', 'apagada']);
+const TIPOS = new Set(['portada', 'crear_inicio', 'compartir', 'visita', 'sobre_inicio', 'mi_entra', 'leidos_todos', 'apagada', 'desde_correo']);
 
 /** Eventos de analítica que manda el navegador (los importantes se apuntan en el servidor). */
 export async function POST(req: Request) {

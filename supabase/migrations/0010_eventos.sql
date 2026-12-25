@@ -19,7 +19,7 @@ returns void language plpgsql security definer set search_path = public as $$
 begin
   if p_tipo not in ('portada','crear_inicio','crear_ok','compartir','visita','sobre_inicio','sobre_ok',
                     'mi_entra','leidos_todos','pdf','aviso_ok','apagada','opinion_ok',
-                    'portfolio','correo_ok','correo_error','limite','pared_cambio') then
+                    'portfolio','correo_ok','correo_error','limite','pared_cambio','desde_correo') then
     return;
   end if;
   insert into eventos (tipo, dato, lang, canal, disp)

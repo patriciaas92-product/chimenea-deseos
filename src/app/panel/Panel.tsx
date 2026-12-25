@@ -113,6 +113,7 @@ export function Panel() {
       <Fila label="Empiezan a crear" v={inicio} base={portada} top={portada} />
       <Fila label="Crean su chimenea" v={creadas} base={inicio} top={portada} />
       <Fila label="Pulsan compartir" v={Math.min(compartir, creadas)} base={creadas} top={portada} />
+      <Fila label="Vuelven desde el correo de bienvenida" v={e('desde_correo:bienvenida')} base={creadas} top={portada} />
       <Fila label="Reciben su primer sobre" v={k.chimeneas_con_sobre} base={k.chimeneas} top={portada} />
       {minimo && <p className="pdrop">El mayor abandono ahora: {minimo[1]} ({minimo[0]}% lo hace).</p>}
 
@@ -175,6 +176,7 @@ export function Panel() {
 
       <h2>El 1 de enero</h2>
       <Fila label="Vuelven a abrir su chimenea" v={e('mi_entra:abierta')} base={k.chimeneas} top={k.chimeneas} />
+      <Fila label="Llegan desde el aviso del 1 de enero" v={e('desde_correo:aviso')} base={e('correo_ok:apertura')} top={k.chimeneas} />
       <Fila label="Leen todos los deseos" v={e('leidos_todos')} base={e('mi_entra:abierta')} top={k.chimeneas} />
       <Fila label="Descargan el PDF" v={e('pdf')} base={e('mi_entra:abierta')} top={k.chimeneas} />
       <p className="psub">¿Valoran el PDF? De quien lee todos los deseos, el {pct(e('pdf'), e('leidos_todos'))}% lo descarga.</p>
