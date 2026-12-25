@@ -8,6 +8,7 @@ type K = {
   idiomas: Record<string, number>;
   por_canal?: Record<string, number>;
   por_disp?: Record<string, number>;
+  opiniones?: { at: string; texto: string; nombre: string | null; publicar: boolean; lang: string }[];
 };
 
 const STORE = 'panel-key';
@@ -136,6 +137,14 @@ export function Panel() {
       <Fila label="Leen todos los deseos" v={e('leidos_todos')} base={e('mi_entra:abierta')} top={k.chimeneas} />
       <Fila label="Descargan el PDF" v={e('pdf')} base={e('mi_entra:abierta')} top={k.chimeneas} />
       <Fila label="Se apuntan a «Avísame»" v={sum('aviso_ok')} top={Math.max(1, e('apagada'))} />
+
+      <h2>Opiniones ({(k.opiniones || []).length})</h2>
+      {(k.opiniones || []).length === 0 ? <p className="psub">Aún no hay opiniones. Salen a partir del 1 de enero.</p> : (k.opiniones || []).map((o, i) => (
+        <div key={i} className="pop">
+          <p>«{o.texto}»</p>
+          <div className="psub">{o.publicar ? `✓ Se puede publicar · ${o.nombre || 'sin nombre'}` : 'Privada: no publicar'} · {new Date(o.at).toLocaleDateString('es-ES')}</div>
+        </div>
+      ))}
 
       <div className="ptiles">
         <div className="pt"><b>{pct(es, es + en)}%</b><span>en español · {pct(en, es + en)}% en inglés</span></div>

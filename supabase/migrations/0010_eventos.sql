@@ -18,7 +18,7 @@ create or replace function public.registrar_evento(p_tipo text, p_dato text, p_l
 returns void language plpgsql security definer set search_path = public as $$
 begin
   if p_tipo not in ('portada','crear_inicio','crear_ok','compartir','visita','sobre_inicio','sobre_ok',
-                    'mi_entra','leidos_todos','pdf','aviso_ok','apagada') then
+                    'mi_entra','leidos_todos','pdf','aviso_ok','apagada','opinion_ok') then
     return;
   end if;
   insert into eventos (tipo, dato, lang, canal, disp)
@@ -29,6 +29,34 @@ begin
 end $$;
 revoke execute on function public.registrar_evento(text,text,text,text,text) from public, authenticated;
 grant execute on function public.registrar_evento(text,text,text,text,text) to anon;
+
+-- Opiniones del 1 de enero («¿Te ha gustado?»). Sin correo ni chimenea asociada. El nombre solo
+-- se guarda si la persona marca que se puede publicar su comentario con su nombre.
+create table if not exists public.opiniones (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  texto text not null check (char_length(texto) between 1 and 500),
+  nombre text check (nombre is null or char_length(nombre) between 1 and 30),
+  publicar boolean not null default false,
+  consent_text text,
+  lang text check (lang in ('es', 'en'))
+);
+alter table public.opiniones enable row level security;
+revoke all on public.opiniones from public, anon, authenticated;
+
+create or replace function public.dejar_opinion(p_texto text, p_nombre text, p_publicar boolean, p_consent text, p_lang text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if char_length(coalesce(trim(p_texto), '')) not between 1 and 500 then raise exception 'datos'; end if;
+  insert into opiniones (texto, nombre, publicar, consent_text, lang)
+  values (trim(p_texto),
+          case when coalesce(p_publicar, false) then nullif(left(trim(coalesce(p_nombre, '')), 30), '') end,
+          coalesce(p_publicar, false),
+          case when coalesce(p_publicar, false) then left(p_consent, 300) end,
+          case when p_lang in ('es', 'en') then p_lang end);
+end $$;
+revoke execute on function public.dejar_opinion(text,text,boolean,text,text) from public, authenticated;
+grant execute on function public.dejar_opinion(text,text,boolean,text,text) to anon;
 
 -- Resumen para el panel. Solo con la clave del servidor.
 create or replace function public.kpis(p_secret text, p_desde timestamptz default '2026-12-01')
@@ -56,6 +84,8 @@ begin
     'chimeneas_12', (select count(*) from chimeneas c where (select count(*) from sobres s where s.chimenea_id = c.id) >= 12),
     'sobres', (select count(*) from sobres),
     'novedades', (select count(*) from suscriptores where email is not null),
+    'opiniones', (select coalesce(json_agg(o order by o.at desc), '[]') from (
+        select at, texto, nombre, publicar, lang from opiniones order by at desc limit 100) o),
     'idiomas', (select coalesce(json_object_agg(lang, n), '{}') from (select lang, count(*) n from chimeneas group by 1) l)
   ) into v;
   return v;
@@ -73,6 +103,7 @@ begin
   if now() >= timestamptz '2028-02-01 00:00 Europe/Madrid' then
     delete from suscriptores;
     delete from eventos;
+    delete from opiniones;
   end if;
   delete from limites where at < now() - interval '1 day';
   delete from recuperaciones where expires_at < now() - interval '1 day';

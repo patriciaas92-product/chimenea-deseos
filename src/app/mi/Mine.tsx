@@ -10,6 +10,7 @@ import { Titulo, useLang } from '@/components/Lang';
 import { MAX_SOBRES, WALLS, type Chimenea, type Sobre, type Wall } from '@/lib/catalogo';
 import type { Key } from '@/lib/i18n';
 import { trackOnce } from '@/lib/track';
+import { Opinion } from '@/components/Opinion';
 
 const KEY = 'chimenea-code';
 
@@ -242,6 +243,7 @@ export function Mine() {
                   <div style={{ marginTop: 18 }}><button type="button" className="link-btn" onClick={descargarPdf} disabled={pdfBusy}>{pdfBusy ? t('pdfCreando') : t('pdfPeque')}</button></div>
                 )}
                 {pdfErr && <p className="error" role="alert">{t('pdfError')}</p>}
+                {readCount > 0 && <Opinion nombre={ch.owner_name} />}
               </>
             )}
             <div style={{ marginTop: 28, paddingTop: 16, borderTop: '1px solid var(--line)' }}><button type="button" className="link-btn" onClick={salir}>{t('salir')}</button></div>

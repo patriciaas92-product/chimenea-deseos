@@ -90,6 +90,12 @@ export const CONSENT_TEXT = {
   en: 'I want to hear about upcoming projects by Patricia Álvarez. Optional. | By creating it you accept the privacy policy and confirm you are 14 or older.',
 } as const;
 
+/** Texto exacto de la casilla para publicar una opinión con nombre. */
+export const OPINION_CONSENT = {
+  es: 'Puedes publicar mi comentario con mi nombre en tus redes y en tu portfolio. (opiniones-v1-2026-12-25)',
+  en: 'You can publish my comment with my name on your social media and portfolio. (opiniones-v1-2026-12-25)',
+} as const;
+
 /** Texto exacto del formulario «Avísame» que sale cuando la temporada ya ha terminado. */
 export const AVISO_VERSION = 'aviso-v1-2026-12-25';
 export const AVISO_TEXT = {
