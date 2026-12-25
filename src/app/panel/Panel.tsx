@@ -8,6 +8,8 @@ type K = {
   idiomas: Record<string, number>;
   por_canal?: Record<string, number>;
   por_disp?: Record<string, number>;
+  por_hora?: { hora: number; chimeneas: number; sobres: number }[];
+  hoy?: { correos: number; correo_error: number; limites: number };
   opiniones?: { at: string; texto: string; nombre: string | null; publicar: boolean; lang: string }[];
 };
 
@@ -72,6 +74,10 @@ export function Panel() {
   const pc = k.por_canal || {}, pd = k.por_disp || {};
   const canalesLlegada = Object.entries(pc).filter(([x]) => x.startsWith('visita:')).map(([x, v]) => [x.slice(7), v] as const).sort((a, b) => b[1] - a[1]);
   const nombreLlegada: Record<string, string> = { wa: 'WhatsApp', ig: 'Historia de Instagram', correo: 'Correo', copia: 'Enlace copiado', nativo: 'Compartir del móvil (app sin identificar)', directo: 'Directo o sin marca' };
+  const hoy = k.hoy || { correos: 0, correo_error: 0, limites: 0 };
+  const horas = Array.from({ length: 24 }, (_, h) => (k.por_hora || []).find((x) => x.hora === h) || { hora: h, chimeneas: 0, sobres: 0 });
+  const maxHora = Math.max(1, ...horas.map((h) => h.chimeneas + h.sobres));
+  const maxSobres = Math.max(1, ...k.por_dia.map((d) => d.sobres));
   const maxDia = Math.max(1, ...k.por_dia.map((d) => d.chimeneas));
   const es = k.idiomas.es || 0, en = k.idiomas.en || 0;
   const peor = [[pct(inicio, portada), 'pulsar «Crear»'], [pct(creadas, inicio), 'terminar de crear'], [pct(sobresOk, visitas), 'dejar un sobre al visitar']] as const;
@@ -84,10 +90,18 @@ export function Panel() {
       <div className="psub">Actualizado {at?.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })} · <button type="button" className="link-btn" onClick={() => cargar(sessionStorage.getItem(STORE) || key)}>actualizar</button></div>
       <div className="ptiles">
         <div className="pt"><b>{n(creadas)}</b><span>chimeneas creadas</span></div>
-        <div className="pt"><b>{n(sobresOk)}</b><span>sobres dejados</span></div>
+        <div className="pt"><b>{n(sobresOk)}</b><span>sobres recibidos · métrica norte</span></div>
         <div className="pt"><b>{k.chimeneas ? (k.sobres / k.chimeneas).toFixed(1).replace('.', ',') : '0'}</b><span>sobres por chimenea</span></div>
         <div className="pt"><b>{pct(k.chimeneas_12, k.chimeneas)}%</b><span>llegan a 12 uvas</span></div>
         <div className="pt pstar"><b>{creadas ? (trasSobre / creadas).toFixed(2).replace('.', ',') : '0'}</b><span>factor K: chimeneas nuevas que genera cada chimenea ({pct(trasSobre, sobresOk)}% de quienes dejan un sobre crean la suya)</span></div>
+      </div>
+
+      <h2>Salud de hoy</h2>
+      <div className="ptiles">
+        <div className={`pt ${hoy.correos >= 80 ? 'palerta' : ''}`}><b>{hoy.correos}/100</b><span>correos enviados hoy (límite gratis de Resend)</span></div>
+        <div className={`pt ${hoy.correo_error > 0 ? 'palerta' : ''}`}><b>{hoy.correo_error}</b><span>correos que Resend no aceptó hoy</span></div>
+        <div className={`pt ${hoy.limites >= 20 ? 'palerta' : ''}`}><b>{hoy.limites}</b><span>veces que saltó el límite antiabuso hoy</span></div>
+        <div className="pt"><b>{n(sum('portfolio'))}</b><span>clics a tu web ({e('portfolio:web')} web · {e('portfolio:correo')} correo · {e('portfolio:pdf')} PDF)</span></div>
       </div>
 
       <h2>Embudo de quien crea</h2>
@@ -132,10 +146,20 @@ export function Panel() {
       <div className="pdays">{k.por_dia.map((d) => <div key={d.dia} title={`${d.chimeneas} chimeneas · ${d.sobres} sobres`} style={{ height: `${Math.max(3, pct(d.chimeneas, maxDia))}%` }} />)}</div>
       <div className="pdl">{k.por_dia.map((d) => <span key={d.dia}>{d.dia.slice(8, 10)}</span>)}</div>
 
+      <h2>Sobres por día</h2>
+      <div className="pdays">{k.por_dia.map((d) => <div key={d.dia} title={`${d.sobres} sobres`} style={{ height: `${Math.max(3, pct(d.sobres, maxSobres))}%` }} />)}</div>
+      <div className="pdl">{k.por_dia.map((d) => <span key={d.dia}>{d.dia.slice(8, 10)}</span>)}</div>
+
+      <h2>A qué hora</h2>
+      <div className="pdays">{horas.map((h) => <div key={h.hora} title={`${h.hora}:00 · ${h.chimeneas} chimeneas · ${h.sobres} sobres`} style={{ height: `${Math.max(2, pct(h.chimeneas + h.sobres, maxHora))}%` }} />)}</div>
+      <div className="pdl"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+      <p className="psub">Chimeneas y sobres por hora del día (hora de Madrid).</p>
+
       <h2>El 1 de enero</h2>
       <Fila label="Vuelven a abrir su chimenea" v={e('mi_entra:abierta')} base={k.chimeneas} top={k.chimeneas} />
       <Fila label="Leen todos los deseos" v={e('leidos_todos')} base={e('mi_entra:abierta')} top={k.chimeneas} />
       <Fila label="Descargan el PDF" v={e('pdf')} base={e('mi_entra:abierta')} top={k.chimeneas} />
+      <p className="psub">¿Valoran el PDF? De quien lee todos los deseos, el {pct(e('pdf'), e('leidos_todos'))}% lo descarga.</p>
       <Fila label="Se apuntan a «Avísame»" v={sum('aviso_ok')} top={Math.max(1, e('apagada'))} />
 
       <h2>Opiniones ({(k.opiniones || []).length})</h2>

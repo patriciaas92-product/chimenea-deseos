@@ -9,7 +9,7 @@ export function Footer() {
     <div className="footer">
       <span>
         {t('ideaDe')}{' '}
-        <a href={BRAND.url} target="_blank" rel="noopener">{BRAND.name}</a>
+        <a href="/p?o=web" target="_blank" rel="noopener">{BRAND.name}</a>
       </span>
       <Link href="/preguntas">{t('faq')}</Link>
     </div>

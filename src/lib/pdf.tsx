@@ -1,6 +1,6 @@
 import 'server-only';
 import { ImageResponse } from 'next/og';
-import { Document, Font, Image, Page, Path, Rect, Svg, Circle, Text, View, renderToBuffer, StyleSheet } from '@react-pdf/renderer';
+import { Document, Font, Image, Link, Page, Path, Rect, Svg, Circle, Text, View, renderToBuffer, StyleSheet } from '@react-pdf/renderer';
 import { BRAND, COLORS, SEAL_COLORS, WALLS, type Chimenea, type Sobre, type Wall } from './catalogo';
 import { miniSvg, svgDataUri } from './miniSvg';
 import type { Lang } from './i18n';
@@ -136,7 +136,7 @@ export async function deseosPdf(ch: Chimenea, lang: Lang, site: string) {
           <Image src={{ data: img, format: 'png' }} style={{ width: 400, height: 323, marginTop: 34, borderWidth: 1.2, borderColor: C.gold }} />
           <Text style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 17, color: '#efe6d6', marginTop: 26 }}>{sobres.length ? L.count(sobres.length, people) : L.empty}</Text>
         </View>
-        <Text style={{ position: 'absolute', bottom: 44, left: 0, right: 0, textAlign: 'center', fontFamily: 'Helvetica', fontSize: 8.5, color: C.gold }}>by {BRAND.name}</Text>
+        <Text style={{ position: 'absolute', bottom: 44, left: 0, right: 0, textAlign: 'center', fontFamily: 'Helvetica', fontSize: 8.5, color: C.gold }}>by <Link src={`${site}/p?o=pdf`} style={{ color: C.gold, textDecoration: 'none' }}>{BRAND.name}</Link></Text>
       </Page>
 
       {shelf.length > 0 && (

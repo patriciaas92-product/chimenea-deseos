@@ -1,5 +1,9 @@
 import 'server-only';
 import { BRAND } from './catalogo';
+import { evento } from './server';
+
+/** Enlace a la web de Patricia que pasa por /p para contar los clics (origen: correo). */
+const portfolio = () => `${(process.env.SITE_URL || 'https://chimeneadedeseos.app').replace(/\/$/, '')}/p?o=correo`;
 import type { Lang } from './i18n';
 
 const esc = (s: string) =>
@@ -19,6 +23,7 @@ async function send(to: string, subject: string, html: string, text: string) {
     body: JSON.stringify({ from, to: [to], subject, html, text }),
   });
   if (!res.ok) console.error('[email] Resend respondió', res.status, await res.text().catch(() => ''));
+  await evento(res.ok ? 'correo_ok' : 'correo_error');
   return res.ok;
 }
 
@@ -117,7 +122,7 @@ function shell(lang: Lang, inner: string, extra = '') {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
 ${inner}
 <tr><td style="background:#16140f;padding:20px 32px;color:#cfc4b2;font-size:13px;line-height:1.6">
-${T[lang].madeBy} <a href="${BRAND.url}" style="color:#e4c77a;font-weight:bold;text-decoration:none">${BRAND.name}</a>${extra}
+${T[lang].madeBy} <a href="${portfolio()}" style="color:#e4c77a;font-weight:bold;text-decoration:none">${BRAND.name}</a>${extra}
 </td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -143,7 +148,7 @@ export async function correoBienvenida(p: { to: string; lang: Lang; name: string
 <ol style="margin:10px 0 0;padding-left:20px">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
 <p style="margin:20px 0 0;font-size:13px;color:#7a7266">${L.keep}</p>
 </td></tr>`, p.unsub ? `<br><span style="color:#8f8576">${L.unsubLead} <a href="${esc(p.unsub)}" style="color:#cfc4b2">${L.unsubLink}</a></span>` : '');
-  const text = `${L.hello(p.name)}\n\n${L.textCode}: ${p.code}\n${L.textMine}: ${p.mine}\n${L.textLink}: ${p.link}\n\n${L.opens}\n\n${L.madeByText} ${BRAND.name} · ${BRAND.url}${p.unsub ? `\n\n${L.unsubLead} ${p.unsub}` : ''}`;
+  const text = `${L.hello(p.name)}\n\n${L.textCode}: ${p.code}\n${L.textMine}: ${p.mine}\n${L.textLink}: ${p.link}\n\n${L.opens}\n\n${L.madeByText} ${BRAND.name} · ${portfolio()}${p.unsub ? `\n\n${L.unsubLead} ${p.unsub}` : ''}`;
   return send(p.to, L.subject, html, text);
 }
 
@@ -170,7 +175,7 @@ export async function correoAviso(p: { to: string; lang: Lang; unsub: string }) 
 <h1 style="margin:12px 0 0;font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#f5ecdc">${L.avisoTitle}</h1>
 <p style="color:#cfc4b2;font-size:15px;line-height:1.6">${L.avisoLead}</p></td></tr>`,
     `<br><span style="color:#8f8576">${L.avisoUnsub} <a href="${unsub}" style="color:#cfc4b2">${L.unsubLink}</a></span>`);
-  const text = `${L.avisoTitle}\n\n${L.avisoLead}\n\n${L.madeByText} ${BRAND.name} · ${BRAND.url}\n\n${L.avisoUnsub} ${p.unsub}`;
+  const text = `${L.avisoTitle}\n\n${L.avisoLead}\n\n${L.madeByText} ${BRAND.name} · ${portfolio()}\n\n${L.avisoUnsub} ${p.unsub}`;
   return send(p.to, L.avisoSubject, html, text);
 }
 
@@ -197,5 +202,6 @@ export async function correosApertura(items: { to: string; lang: Lang; name: str
     body: JSON.stringify(emails),
   });
   if (!res.ok) console.error('[email] Resend batch respondió', res.status, await res.text().catch(() => ''));
+  for (let i = 0; i < items.length; i++) await evento(res.ok ? 'correo_ok' : 'correo_error', 'apertura');
   return res.ok;
 }

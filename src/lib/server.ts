@@ -63,6 +63,8 @@ export async function limitar(clave: string, max: number, secs: number) {
   const k = huella(clave);
   const { data, error } = await db().rpc('limite', { p_k: k, p_max: max, p_secs: secs });
   if (error) return true;
+  // Para el panel de salud: se apunta qué límite saltó (solo el tipo, sin IP ni correo).
+  if (data === false) await evento('limite', clave.split(':')[0].replace(/-/g, '_'));
   return data !== false;
 }
 

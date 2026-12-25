@@ -18,7 +18,8 @@ create or replace function public.registrar_evento(p_tipo text, p_dato text, p_l
 returns void language plpgsql security definer set search_path = public as $$
 begin
   if p_tipo not in ('portada','crear_inicio','crear_ok','compartir','visita','sobre_inicio','sobre_ok',
-                    'mi_entra','leidos_todos','pdf','aviso_ok','apagada','opinion_ok') then
+                    'mi_entra','leidos_todos','pdf','aviso_ok','apagada','opinion_ok',
+                    'portfolio','correo_ok','correo_error','limite') then
     return;
   end if;
   insert into eventos (tipo, dato, lang, canal, disp)
@@ -79,6 +80,16 @@ begin
     'por_disp', (select coalesce(json_object_agg(k, n), '{}') from (
         select tipo || ':' || disp as k, count(*) as n from eventos
          where at >= p_desde and disp is not null and tipo in ('portada','crear_inicio','crear_ok','visita','sobre_inicio','sobre_ok') group by 1) d),
+    'por_hora', (select coalesce(json_agg(h order by h.hora), '[]') from (
+        select extract(hour from at at time zone 'Europe/Madrid')::int as hora,
+               count(*) filter (where tipo = 'crear_ok') as chimeneas,
+               count(*) filter (where tipo = 'sobre_ok') as sobres
+          from eventos where at >= p_desde and tipo in ('crear_ok','sobre_ok') group by 1) h),
+    'hoy', (select json_build_object(
+        'correos', count(*) filter (where tipo = 'correo_ok'),
+        'correo_error', count(*) filter (where tipo = 'correo_error'),
+        'limites', count(*) filter (where tipo = 'limite'))
+        from eventos where at >= date_trunc('day', now() at time zone 'UTC') at time zone 'UTC'),
     'chimeneas', (select count(*) from chimeneas),
     'chimeneas_con_sobre', (select count(*) from chimeneas c where exists (select 1 from sobres s where s.chimenea_id = c.id)),
     'chimeneas_12', (select count(*) from chimeneas c where (select count(*) from sobres s where s.chimenea_id = c.id) >= 12),

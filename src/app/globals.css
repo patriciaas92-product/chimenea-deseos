@@ -215,3 +215,4 @@ button.basket { cursor: pointer; }
 .opinion-h { font: 500 24px var(--serif); margin: 0; color: var(--cream); }
 .pop { border-bottom: 1px solid rgba(201,162,74,.12); padding: 10px 0; }
 .pop p { margin: 0 0 4px; font-size: 14px; }
+.palerta { border-color: #d98a6a; background: rgba(217,138,106,.1); }
