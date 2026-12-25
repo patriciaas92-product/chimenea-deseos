@@ -81,7 +81,7 @@ button.basket { cursor: pointer; }
   .layout { flex-direction: column; }
   .stage { position: relative; height: auto; width: 100%; }
   .stage .scene-box { flex: none; aspect-ratio: 1020 / 860; height: auto; }
-  .stage-title { padding: 12px 12px 8px; }
+  .stage-title { padding: 52px 12px 8px; } /* deja sitio al selector de idioma, que va fijo arriba a la derecha */
   .plaque { font-size: 21px; padding: 6px 18px; }
   .panel { width: 100%; border-left: none; border-top: 1px solid var(--line); padding: 24px 20px 40px; min-height: 0; }
 }
