@@ -5,31 +5,38 @@ import { BRAND } from '@/lib/catalogo';
 
 type S = { h: string; p: string[] };
 
-const UPDATED = { es: 'Última actualización: 23 de diciembre de 2026.', en: 'Last updated: 23 December 2026.' };
+const UPDATED = { es: 'Última actualización: 25 de diciembre de 2026.', en: 'Last updated: 25 December 2026.' };
 
 const ES: S[] = [
   { h: 'Quién es la responsable', p: [`La chimenea de deseos es un proyecto personal y sin ánimo de lucro de ${BRAND.name}. Para cualquier cosa sobre tus datos, escribe a ${BRAND.contact}.`] },
   { h: 'Qué datos guardamos', p: [
     'Si creas una chimenea: tu nombre, tu correo, la pared que eliges, tu idioma y tu zona horaria (para abrir los sobres a tu medianoche). Tu código privado no se guarda tal cual, solo una huella que sirve para comprobarlo.',
     'Si dejas un sobre: el nombre que firmas, tu deseo y cómo es tu sobre.',
-    'Si marcas la casilla de próximos proyectos: además, la fecha, el texto exacto que aceptaste y una huella (no la dirección) de tu IP, para poder demostrar que diste tu permiso.',
-    'Para frenar abusos guardamos durante unos minutos una huella de la IP y del correo, nunca el dato tal cual.',
+    'Si marcas la casilla de próximos proyectos: además, la fecha, el texto exacto que aceptaste, tu idioma, el navegador que usaste y una huella (no la dirección) de tu IP, para poder demostrar que diste tu permiso.',
+    'Para frenar abusos guardamos, como mucho 24 horas, una huella de la IP y del correo. La huella es un código que no permite saber cuál era el dato original.',
+    'Importante: los nombres, los correos y el texto de los deseos se guardan tal cual, sin cifrar, porque la web los necesita para funcionar.',
   ] },
   { h: 'Para qué y con qué base', p: [
     'Usamos tu correo para enviarte tu código y el enlace para volver a tu chimenea. La base es tu consentimiento al crearla.',
     `Solo si marcas la casilla, también para contarte de vez en cuando los próximos proyectos de ${BRAND.name}. Es opcional, no afecta a tu chimenea y puedes retirarlo cuando quieras.`,
     'No vendemos ni cedemos tus datos a nadie, ni los usamos para publicidad de terceros.',
   ] },
-  { h: 'Quién puede leer los deseos', p: ['Solo la persona dueña de la chimenea, con su código, a partir del 1 de enero de 2027 a las 00:00 de su zona horaria.'] },
+  { h: 'Quién puede leer los deseos', p: [
+    'Desde la web, solo la persona dueña de la chimenea, con su código, a partir del 1 de enero de 2027 a las 00:00 de su zona horaria. Hasta entonces tampoco ve quién le ha dejado cada sobre.',
+    `Como responsable, ${BRAND.name} tiene acceso técnico a la base de datos para mantener la web y resolver incidencias o peticiones como las de borrado. No lee los deseos ni los usa para nada más. Los proveedores de abajo solo tratan los datos para prestar su servicio.`,
+  ] },
   { h: 'Dónde se guardan y quién nos ayuda', p: [
     'Los datos se guardan en Supabase, en servidores de la Unión Europea (París). La web se sirve con Vercel y los correos se envían con Resend desde su región europea (Irlanda). Si algún día enviamos noticias de próximos proyectos, usaremos una herramienta de envío de correos y la indicaremos aquí.',
-    'Vercel y Resend son empresas de Estados Unidos. Cuando tratan datos fuera de la Unión Europea lo hacen con las garantías que exige la ley (cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.).',
+    'Vercel guarda durante un tiempo breve registros técnicos de las visitas, que incluyen la IP, por seguridad. Resend conserva durante un tiempo limitado una copia de los correos enviados, con tu código, para poder diagnosticar problemas de entrega.',
+    `Si escribes a ${BRAND.contact}, tu mensaje se reenvía con ImprovMX al buzón personal de la responsable (Gmail, de Google).`,
+    'Vercel, Resend, ImprovMX y Google pueden tratar datos fuera de la Unión Europea. Lo hacen con las garantías que exige la ley (cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.).',
   ] },
   { h: 'Cuánto tiempo', p: [
-    'Las chimeneas, los sobres y los deseos se borran automáticamente el 31 de enero de 2027. Antes de esa fecha puedes descargar tus deseos en PDF.',
+    'Las chimeneas, los sobres y los deseos se borran automáticamente el 31 de enero de 2027. Antes de esa fecha puedes descargar tus deseos en PDF. Después del borrado pueden quedar unos días en las copias de seguridad automáticas del proveedor, que no se consultan y caducan solas.',
     'Si marcaste la casilla de próximos proyectos, tu nombre y tu correo no se borran el 31 de enero de 2027: los conservamos para ese fin hasta que te des de baja y, como máximo, hasta el 31 de enero de 2028, cuando se borran automáticamente.',
   ] },
   { h: 'Cómo darte de baja', p: [`En el correo de bienvenida tienes un enlace para darte de baja con un clic, y lo tendrás en cualquier correo que te enviemos. También puedes escribir a ${BRAND.contact}. Al darte de baja borramos tu nombre y tu correo de la lista; solo guardamos la fecha en que diste y retiraste tu permiso.`] },
+  { h: 'Menores', p: ['Si tienes menos de 14 años, pide a tu madre, padre o tutor que cree la chimenea o deje el sobre por ti.'] },
   { h: 'Cookies', p: ['No usamos cookies ni herramientas de seguimiento. Tu navegador guarda en local tu idioma y el acceso a tu chimenea para que no tengas que escribir el código cada vez. Puedes borrarlo desde «Salir de esta chimenea» o desde los ajustes del navegador.'] },
   { h: 'Tus derechos', p: [`Puedes pedir ver, corregir, borrar o llevarte tus datos, oponerte a su uso o retirar tu consentimiento escribiendo a ${BRAND.contact}. Te responderemos en menos de un mes. Si crees que no hemos respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).`] },
 ];
@@ -39,24 +46,31 @@ const EN: S[] = [
   { h: 'What data we keep', p: [
     'If you create a fireplace: your name, your email, the wallpaper you choose, your language and your time zone (to open the envelopes at your midnight). Your private code is not stored as is, only a fingerprint used to check it.',
     'If you leave an envelope: the name you sign with, your wish and what your envelope looks like.',
-    'If you tick the upcoming projects box: also the date, the exact text you accepted and a fingerprint (not the address) of your IP, so we can prove you gave your permission.',
-    'To stop abuse we keep, for a few minutes, a fingerprint of the IP and the email, never the data itself.',
+    'If you tick the upcoming projects box: also the date, the exact text you accepted, your language, the browser you used and a fingerprint (not the address) of your IP, so we can prove you gave your permission.',
+    'To stop abuse we keep, for up to 24 hours, a fingerprint of the IP and the email. A fingerprint is a code that does not reveal the original data.',
+    'Important: names, emails and the text of the wishes are stored as they are, not encrypted, because the website needs them to work.',
   ] },
   { h: 'Why, and on what basis', p: [
     'We use your email to send you your code and the link back to your fireplace. The basis is your consent when you create it.',
     `Only if you tick the box, also to tell you now and then about upcoming projects by ${BRAND.name}. It is optional, does not affect your fireplace and you can withdraw it at any time.`,
     'We do not sell or share your data with anyone, nor use it for third-party advertising.',
   ] },
-  { h: 'Who can read the wishes', p: ['Only the owner of the fireplace, with their code, from 1 January 2027 at 00:00 in their time zone.'] },
+  { h: 'Who can read the wishes', p: [
+    'On the website, only the owner of the fireplace, with their code, from 1 January 2027 at 00:00 in their time zone. Until then they cannot see who left each envelope either.',
+    `As the person responsible, ${BRAND.name} has technical access to the database to maintain the website and handle issues or requests such as deletions. She does not read the wishes or use them for anything else. The providers below only process data to provide their service.`,
+  ] },
   { h: 'Where it is stored and who helps us', p: [
     'Data is stored with Supabase on servers in the European Union (Paris). The website is served by Vercel and emails are sent with Resend from its European region (Ireland). If we ever send news about upcoming projects, we will use an email sending tool and name it here.',
-    'Vercel and Resend are US companies. When they process data outside the European Union they do so with the safeguards the law requires (standard contractual clauses or the EU-US Data Privacy Framework).',
+    'Vercel briefly keeps technical visit logs, including the IP, for security. Resend keeps a copy of sent emails, including your code, for a limited time to diagnose delivery problems.',
+    `If you write to ${BRAND.contact}, your message is forwarded by ImprovMX to the responsible person\'s personal mailbox (Gmail, by Google).`,
+    'Vercel, Resend, ImprovMX and Google may process data outside the European Union. They do so with the safeguards the law requires (standard contractual clauses or the EU-US Data Privacy Framework).',
   ] },
   { h: 'How long', p: [
-    'Fireplaces, envelopes and wishes are deleted automatically on 31 January 2027. Before then you can download your wishes as a PDF.',
+    'Fireplaces, envelopes and wishes are deleted automatically on 31 January 2027. Before then you can download your wishes as a PDF. After deletion they may remain for a few days in the provider’s automatic backups, which are not accessed and expire on their own.',
     'If you ticked the upcoming projects box, your name and email are not deleted on 31 January 2027: we keep them for that purpose until you unsubscribe and, at the latest, until 31 January 2028, when they are deleted automatically.',
   ] },
   { h: 'How to unsubscribe', p: [`Your welcome email has a one-click unsubscribe link, and so will any email we send you. You can also write to ${BRAND.contact}. When you unsubscribe we delete your name and email from the list; we only keep the dates you gave and withdrew your permission.`] },
+  { h: 'Children', p: ['If you are under 14, ask a parent or guardian to create the fireplace or leave the envelope for you.'] },
   { h: 'Cookies', p: ['We use no cookies or tracking tools. Your browser stores your language and access to your fireplace locally so you do not have to type the code every time. You can clear it with "Leave this fireplace" or in your browser settings.'] },
   { h: 'Your rights', p: [`You can ask to see, correct, delete or take your data, object to its use or withdraw your consent by writing to ${BRAND.contact}. We will reply within one month. If you think we have not respected your rights, you can complain to the Spanish Data Protection Agency (aepd.es).`] },
 ];
