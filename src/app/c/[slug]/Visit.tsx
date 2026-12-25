@@ -135,6 +135,9 @@ export function Visit() {
 
             {error && <p className="error" role="alert">{error}</p>}
             <button type="submit" className="btn block" style={{ marginTop: 20 }} disabled={busy}>{busy ? t('dejando') : t('dejar')}</button>
+            <p className="help" style={{ marginTop: 12 }}>
+              {t('aceptasSobre1')} <Link href="/privacidad">{t('aceptas2')}</Link> {t('aceptas3')}.
+            </p>
             <p className="help">{t('soloLeera', { name: ch.owner_name })}</p>
             <Footer />
           </form>

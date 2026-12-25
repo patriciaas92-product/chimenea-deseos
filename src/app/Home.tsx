@@ -125,7 +125,7 @@ export function Home() {
             {error && <p className="error" role="alert">{error}</p>}
             <button type="submit" className="btn block" style={{ marginTop: 26 }} disabled={busy}>{busy ? t('encendiendo') : t('encender')}</button>
             <p className="help" style={{ marginTop: 12 }}>
-              {t('aceptas1')} <Link href="/privacidad">{t('aceptas2')}</Link>.
+              {t('aceptas1')} <Link href="/privacidad">{t('aceptas2')}</Link> {t('aceptas3')}.
             </p>
             <Footer />
           </form>
