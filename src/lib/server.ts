@@ -1,6 +1,6 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
-import { randomInt, createHash } from 'node:crypto';
+import { randomInt, createHmac } from 'node:crypto';
 
 // La clave publicable solo permite llamar a las funciones de la base de datos,
 // que son las que hacen cumplir las reglas (ver supabase/migrations).
@@ -28,7 +28,7 @@ export function nuevoSlug(name: string) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 20) || 'chimenea';
-  return `${base}-${pick(4).toLowerCase()}`;
+  return `${base}-${pick(8).toLowerCase()}`;
 }
 
 export function siteUrl(req?: Request) {
@@ -53,9 +53,14 @@ export function ipDe(req: Request) {
  * Limita intentos: como mucho `max` peticiones por `secs` segundos para cada clave.
  * Si la función de la base de datos falla, deja pasar (para no tumbar la web).
  */
+/** Huella con clave del servidor (HMAC): sin la clave no se puede recorrer la lista de IP o correos para adivinar el original. */
+export function huella(dato: string) {
+  return createHmac('sha256', process.env.RECOVERY_SECRET || 'local').update(dato).digest('hex');
+}
+
 export async function limitar(clave: string, max: number, secs: number) {
   // Se guarda solo una huella de la clave (que incluye IP o correo), nunca el dato tal cual.
-  const k = createHash('sha256').update(clave).digest('hex');
+  const k = huella(clave);
   const { data, error } = await db().rpc('limite', { p_k: k, p_max: max, p_secs: secs });
   if (error) return true;
   return data !== false;
@@ -67,5 +72,5 @@ export const demasiados = () => Response.json({ error: 'limite' }, { status: 429
 export function pareceRobot(b: { web?: unknown; t0?: unknown }) {
   if (typeof b.web === 'string' && b.web.trim()) return true;
   const t0 = typeof b.t0 === 'number' ? b.t0 : 0;
-  return t0 > 0 && Date.now() - t0 < 2000;
+  return t0 <= 0 || Date.now() - t0 < 2000;
 }

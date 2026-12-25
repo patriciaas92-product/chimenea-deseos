@@ -56,12 +56,15 @@ export function Mine() {
   }, []);
 
   useEffect(() => {
-    const c = params.get('c') || (typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : '') || '';
+    // El enlace del correo lleva el código tras «#», que el navegador no envía al servidor (no queda en registros).
+    const fromHash = new URLSearchParams(window.location.hash.slice(1)).get('c');
+    const fromUrl = fromHash || params.get('c');
+    const c = fromUrl || (typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : '') || '';
     // El código no se queda en la barra de direcciones ni en el historial.
-    if (params.get('c')) window.history.replaceState(null, '', '/mi');
+    if (fromUrl) window.history.replaceState(null, '', '/mi');
     if (c) {
       setCode(c);
-      load(c, !params.get('c'));
+      load(c, !fromUrl);
     } else setState('login');
   }, [params, load]);
 

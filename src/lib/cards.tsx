@@ -1,19 +1,20 @@
 import 'server-only';
 import { ImageResponse } from 'next/og';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { db } from './server';
 import { miniSvg, svgDataUri } from './miniSvg';
 import { BRAND, COLORS, WALLS, type Chimenea, type Wall } from './catalogo';
 import { isLang, tituloChimenea, type Lang } from './i18n';
 
-async function serif(text: string) {
-  try {
-    const css = await (await fetch(`https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&text=${encodeURIComponent(text)}`)).text();
-    const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-    if (!url) return null;
-    return await (await fetch(url)).arrayBuffer();
-  } catch {
-    return null;
-  }
+// Fuente incluida en el proyecto: así el nombre de la dueña no se envía a ningún servicio externo.
+let serifFont: Promise<ArrayBuffer | null> | null = null;
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+async function serif(_text: string) {
+  serifFont ??= readFile(join(process.cwd(), 'assets/fonts/CormorantGaramond-MediumItalic.ttf'))
+    .then((b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer)
+    .catch(() => null);
+  return serifFont;
 }
 
 export async function getChimenea(slug: string): Promise<Chimenea | null> {

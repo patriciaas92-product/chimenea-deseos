@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   serverExternalPackages: ['@react-pdf/renderer'],
+  outputFileTracingIncludes: { '/**': ['./assets/fonts/**'] },
   async headers() {
     return [
       {

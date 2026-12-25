@@ -84,10 +84,10 @@ export const BRAND = {
 };
 
 /** Texto exacto de la casilla de novedades. Se guarda tal cual como prueba del consentimiento. */
-export const CONSENT_VERSION = 'v1-2026-12-23';
+export const CONSENT_VERSION = 'v2-2026-12-25';
 export const CONSENT_TEXT = {
-  es: 'Quiero enterarme de los próximos proyectos de Patricia Álvarez. Es opcional.',
-  en: 'I want to hear about upcoming projects by Patricia Álvarez. Optional.',
+  es: 'Quiero enterarme de los próximos proyectos de Patricia Álvarez. Es opcional. | Al crearla aceptas la política de privacidad y confirmas que tienes 14 años o más.',
+  en: 'I want to hear about upcoming projects by Patricia Álvarez. Optional. | By creating it you accept the privacy policy and confirm you are 14 or older.',
 } as const;
 
 export const has = <T extends readonly { id: string }[]>(list: T, v: unknown): v is T[number]['id'] =>

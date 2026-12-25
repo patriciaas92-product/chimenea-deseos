@@ -16,7 +16,6 @@ Web para que tus amigos te dejen deseos en sobres que se abren el 1 de enero de 
 | `RESEND_API_KEY` | Clave de Resend. Sin ella no se envían correos |
 | `EMAIL_FROM` | Remitente, p. ej. `La chimenea de deseos <hola@tudominio.com>` (dominio verificado en Resend) |
 | `SITE_URL` | URL pública, p. ej. `https://chimeneadedeseos.app` (dominio propio; la web también responde en chimenea-deseos.vercel.app) |
-| `NEXT_PUBLIC_COFFEE_URL` | Opcional: enlace de Buy Me a Coffee |
 
 ## Probar la apertura antes de tiempo
 

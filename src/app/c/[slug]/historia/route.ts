@@ -1,8 +1,9 @@
 import { card, getChimenea } from '@/lib/cards';
 import { isLang } from '@/lib/i18n';
-import { siteUrl } from '@/lib/server';
+import { siteUrl, limitar, ipDe, demasiados } from '@/lib/server';
 
 export async function GET(req: Request, ctx: RouteContext<'/c/[slug]/historia'>) {
+  if (!(await limitar(`img:${ipDe(req)}`, 60, 600))) return demasiados();
   const { slug } = await ctx.params;
   const ch = await getChimenea(slug);
   if (!ch) return new Response('No existe', { status: 404 });

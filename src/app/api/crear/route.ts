@@ -1,7 +1,7 @@
-import { db, nuevoCodigo, nuevoSlug, siteUrl, validEmail, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
+import { db, huella, nuevoCodigo, nuevoSlug, siteUrl, validEmail, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
 import { correoBienvenida } from '@/lib/email';
 import { WALLS, has, MAX_NAME, CONSENT_TEXT, CONSENT_VERSION } from '@/lib/catalogo';
-import { createHash, randomBytes } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { isLang, type Lang } from '@/lib/i18n';
 
 export async function POST(req: Request) {
@@ -34,13 +34,16 @@ export async function POST(req: Request) {
       const { error: e2 } = await db().rpc('registrar_consentimiento', {
         p_email: email, p_name: name, p_lang: lang, p_slug: slug,
         p_text: CONSENT_TEXT[lang], p_version: CONSENT_VERSION,
-        p_ip_hash: createHash('sha256').update(ipDe(req)).digest('hex'),
+        p_ip_hash: huella(ipDe(req)),
         p_ua: req.headers.get('user-agent') || '', p_token: token,
       });
-      if (e2) console.error('[crear] consentimiento', e2.message);
-      else unsub = `${base}/baja?t=${token}`;
+      if (e2) {
+        // Sin prueba del consentimiento no se puede escribir a esta persona: se anula la casilla.
+        console.error('[crear] consentimiento', e2.message);
+        await db().rpc('anular_novedades', { p_slug: slug });
+      } else unsub = `${base}/baja?t=${token}`;
     }
-    const sent = await correoBienvenida({ to: email, lang, name, code, link, mine: `${base}/mi?c=${encodeURIComponent(code)}`, image: `${link}/imagen?lang=${lang}`, unsub });
+    const sent = await correoBienvenida({ to: email, lang, name, code, link, mine: `${base}/mi#c=${encodeURIComponent(code)}`, image: `${link}/imagen?lang=${lang}`, unsub });
     return Response.json({ slug, code, link, emailSent: sent });
   }
   return Response.json({ error: 'servidor' }, { status: 500 });
