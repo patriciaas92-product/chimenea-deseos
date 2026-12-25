@@ -1,4 +1,4 @@
-import { db, evento, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
+import { db, config, evento, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
 import { COLORS, SEAL_COLORS, SIZES, SHAPES, FINISHES, SEALS, has, MAX_MSG, MAX_NAME } from '@/lib/catalogo';
 
 export async function POST(req: Request) {
@@ -21,5 +21,12 @@ export async function POST(req: Request) {
     return Response.json({ error: known || 'servidor' }, { status: known ? 409 : 500 });
   }
   await evento('sobre_ok', null, undefined, { req, canal: b.canal });
+  // De serie: grande, rect, rosa, liso, corazón, rojo (ver Visit.tsx).
+  const serie: Record<string, string> = { size: 'grande', shape: 'rect', color: 'rosa', finish: 'liso', seal: 'corazon', seal_color: 'rojo' };
+  await config('sobre', {
+    size: b.size, shape: b.shape, color: b.color, finish: b.finish, seal: b.seal, seal_color: b.seal_color,
+    distintos: Object.keys(serie).filter((k) => b[k] !== serie[k]).length,
+    toques: b.toques, largo: msg.length,
+  });
   return Response.json({ id: data });
 }

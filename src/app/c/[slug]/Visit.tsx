@@ -43,7 +43,11 @@ export function Visit() {
       .catch(() => setMissing(true));
   }, [slug]);
 
-  const set = <K extends keyof Look>(k: K, v: Look[K]) => setLook((l) => ({ ...l, [k]: v }));
+  const toques = useRef(0);
+  const set = <K extends keyof Look>(k: K, v: Look[K]) => {
+    toques.current += 1;
+    setLook((l) => ({ ...l, [k]: v }));
+  };
 
   const send = async (ev: React.FormEvent) => {
     ev.preventDefault();
@@ -57,7 +61,7 @@ export function Visit() {
     const res = await fetch('/api/sobre', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, from, msg, ...look, web, t0: t0.current, canal: canal() }),
+      body: JSON.stringify({ slug, from, msg, ...look, web, t0: t0.current, canal: canal(), toques: toques.current }),
     }).catch(() => null);
     setBusy(false);
     if (!res || !res.ok) {

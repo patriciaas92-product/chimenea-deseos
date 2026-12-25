@@ -77,6 +77,19 @@ export function pareceRobot(b: { web?: unknown; t0?: unknown }) {
   return t0 <= 0 || Date.now() - t0 < 2000;
 }
 
+/** Personalización elegida, anónima, para saber qué gusta. Nunca rompe la petición. */
+export async function config(tipo: 'sobre' | 'chimenea', c: Record<string, unknown>) {
+  const s = (v: unknown) => (typeof v === 'string' ? v : null);
+  const i = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : 0);
+  try {
+    await db().rpc('registrar_config', {
+      p_tipo: tipo, p_wall: s(c.wall), p_size: s(c.size), p_shape: s(c.shape), p_color: s(c.color),
+      p_finish: s(c.finish), p_seal: s(c.seal), p_seal_color: s(c.seal_color),
+      p_distintos: i(c.distintos), p_toques: i(c.toques), p_largo: i(c.largo),
+    });
+  } catch {}
+}
+
 /** Analítica anónima: apunta que ha pasado algo, sin datos de nadie. Nunca rompe la petición. */
 export async function evento(tipo: string, dato?: string | null, lang?: string, extra: { req?: Request; canal?: unknown; disp?: unknown } = {}) {
   try {

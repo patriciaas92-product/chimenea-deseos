@@ -10,6 +10,8 @@ type K = {
   por_disp?: Record<string, number>;
   por_hora?: { hora: number; chimeneas: number; sobres: number }[];
   hoy?: { correos: number; correo_error: number; limites: number };
+  config?: { sobres: number; sobres_personalizados: number; toques_medios: number | null; largo_medio: number | null; chimeneas_pared_cambiada: number; chimeneas: number };
+  config_top?: Record<string, number>;
   opiniones?: { at: string; texto: string; nombre: string | null; publicar: boolean; lang: string }[];
 };
 
@@ -77,6 +79,8 @@ export function Panel() {
   const hoy = k.hoy || { correos: 0, correo_error: 0, limites: 0 };
   const horas = Array.from({ length: 24 }, (_, h) => (k.por_hora || []).find((x) => x.hora === h) || { hora: h, chimeneas: 0, sobres: 0 });
   const maxHora = Math.max(1, ...horas.map((h) => h.chimeneas + h.sobres));
+  const cfg = k.config || { sobres: 0, sobres_personalizados: 0, toques_medios: 0, largo_medio: 0, chimeneas_pared_cambiada: 0, chimeneas: 0 };
+  const CAMPOS = [['wall', 'Pared'], ['color', 'Color del sobre'], ['seal', 'Lacre'], ['seal_color', 'Color del lacre'], ['finish', 'Acabado'], ['size', 'Tamaño'], ['shape', 'Forma']] as const;
   const maxSobres = Math.max(1, ...k.por_dia.map((d) => d.sobres));
   const maxDia = Math.max(1, ...k.por_dia.map((d) => d.chimeneas));
   const es = k.idiomas.es || 0, en = k.idiomas.en || 0;
@@ -149,6 +153,20 @@ export function Panel() {
       <h2>Sobres por día</h2>
       <div className="pdays">{k.por_dia.map((d) => <div key={d.dia} title={`${d.sobres} sobres`} style={{ height: `${Math.max(3, pct(d.sobres, maxSobres))}%` }} />)}</div>
       <div className="pdl">{k.por_dia.map((d) => <span key={d.dia}>{d.dia.slice(8, 10)}</span>)}</div>
+
+      <h2>Personalización</h2>
+      <div className="ptiles">
+        <div className="pt"><b>{pct(cfg.sobres_personalizados, cfg.sobres)}%</b><span>de los sobres cambian algo de serie</span></div>
+        <div className="pt"><b>{cfg.toques_medios ?? 0}</b><span>opciones tocadas de media por sobre</span></div>
+        <div className="pt"><b>{cfg.largo_medio ?? 0}</b><span>caracteres de media por deseo (de 500)</span></div>
+        <div className="pt"><b>{pct(cfg.chimeneas_pared_cambiada, cfg.chimeneas)}%</b><span>de chimeneas eligen una pared distinta de madera</span></div>
+      </div>
+      {CAMPOS.map(([campo, titulo]) => {
+        const top = Object.entries(k.config_top || {}).filter(([x]) => x.startsWith(campo + ':')).map(([x, v]) => [x.slice(campo.length + 1), v] as const).sort((a, b) => b[1] - a[1]);
+        const tot = top.reduce((a, [, v]) => a + v, 0);
+        if (!tot) return null;
+        return <div key={campo}><span className="label">{titulo}</span>{top.map(([v, c]) => <Fila key={v} label={v} v={c} base={tot} top={tot} />)}</div>;
+      })}
 
       <h2>A qué hora</h2>
       <div className="pdays">{horas.map((h) => <div key={h.hora} title={`${h.hora}:00 · ${h.chimeneas} chimeneas · ${h.sobres} sobres`} style={{ height: `${Math.max(2, pct(h.chimeneas + h.sobres, maxHora))}%` }} />)}</div>

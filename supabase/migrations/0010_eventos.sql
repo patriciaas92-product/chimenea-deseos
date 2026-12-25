@@ -19,7 +19,7 @@ returns void language plpgsql security definer set search_path = public as $$
 begin
   if p_tipo not in ('portada','crear_inicio','crear_ok','compartir','visita','sobre_inicio','sobre_ok',
                     'mi_entra','leidos_todos','pdf','aviso_ok','apagada','opinion_ok',
-                    'portfolio','correo_ok','correo_error','limite') then
+                    'portfolio','correo_ok','correo_error','limite','pared_cambio') then
     return;
   end if;
   insert into eventos (tipo, dato, lang, canal, disp)
@@ -59,6 +59,33 @@ end $$;
 revoke execute on function public.dejar_opinion(text,text,boolean,text,text) from public, authenticated;
 grant execute on function public.dejar_opinion(text,text,boolean,text,text) to anon;
 
+-- Personalización elegida, anónima (sin nombre, texto, chimenea ni persona). Sobrevive al borrado
+-- del 31/01/2027 para saber qué gusta en la edición de 2028. Se borra el 31/01/2028.
+create table if not exists public.configuraciones (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  tipo text not null check (tipo in ('sobre', 'chimenea')),
+  wall text, size text, shape text, color text, finish text, seal text, seal_color text,
+  distintos int check (distintos between 0 and 10),   -- opciones que difieren de las de serie
+  toques int check (toques between 0 and 200),        -- veces que tocó alguna opción
+  largo int check (largo between 0 and 600)           -- caracteres del deseo (no el texto)
+);
+alter table public.configuraciones enable row level security;
+revoke all on public.configuraciones from public, anon, authenticated;
+
+create or replace function public.registrar_config(p_tipo text, p_wall text, p_size text, p_shape text, p_color text,
+  p_finish text, p_seal text, p_seal_color text, p_distintos int, p_toques int, p_largo int)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if p_tipo not in ('sobre', 'chimenea') then return; end if;
+  insert into configuraciones (tipo, wall, size, shape, color, finish, seal, seal_color, distintos, toques, largo)
+  values (p_tipo, left(p_wall, 20), left(p_size, 20), left(p_shape, 20), left(p_color, 20), left(p_finish, 20),
+          left(p_seal, 20), left(p_seal_color, 20), least(greatest(p_distintos, 0), 10),
+          least(greatest(p_toques, 0), 200), least(greatest(p_largo, 0), 600));
+end $$;
+revoke execute on function public.registrar_config(text,text,text,text,text,text,text,text,int,int,int) from public, authenticated;
+grant execute on function public.registrar_config(text,text,text,text,text,text,text,text,int,int,int) to anon;
+
 -- Resumen para el panel. Solo con la clave del servidor.
 create or replace function public.kpis(p_secret text, p_desde timestamptz default '2026-12-01')
 returns json language plpgsql security definer set search_path = public as $$
@@ -90,6 +117,19 @@ begin
         'correo_error', count(*) filter (where tipo = 'correo_error'),
         'limites', count(*) filter (where tipo = 'limite'))
         from eventos where at >= date_trunc('day', now() at time zone 'UTC') at time zone 'UTC'),
+    'config', (select json_build_object(
+        'sobres', count(*) filter (where tipo = 'sobre'),
+        'sobres_personalizados', count(*) filter (where tipo = 'sobre' and distintos > 0),
+        'toques_medios', round(avg(toques) filter (where tipo = 'sobre'), 1),
+        'largo_medio', round(avg(largo) filter (where tipo = 'sobre')),
+        'chimeneas_pared_cambiada', count(*) filter (where tipo = 'chimenea' and distintos > 0),
+        'chimeneas', count(*) filter (where tipo = 'chimenea'))
+      from configuraciones where at >= p_desde),
+    'config_top', (select coalesce(json_object_agg(k, n), '{}') from (
+        select campo || ':' || valor as k, count(*) as n from configuraciones,
+          lateral (values ('wall', wall), ('size', size), ('shape', shape), ('color', color),
+                          ('finish', finish), ('seal', seal), ('seal_color', seal_color)) v(campo, valor)
+         where at >= p_desde and valor is not null group by 1) t),
     'chimeneas', (select count(*) from chimeneas),
     'chimeneas_con_sobre', (select count(*) from chimeneas c where exists (select 1 from sobres s where s.chimenea_id = c.id)),
     'chimeneas_12', (select count(*) from chimeneas c where (select count(*) from sobres s where s.chimenea_id = c.id) >= 12),
@@ -115,6 +155,7 @@ begin
     delete from suscriptores;
     delete from eventos;
     delete from opiniones;
+    delete from configuraciones;
   end if;
   delete from limites where at < now() - interval '1 day';
   delete from recuperaciones where expires_at < now() - interval '1 day';

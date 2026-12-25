@@ -1,4 +1,4 @@
-import { db, evento, huella, nuevoCodigo, nuevoSlug, siteUrl, validEmail, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
+import { db, config, evento, huella, nuevoCodigo, nuevoSlug, siteUrl, validEmail, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
 import { correoBienvenida } from '@/lib/email';
 import { WALLS, has, MAX_NAME, CONSENT_TEXT, CONSENT_VERSION, temporadaCerrada } from '@/lib/catalogo';
 import { randomBytes } from 'node:crypto';
@@ -45,6 +45,7 @@ export async function POST(req: Request) {
         await db().rpc('anular_novedades', { p_slug: slug });
       } else unsub = `${base}/baja?t=${token}`;
     }
+    await config('chimenea', { wall, distintos: wall === 'madera' ? 0 : 1, toques: body.toques });
     await evento('crear_ok', body.origen === 'tras_sobre' ? 'tras_sobre' : 'directo', lang, { req });
     const sent = await correoBienvenida({ to: email, lang, name, code, link, mine: `${base}/mi#c=${encodeURIComponent(code)}`, image: `${link}/imagen?lang=${lang}`, unsub });
     return Response.json({ slug, code, link, emailSent: sent });

@@ -45,6 +45,7 @@ export function Home() {
   const apagada = useTemporadaCerrada();
   const [web, setWeb] = useState('');
   const t0 = useRef(0);
+  const toquesPared = useRef(0);
   useEffect(() => {
     t0.current = Date.now();
   }, []);
@@ -65,7 +66,7 @@ export function Home() {
       const res = await fetch('/api/crear', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current, origen: dejoSobre() ? 'tras_sobre' : 'directo' }),
+        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current, origen: dejoSobre() ? 'tras_sobre' : 'directo', toques: toquesPared.current }),
       });
       if (res.status === 410) {
         window.location.reload(); // la temporada acaba de terminar: se enseña la portada de «hasta diciembre»
@@ -140,7 +141,7 @@ export function Home() {
             <span className="label" id="pared-label">{t('pared')}</span>
             <div className="walls" role="group" aria-labelledby="pared-label">
               {WALLS.map((w) => (
-                <button key={w.id} type="button" className="wall-btn" aria-pressed={wall === w.id} onClick={() => setWall(w.id)}>
+                <button key={w.id} type="button" className="wall-btn" aria-pressed={wall === w.id} onClick={() => { toquesPared.current += 1; setWall(w.id); }}>
                   <WallSwatch wall={w.id} /> {t(`wall_${w.id}` as Key)}
                 </button>
               ))}

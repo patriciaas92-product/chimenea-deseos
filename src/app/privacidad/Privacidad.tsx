@@ -16,7 +16,7 @@ const ES: S[] = [
     'Si pulsas «Avísame» (sale a partir del 1 de enero): tu correo y tu idioma, para avisarte de la chimenea de 2028.',
     'Si marcas la casilla de próximos proyectos o pulsas «Avísame»: además, la fecha, el texto exacto que aceptaste, tu idioma, el navegador que usaste y una huella (no la dirección) de tu IP, para poder demostrar que diste tu permiso.',
     'Para frenar abusos guardamos, como mucho 48 horas, una huella de la IP y del correo. La huella es un código calculado con una clave secreta del servidor: es un dato seudonimizado, no la IP ni el correo tal cual.',
-    'Para saber cómo se usa la web contamos visitas y pasos (por ejemplo, «se ha creado una chimenea» o «se ha pulsado compartir») sin cookies y sin guardar tu IP, tu correo ni ningún dato que te identifique. Las visitas las cuenta Vercel Web Analytics, al que no llega el nombre de ninguna chimenea ni ningún código.',
+    'Para saber cómo se usa la web contamos visitas y pasos (por ejemplo, «se ha creado una chimenea» o «se ha pulsado compartir»), y qué pared, sobre y lacre se eligen (sin el texto de los deseos ni los nombres), sin cookies y sin guardar tu IP, tu correo ni ningún dato que te identifique. Las visitas las cuenta Vercel Web Analytics, al que no llega el nombre de ninguna chimenea ni ningún código.',
     'Importante: los nombres, los correos y el texto de los deseos se guardan tal cual, sin cifrar, porque la web los necesita para funcionar.',
   ] },
   { h: 'Para qué y con qué base', p: [
@@ -57,7 +57,7 @@ const EN: S[] = [
     'If you tap «Let me know» (shown from 1 January): your email and language, to tell you about the 2028 fireplace.',
     'If you tick the upcoming projects box or tap «Let me know»: also the date, the exact text you accepted, your language, the browser you used and a fingerprint (not the address) of your IP, so we can prove you gave your permission.',
     'To stop abuse we keep, for up to 48 hours, a fingerprint of the IP and the email. A fingerprint is a code computed with a secret server key: it is pseudonymised data, not the IP or email itself.',
-    'To understand how the website is used we count visits and steps (for example, «a fireplace was created» or «share was tapped») without cookies and without storing your IP, email or anything that identifies you. Visits are counted by Vercel Web Analytics, which never receives any fireplace name or code.',
+    'To understand how the website is used we count visits and steps (for example, «a fireplace was created» or «share was tapped»), and which wallpaper, envelope and seal are chosen (without the wishes or names), without cookies and without storing your IP, email or anything that identifies you. Visits are counted by Vercel Web Analytics, which never receives any fireplace name or code.',
     'Important: names, emails and the text of the wishes are stored as they are, not encrypted, because the website needs them to work.',
   ] },
   { h: 'Why, and on what basis', p: [
