@@ -6,7 +6,7 @@ import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
 import { Honeypot } from '@/components/Honeypot';
 import { Aviso, useTemporadaCerrada } from '@/components/Aviso';
-import { track } from '@/lib/track';
+import { trackOnce } from '@/lib/track';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
 import { WALLS, MAX_NAME, type Sobre, type Wall } from '@/lib/catalogo';
@@ -49,7 +49,7 @@ export function Home() {
     t0.current = Date.now();
   }, []);
   useEffect(() => {
-    if (apagada !== null) track(apagada ? 'apagada' : 'portada');
+    if (apagada !== null) trackOnce(apagada ? 'apagada' : 'portada', apagada ? 'apagada' : 'portada');
   }, [apagada]);
 
   const crear = async (ev: React.FormEvent) => {
@@ -110,7 +110,7 @@ export function Home() {
           <h1>{t('heroTitle1')}<br />{t('heroTitle2')}</h1>
           <p className="lead">{t('heroLead')}</p>
           <div className="hero-ctas">
-            <button type="button" className="btn" onClick={() => { track('crear_inicio'); setStep('crear'); }}>{t('crearMia')}</button>
+            <button type="button" className="btn" onClick={() => { trackOnce('crear-inicio', 'crear_inicio'); setStep('crear'); }}>{t('crearMia')}</button>
             <Link className="btn-ghost" href="/mi">{t('yaTengo')}</Link>
           </div>
           <p className="help">{t('heroHelp')}</p>
