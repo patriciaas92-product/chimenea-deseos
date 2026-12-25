@@ -45,7 +45,7 @@ export async function POST(req: Request) {
         await db().rpc('anular_novedades', { p_slug: slug });
       } else unsub = `${base}/baja?t=${token}`;
     }
-    await evento('crear_ok', body.origen === 'tras_sobre' ? 'tras_sobre' : 'directo', lang);
+    await evento('crear_ok', body.origen === 'tras_sobre' ? 'tras_sobre' : 'directo', lang, { req });
     const sent = await correoBienvenida({ to: email, lang, name, code, link, mine: `${base}/mi#c=${encodeURIComponent(code)}`, image: `${link}/imagen?lang=${lang}`, unsub });
     return Response.json({ slug, code, link, emailSent: sent });
   }

@@ -20,6 +20,6 @@ export async function POST(req: Request) {
     if (!known) console.error('[sobre]', error.message);
     return Response.json({ error: known || 'servidor' }, { status: known ? 409 : 500 });
   }
-  await evento('sobre_ok');
+  await evento('sobre_ok', null, undefined, { req, canal: b.canal });
   return Response.json({ id: data });
 }

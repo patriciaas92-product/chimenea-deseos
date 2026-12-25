@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     console.error('[avisame]', error.message);
     return Response.json({ error: 'servidor' }, { status: 500 });
   }
-  await evento('aviso_ok', slug ? 'chimenea' : 'portada', lang);
+  await evento('aviso_ok', slug ? 'chimenea' : 'portada', lang, { req, canal: body.canal });
   await correoAviso({ to: email, lang, unsub: `${siteUrl(req)}/baja?t=${token}` });
   return Response.json({ ok: true });
 }

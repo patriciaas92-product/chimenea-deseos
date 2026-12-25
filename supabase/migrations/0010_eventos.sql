@@ -6,25 +6,29 @@ create table if not exists public.eventos (
   at timestamptz not null default now(),
   tipo text not null check (tipo ~ '^[a-z_]{2,30}$'),
   dato text check (dato is null or dato ~ '^[a-z0-9_]{1,30}$'),
-  lang text check (lang in ('es', 'en'))
+  lang text check (lang in ('es', 'en')),
+  canal text check (canal is null or canal in ('wa','ig','correo','copia','nativo','directo')),
+  disp text check (disp is null or disp in ('movil','ordenador'))
 );
 create index if not exists eventos_tipo_at_idx on public.eventos (tipo, at);
 alter table public.eventos enable row level security;
 revoke all on public.eventos from public, anon, authenticated;
 
-create or replace function public.registrar_evento(p_tipo text, p_dato text, p_lang text)
+create or replace function public.registrar_evento(p_tipo text, p_dato text, p_lang text, p_canal text default null, p_disp text default null)
 returns void language plpgsql security definer set search_path = public as $$
 begin
   if p_tipo not in ('portada','crear_inicio','crear_ok','compartir','visita','sobre_inicio','sobre_ok',
                     'mi_entra','leidos_todos','pdf','aviso_ok','apagada') then
     return;
   end if;
-  insert into eventos (tipo, dato, lang)
+  insert into eventos (tipo, dato, lang, canal, disp)
   values (p_tipo, nullif(left(regexp_replace(lower(coalesce(p_dato, '')), '[^a-z0-9_]', '', 'g'), 30), ''),
-          case when p_lang in ('es', 'en') then p_lang end);
+          case when p_lang in ('es', 'en') then p_lang end,
+          case when p_canal in ('wa','ig','correo','copia','nativo','directo') then p_canal end,
+          case when p_disp in ('movil','ordenador') then p_disp end);
 end $$;
-revoke execute on function public.registrar_evento(text,text,text) from public, authenticated;
-grant execute on function public.registrar_evento(text,text,text) to anon;
+revoke execute on function public.registrar_evento(text,text,text,text,text) from public, authenticated;
+grant execute on function public.registrar_evento(text,text,text,text,text) to anon;
 
 -- Resumen para el panel. Solo con la clave del servidor.
 create or replace function public.kpis(p_secret text, p_desde timestamptz default '2026-12-01')
@@ -41,6 +45,12 @@ begin
                count(*) filter (where tipo = 'sobre_ok') as sobres,
                count(*) filter (where tipo = 'portada') as portada
           from eventos where at >= p_desde group by 1) d),
+    'por_canal', (select coalesce(json_object_agg(k, n), '{}') from (
+        select tipo || ':' || coalesce(canal, 'directo') as k, count(*) as n from eventos
+         where at >= p_desde and tipo in ('visita','sobre_inicio','sobre_ok') group by 1) c),
+    'por_disp', (select coalesce(json_object_agg(k, n), '{}') from (
+        select tipo || ':' || disp as k, count(*) as n from eventos
+         where at >= p_desde and disp is not null and tipo in ('portada','crear_inicio','crear_ok','visita','sobre_inicio','sobre_ok') group by 1) d),
     'chimeneas', (select count(*) from chimeneas),
     'chimeneas_con_sobre', (select count(*) from chimeneas c where exists (select 1 from sobres s where s.chimenea_id = c.id)),
     'chimeneas_12', (select count(*) from chimeneas c where (select count(*) from sobres s where s.chimenea_id = c.id) >= 12),

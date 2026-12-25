@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (!ch) return Response.json({ error: 'codigo' }, { status: 404 });
   if (!ch.open) return Response.json({ error: 'cerrada' }, { status: 403 });
   const lang = isLang(b.lang) ? b.lang : 'es';
-  await evento('pdf', null, lang);
+  await evento('pdf', null, lang, { req });
   const pdf = await deseosPdf(ch, lang, siteUrl(req));
   const file = lang === 'en' ? 'my-wishes-2027.pdf' : 'mis-deseos-2027.pdf';
   return new Response(new Uint8Array(pdf), {

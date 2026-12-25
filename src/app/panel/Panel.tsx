@@ -6,6 +6,8 @@ type K = {
   por_dia: { dia: string; chimeneas: number; sobres: number; portada: number }[];
   chimeneas: number; chimeneas_con_sobre: number; chimeneas_12: number; sobres: number; novedades: number;
   idiomas: Record<string, number>;
+  por_canal?: Record<string, number>;
+  por_disp?: Record<string, number>;
 };
 
 const STORE = 'panel-key';
@@ -66,6 +68,9 @@ export function Panel() {
   const visitas = sum('visita'), sInicio = e('sobre_inicio'), sobresOk = e('sobre_ok');
   const canales = Object.entries(k.eventos).filter(([x]) => x.startsWith('compartir:')).map(([x, v]) => [x.slice(10), v] as const).sort((a, b) => b[1] - a[1]);
   const nombreCanal: Record<string, string> = { nativo: 'Compartir del móvil', historia: 'Historia de Instagram', whatsapp: 'WhatsApp', descargar: 'Descargar imagen', correo: 'Correo', copiar_enlace: 'Copiar enlace', mensaje: 'Copiar mensaje' };
+  const pc = k.por_canal || {}, pd = k.por_disp || {};
+  const canalesLlegada = Object.entries(pc).filter(([x]) => x.startsWith('visita:')).map(([x, v]) => [x.slice(7), v] as const).sort((a, b) => b[1] - a[1]);
+  const nombreLlegada: Record<string, string> = { wa: 'WhatsApp', ig: 'Historia de Instagram', correo: 'Correo', copia: 'Enlace copiado', nativo: 'Compartir del móvil (app sin identificar)', directo: 'Directo o sin marca' };
   const maxDia = Math.max(1, ...k.por_dia.map((d) => d.chimeneas));
   const es = k.idiomas.es || 0, en = k.idiomas.en || 0;
   const peor = [[pct(inicio, portada), 'pulsar «Crear»'], [pct(creadas, inicio), 'terminar de crear'], [pct(sobresOk, visitas), 'dejar un sobre al visitar']] as const;
@@ -100,6 +105,27 @@ export function Panel() {
 
       <h2>Por dónde comparten</h2>
       {canales.length === 0 ? <p className="psub">Aún no hay datos.</p> : canales.map(([c, v]) => <Fila key={c} label={nombreCanal[c] || c} v={v} base={compartir} top={compartir} />)}
+
+      <h2>Por dónde llegan las visitas</h2>
+      {Object.keys(pc).length === 0 ? <p className="psub">Aún no hay datos.</p> : (
+        <table className="ptable">
+          <thead><tr><th>Canal</th><th>Visitas</th><th>Dejan sobre</th></tr></thead>
+          <tbody>{canalesLlegada.map(([c, v]) => <tr key={c}><td>{nombreLlegada[c] || c}</td><td>{n(v)}</td><td>{pct(pc[`sobre_ok:${c}`] || 0, v)}%</td></tr>)}</tbody>
+        </table>
+      )}
+
+      <h2>Móvil u ordenador</h2>
+      {Object.keys(pd).length === 0 ? <p className="psub">Aún no hay datos.</p> : (
+        <table className="ptable">
+          <thead><tr><th></th><th>Móvil</th><th>Ordenador</th></tr></thead>
+          <tbody>
+            <tr><td>Portada</td><td>{n(pd['portada:movil'] || 0)}</td><td>{n(pd['portada:ordenador'] || 0)}</td></tr>
+            <tr><td>Crean (de portada)</td><td>{pct(pd['crear_ok:movil'] || 0, pd['portada:movil'] || 0)}%</td><td>{pct(pd['crear_ok:ordenador'] || 0, pd['portada:ordenador'] || 0)}%</td></tr>
+            <tr><td>Visitas a chimeneas</td><td>{n(pd['visita:movil'] || 0)}</td><td>{n(pd['visita:ordenador'] || 0)}</td></tr>
+            <tr><td>Dejan sobre (de visitas)</td><td>{pct(pd['sobre_ok:movil'] || 0, pd['visita:movil'] || 0)}%</td><td>{pct(pd['sobre_ok:ordenador'] || 0, pd['visita:ordenador'] || 0)}%</td></tr>
+          </tbody>
+        </table>
+      )}
 
       <h2>Chimeneas por día</h2>
       <div className="pdays">{k.por_dia.map((d) => <div key={d.dia} title={`${d.chimeneas} chimeneas · ${d.sobres} sobres`} style={{ height: `${Math.max(3, pct(d.chimeneas, maxDia))}%` }} />)}</div>

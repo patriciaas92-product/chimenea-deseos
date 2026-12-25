@@ -207,3 +207,7 @@ button.basket { cursor: pointer; }
 .pdays div { flex: 1; background: var(--gold); opacity: .85; }
 .pdl { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; }
 .pdl span { flex: 1; text-align: center; }
+.ptable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ptable th { text-align: right; font-weight: 400; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 6px 0; border-bottom: 1px solid rgba(201,162,74,.35); }
+.ptable td { text-align: right; padding: 8px 0; border-bottom: 1px solid rgba(201,162,74,.12); }
+.ptable th:first-child, .ptable td:first-child { text-align: left; }

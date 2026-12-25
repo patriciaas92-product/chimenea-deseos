@@ -76,9 +76,12 @@ export function pareceRobot(b: { web?: unknown; t0?: unknown }) {
 }
 
 /** Analítica anónima: apunta que ha pasado algo, sin datos de nadie. Nunca rompe la petición. */
-export async function evento(tipo: string, dato?: string | null, lang?: string) {
+export async function evento(tipo: string, dato?: string | null, lang?: string, extra: { req?: Request; canal?: unknown; disp?: unknown } = {}) {
   try {
-    const { error } = await db().rpc('registrar_evento', { p_tipo: tipo, p_dato: dato ?? null, p_lang: lang ?? null });
+    const disp = extra.disp === 'movil' || extra.disp === 'ordenador' ? extra.disp
+      : extra.req ? (/Mobi|Android|iPhone|iPad/i.test(extra.req.headers.get('user-agent') || '') ? 'movil' : 'ordenador') : null;
+    const canal = typeof extra.canal === 'string' ? extra.canal : null;
+    const { error } = await db().rpc('registrar_evento', { p_tipo: tipo, p_dato: dato ?? null, p_lang: lang ?? null, p_canal: canal, p_disp: disp });
     if (error && !/registrar_evento/.test(error.message)) console.error('[evento]', error.message);
   } catch {}
 }

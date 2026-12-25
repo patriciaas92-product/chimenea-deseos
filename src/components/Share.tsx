@@ -45,11 +45,13 @@ export function Share({ link, slug }: { link: string; slug: string }) {
   const [native, setNative] = useState(false);
   useEffect(() => setNative(typeof navigator !== 'undefined' && 'share' in navigator), []);
 
+  // Cada canal comparte el enlace con una marca (?d=…) para saber por dónde llegan las visitas.
+  const L = (c: string) => `${link}?d=${c}`;
   const msg = t('shareMsg');
-  const full = `${msg}\n${link}`;
+  const full = `${msg}\n${L('wa')}`;
 
-  const copy = async () => {
-    const ok = await toClipboard(link);
+  const copy = async (c = 'copia') => {
+    const ok = await toClipboard(L(c));
     setCopied(ok);
     return ok;
   };
@@ -58,7 +60,7 @@ export function Share({ link, slug }: { link: string; slug: string }) {
 
   const story = async () => {
     track('compartir', 'historia');
-    const ok = await copy();
+    const ok = await copy('ig');
     const blob = await image('historia');
     const file = new File([blob], t('archivoHistoria'), { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] })) {
@@ -83,14 +85,14 @@ export function Share({ link, slug }: { link: string; slug: string }) {
   const nativeShare = async () => {
     track('compartir', 'nativo');
     try {
-      await navigator.share({ title: t('shareTitle'), text: msg, url: link });
+      await navigator.share({ title: t('shareTitle'), text: msg, url: L('nativo') });
     } catch {
       /* cancelado */
     }
   };
 
   const wa = `https://wa.me/?text=${encodeURIComponent(full)}`;
-  const mail = `mailto:?subject=${encodeURIComponent(t('mailSubject'))}&body=${encodeURIComponent(t('mailBody', { msg, link }))}`;
+  const mail = `mailto:?subject=${encodeURIComponent(t('mailSubject'))}&body=${encodeURIComponent(t('mailBody', { msg, link: L('correo') }))}`;
 
   return (
     <div>
@@ -121,7 +123,7 @@ export function Share({ link, slug }: { link: string; slug: string }) {
           <span>{link}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8 }}>
-          <button type="button" className="btn-ghost small" onClick={async () => { track('compartir', 'mensaje'); setMsgCopied(await toClipboard(full)); }}>
+          <button type="button" className="btn-ghost small" onClick={async () => { track('compartir', 'mensaje'); setMsgCopied(await toClipboard(`${msg}\n${L('copia')}`)); }}>
             {I.copy()} {msgCopied ? t('mensajeCopiado') : t('copiarMensaje')}
           </button>
         </div>

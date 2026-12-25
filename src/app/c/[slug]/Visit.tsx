@@ -6,7 +6,7 @@ import { Scene } from '@/components/Scene';
 import { Envelope } from '@/components/Envelope';
 import { Footer } from '@/components/Footer';
 import { Aviso, useTemporadaCerrada } from '@/components/Aviso';
-import { trackOnce } from '@/lib/track';
+import { trackOnce, guardarCanal, canal } from '@/lib/track';
 import { Honeypot } from '@/components/Honeypot';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
@@ -33,6 +33,7 @@ export function Visit() {
   }, []);
 
   useEffect(() => {
+    guardarCanal();
     fetch(`/api/chimenea/${slug}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((c: Chimenea) => {
@@ -56,7 +57,7 @@ export function Visit() {
     const res = await fetch('/api/sobre', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, from, msg, ...look, web, t0: t0.current }),
+      body: JSON.stringify({ slug, from, msg, ...look, web, t0: t0.current, canal: canal() }),
     }).catch(() => null);
     setBusy(false);
     if (!res || !res.ok) {
