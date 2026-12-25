@@ -19,7 +19,7 @@ const ES: S[] = [
     'Importante: los nombres, los correos y el texto de los deseos se guardan tal cual, sin cifrar, porque la web los necesita para funcionar.',
   ] },
   { h: 'Para qué y con qué base', p: [
-    'Usamos tu correo para enviarte tu código y el enlace para volver a tu chimenea, y guardamos los sobres para entregárselos a quien los recibe el 1 de enero. La base es prestarte el servicio que pides (artículo 6.1.b del RGPD). El correo es necesario para crear la chimenea: sin él no podemos enviarte el código.',
+    'Usamos tu correo para enviarte tu código, el enlace para volver a tu chimenea y, el 1 de enero, un aviso de que ya puedes abrir tus sobres, y guardamos los sobres para entregárselos a quien los recibe el 1 de enero. La base es prestarte el servicio que pides (artículo 6.1.b del RGPD). El correo es necesario para crear la chimenea: sin él no podemos enviarte el código.',
     'Si pulsas «Avísame», para escribirte cuando se encienda la chimenea de 2028 y contarte los próximos proyectos. La base es tu consentimiento (artículo 6.1.a del RGPD), que puedes retirar cuando quieras.',
     `Solo si marcas la casilla, también para contarte de vez en cuando los próximos proyectos de ${BRAND.name}. Es opcional, no afecta a tu chimenea y puedes retirarlo cuando quieras.`,
     'Las huellas para frenar abusos y los registros técnicos de las visitas se basan en nuestro interés legítimo en mantener la web segura (artículo 6.1.f del RGPD).',
@@ -57,7 +57,7 @@ const EN: S[] = [
     'Important: names, emails and the text of the wishes are stored as they are, not encrypted, because the website needs them to work.',
   ] },
   { h: 'Why, and on what basis', p: [
-    'We use your email to send you your code and the link back to your fireplace, and we keep the envelopes to deliver them to their recipient on 1 January. The basis is providing the service you ask for (Article 6.1.b GDPR). The email is required to create a fireplace: without it we cannot send you the code.',
+    'We use your email to send you your code, the link back to your fireplace and, on 1 January, a note that your envelopes are ready to open, and we keep the envelopes to deliver them to their recipient on 1 January. The basis is providing the service you ask for (Article 6.1.b GDPR). The email is required to create a fireplace: without it we cannot send you the code.',
     'If you tap «Let me know», to write when the 2028 fireplace lights up and tell you about upcoming projects. The basis is your consent (Article 6.1.a GDPR), which you can withdraw at any time.',
     `Only if you tick the box, also to tell you now and then about upcoming projects by ${BRAND.name}. It is optional, does not affect your fireplace and you can withdraw it at any time.`,
     'Abuse-prevention fingerprints and technical visit logs are based on our legitimate interest in keeping the website secure (Article 6.1.f GDPR).',

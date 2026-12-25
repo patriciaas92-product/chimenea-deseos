@@ -58,6 +58,13 @@ const T = {
     avisoTitle: 'Apuntado. Te avisaremos.',
     avisoLead: 'Cuando la chimenea de 2028 esté lista, en diciembre, te escribiremos para que enciendas la tuya. De vez en cuando también te contaremos los próximos proyectos de Patricia Álvarez.',
     avisoUnsub: 'Si no te apuntaste tú o cambias de idea:',
+    abiertaSubject: '🎆 Tus deseos de 2027 ya se pueden abrir',
+    abiertaTitle: (n: string) => `Feliz 2027, ${n}.`,
+    abiertaLead: (k: number) => `Tu chimenea se ha abierto y tienes <strong style="color:#e4c77a">${k} ${k === 1 ? 'sobre' : 'sobres'}</strong> esperándote.`,
+    abiertaLeadText: (k: number) => `Tu chimenea se ha abierto y tienes ${k} ${k === 1 ? 'sobre' : 'sobres'} esperándote.`,
+    abiertaBtn: 'Abrir mis sobres',
+    abiertaTip: 'Ábrelos uno a uno, como las uvas. Puedes descargarlos todos en PDF hasta el 31 de enero, cuando se borran.',
+    abiertaCode: '¿No tienes tu código a mano? Está en el correo de bienvenida, o puedes pedir uno nuevo desde la web.',
   },
   en: {
     madeBy: 'Made with love by',
@@ -94,6 +101,13 @@ const T = {
     avisoTitle: "You're on the list.",
     avisoLead: "When the 2028 fireplace is ready in December, we'll write so you can light yours. Now and then we'll also tell you about upcoming projects by Patricia Álvarez.",
     avisoUnsub: "If you didn't sign up or change your mind:",
+    abiertaSubject: '🎆 Your 2027 wishes are ready to open',
+    abiertaTitle: (n: string) => `Happy 2027, ${n}.`,
+    abiertaLead: (k: number) => `Your fireplace has opened and <strong style="color:#e4c77a">${k} ${k === 1 ? 'envelope is' : 'envelopes are'}</strong> waiting for you.`,
+    abiertaLeadText: (k: number) => `Your fireplace has opened and ${k} ${k === 1 ? 'envelope is' : 'envelopes are'} waiting for you.`,
+    abiertaBtn: 'Open my envelopes',
+    abiertaTip: 'Open them one by one, like the twelve grapes. You can download them all as a PDF until 31 January, when they are deleted.',
+    abiertaCode: "Don't have your code to hand? It's in your welcome email, or you can ask for a new one on the website.",
   },
 } satisfies Record<Lang, unknown>;
 
@@ -158,4 +172,30 @@ export async function correoAviso(p: { to: string; lang: Lang; unsub: string }) 
     `<br><span style="color:#8f8576">${L.avisoUnsub} <a href="${unsub}" style="color:#cfc4b2">${L.unsubLink}</a></span>`);
   const text = `${L.avisoTitle}\n\n${L.avisoLead}\n\n${L.madeByText} ${BRAND.name} · ${BRAND.url}\n\n${L.avisoUnsub} ${p.unsub}`;
   return send(p.to, L.avisoSubject, html, text);
+}
+
+/** Aviso del 1 de enero, en una sola llamada por tanda (API batch de Resend, hasta 100 correos). */
+export async function correosApertura(items: { to: string; lang: Lang; name: string; n: number }[], mine: string) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM || 'La chimenea de deseos <onboarding@resend.dev>';
+  if (!key || items.length === 0) return false;
+  const emails = items.map((it) => {
+    const L = T[it.lang];
+    const html = shell(it.lang, `<tr><td style="background:#0f0e0c;padding:32px;color:#efe6d6">
+<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#c9a24a">${L.kicker}</div>
+<h1 style="margin:12px 0 0;font-family:Georgia,serif;font-weight:normal;font-size:30px;color:#f5ecdc">${esc(L.abiertaTitle(it.name))}</h1>
+<p style="color:#cfc4b2;font-size:16px;line-height:1.6">${L.abiertaLead(it.n)}</p>
+<p style="text-align:center;margin:24px 0 0"><a href="${esc(mine)}" style="display:inline-block;padding:14px 28px;background:#c9a24a;color:#0f0e0c;font-weight:bold;text-decoration:none">${L.abiertaBtn}</a></p>
+<p style="color:#cfc4b2;font-size:14px;line-height:1.6;margin-top:24px">${L.abiertaTip}</p>
+<p style="color:#8f8576;font-size:13px;line-height:1.6">${L.abiertaCode}</p></td></tr>`);
+    const text = `${L.abiertaTitle(it.name)}\n\n${L.abiertaLeadText(it.n)}\n\n${L.abiertaBtn}: ${mine}\n\n${L.abiertaTip}\n${L.abiertaCode}`;
+    return { from, to: [it.to], subject: L.abiertaSubject, html, text };
+  });
+  const res = await fetch('https://api.resend.com/emails/batch', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(emails),
+  });
+  if (!res.ok) console.error('[email] Resend batch respondió', res.status, await res.text().catch(() => ''));
+  return res.ok;
 }

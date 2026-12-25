@@ -68,3 +68,32 @@ begin
   delete from recuperaciones where expires_at < now() - interval '1 day';
 end $$;
 revoke execute on function public.purgar() from public, anon, authenticated;
+
+-- Aviso del 1 de enero a cada dueña con al menos un sobre («Tus deseos ya se pueden abrir»).
+-- Lo envía una tarea diaria de Vercel por tandas, para no pasar del límite diario de Resend.
+alter table public.chimeneas add column if not exists aviso_apertura_at timestamptz;
+
+create or replace function public.avisos_pendientes(p_secret text, p_limit int)
+returns json language plpgsql security definer set search_path = public as $$
+begin
+  if not secreto_ok(p_secret) then raise exception 'no_autorizado'; end if;
+  return (select coalesce(json_agg(x), '[]') from (
+    select c.slug, c.owner_name as name, c.email, c.lang, count(s.id) as n
+      from chimeneas c join sobres s on s.chimenea_id = c.id
+     where c.aviso_apertura_at is null
+       and now() >= coalesce(c.unlock_override, unlock_at(c.tz))
+     group by c.id
+     order by min(coalesce(c.unlock_override, unlock_at(c.tz))), c.created_at
+     limit least(greatest(p_limit, 0), 100)) x);
+end $$;
+revoke execute on function public.avisos_pendientes(text,int) from public, authenticated;
+grant execute on function public.avisos_pendientes(text,int) to anon;
+
+create or replace function public.marcar_avisos(p_secret text, p_slugs text[])
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not secreto_ok(p_secret) then raise exception 'no_autorizado'; end if;
+  update chimeneas set aviso_apertura_at = now() where slug = any(p_slugs) and aviso_apertura_at is null;
+end $$;
+revoke execute on function public.marcar_avisos(text,text[]) from public, authenticated;
+grant execute on function public.marcar_avisos(text,text[]) to anon;
