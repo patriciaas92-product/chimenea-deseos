@@ -1,4 +1,4 @@
-import { db, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
+import { db, evento, cleanText, demasiados, ipDe, limitar, pareceRobot } from '@/lib/server';
 import { COLORS, SEAL_COLORS, SIZES, SHAPES, FINISHES, SEALS, has, MAX_MSG, MAX_NAME } from '@/lib/catalogo';
 
 export async function POST(req: Request) {
@@ -20,5 +20,6 @@ export async function POST(req: Request) {
     if (!known) console.error('[sobre]', error.message);
     return Response.json({ error: known || 'servidor' }, { status: known ? 409 : 500 });
   }
+  await evento('sobre_ok');
   return Response.json({ id: data });
 }

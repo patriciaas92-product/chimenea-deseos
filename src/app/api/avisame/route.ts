@@ -1,4 +1,4 @@
-import { db, huella, validEmail, demasiados, ipDe, limitar, pareceRobot, siteUrl } from '@/lib/server';
+import { db, evento, huella, validEmail, demasiados, ipDe, limitar, pareceRobot, siteUrl } from '@/lib/server';
 import { correoAviso } from '@/lib/email';
 import { AVISO_TEXT, AVISO_VERSION } from '@/lib/catalogo';
 import { randomBytes } from 'node:crypto';
@@ -24,6 +24,7 @@ export async function POST(req: Request) {
     console.error('[avisame]', error.message);
     return Response.json({ error: 'servidor' }, { status: 500 });
   }
+  await evento('aviso_ok', slug ? 'chimenea' : 'portada', lang);
   await correoAviso({ to: email, lang, unsub: `${siteUrl(req)}/baja?t=${token}` });
   return Response.json({ ok: true });
 }

@@ -6,6 +6,7 @@ import { Scene } from '@/components/Scene';
 import { Envelope } from '@/components/Envelope';
 import { Footer } from '@/components/Footer';
 import { Aviso, useTemporadaCerrada } from '@/components/Aviso';
+import { trackOnce } from '@/lib/track';
 import { Honeypot } from '@/components/Honeypot';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
@@ -34,7 +35,10 @@ export function Visit() {
   useEffect(() => {
     fetch(`/api/chimenea/${slug}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(setCh)
+      .then((c: Chimenea) => {
+        setCh(c);
+        trackOnce(`visita-${slug}`, 'visita', c.open ? 'abierta' : c.sobres.length >= MAX_SOBRES ? 'llena' : 'cerrada');
+      })
       .catch(() => setMissing(true));
   }, [slug]);
 
@@ -63,6 +67,9 @@ export function Visit() {
     const { id } = await res.json();
     setCh({ ...ch, sobres: [...ch.sobres, { id, from_name: from.trim(), ...look }] });
     setSent(id);
+    try {
+      localStorage.setItem('sobre-dejado', '1');
+    } catch {}
     setMsg('');
   };
 
@@ -141,7 +148,7 @@ export function Visit() {
             <input id="de" className="input" value={from} maxLength={MAX_NAME} placeholder={t('comoTeConoce', { name: ch.owner_name })} onChange={(e) => setFrom(e.target.value)} />
 
             <label className="label" htmlFor="deseo">{t('tuDeseo')}</label>
-            <textarea id="deseo" className="textarea" value={msg} maxLength={MAX_MSG} placeholder={t('deseoPh')} onChange={(e) => setMsg(e.target.value.slice(0, MAX_MSG))} aria-describedby="deseo-n" />
+            <textarea id="deseo" className="textarea" value={msg} maxLength={MAX_MSG} placeholder={t('deseoPh')} onChange={(e) => { if (!msg) trackOnce(`sobre-inicio-${slug}`, 'sobre_inicio'); setMsg(e.target.value.slice(0, MAX_MSG)); }} aria-describedby="deseo-n" />
             <div id="deseo-n" className={`counter ${msg.length > 450 ? 'near' : ''}`}>{msg.length}/{MAX_MSG}</div>
 
             {error && <p className="error" role="alert">{error}</p>}

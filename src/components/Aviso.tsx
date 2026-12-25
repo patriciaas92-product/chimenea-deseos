@@ -7,7 +7,8 @@ import { temporadaCerrada } from '@/lib/catalogo';
 
 /** Para ver la pantalla de después del 1 de enero antes de tiempo: ?vista=2027. Solo cambia lo que se ve. */
 export function useTemporadaCerrada() {
-  const [cerrada, setCerrada] = useState(false);
+  // null mientras no se sabe (primer render, antes de mirar la hora del navegador).
+  const [cerrada, setCerrada] = useState<boolean | null>(null);
   useEffect(() => {
     const vista = new URLSearchParams(window.location.search).get('vista') === '2027';
     setCerrada(vista || temporadaCerrada());

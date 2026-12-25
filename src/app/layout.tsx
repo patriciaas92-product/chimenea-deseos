@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Fraunces, Inter } from 'next/font/google';
 import { SceneDefs } from '@/components/Scene';
 import { LangProvider, LangSwitch } from '@/components/Lang';
+import { Analitica } from '@/components/Analitica';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({ variable: '--font-cormorant', subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'] });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <LangSwitch />
           {children}
         </LangProvider>
+        <Analitica />
       </body>
     </html>
   );

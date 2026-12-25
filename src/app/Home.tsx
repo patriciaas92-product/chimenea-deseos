@@ -6,6 +6,7 @@ import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
 import { Honeypot } from '@/components/Honeypot';
 import { Aviso, useTemporadaCerrada } from '@/components/Aviso';
+import { track } from '@/lib/track';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
 import { WALLS, MAX_NAME, type Sobre, type Wall } from '@/lib/catalogo';
@@ -21,6 +22,15 @@ const DEMO: Sobre[] = [
 ];
 
 type Created = { slug: string; code: string; link: string; emailSent: boolean };
+
+/** Si este navegador dejó antes un sobre: para medir el bucle viral (visitante que crea la suya). */
+const dejoSobre = () => {
+  try {
+    return localStorage.getItem('sobre-dejado') === '1';
+  } catch {
+    return false;
+  }
+};
 
 export function Home() {
   const [step, setStep] = useState<'portada' | 'crear' | 'listo'>('portada');
@@ -38,6 +48,9 @@ export function Home() {
   useEffect(() => {
     t0.current = Date.now();
   }, []);
+  useEffect(() => {
+    if (apagada !== null) track(apagada ? 'apagada' : 'portada');
+  }, [apagada]);
 
   const crear = async (ev: React.FormEvent) => {
     ev.preventDefault();
@@ -52,7 +65,7 @@ export function Home() {
       const res = await fetch('/api/crear', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current }),
+        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current, origen: dejoSobre() ? 'tras_sobre' : 'directo' }),
       });
       if (res.status === 410) {
         window.location.reload(); // la temporada acaba de terminar: se enseña la portada de «hasta diciembre»
@@ -73,7 +86,7 @@ export function Home() {
     }
   };
 
-  if (apagada && step !== 'listo')
+  if (apagada === true && step !== 'listo')
     return (
       <main className="hero">
         <div className="hero-scene"><Scene wall="madera" sobres={DEMO} /></div>
@@ -97,7 +110,7 @@ export function Home() {
           <h1>{t('heroTitle1')}<br />{t('heroTitle2')}</h1>
           <p className="lead">{t('heroLead')}</p>
           <div className="hero-ctas">
-            <button type="button" className="btn" onClick={() => setStep('crear')}>{t('crearMia')}</button>
+            <button type="button" className="btn" onClick={() => { track('crear_inicio'); setStep('crear'); }}>{t('crearMia')}</button>
             <Link className="btn-ghost" href="/mi">{t('yaTengo')}</Link>
           </div>
           <p className="help">{t('heroHelp')}</p>

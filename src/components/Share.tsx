@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLang } from './Lang';
+import { track } from '@/lib/track';
 
 /** Iconos monolínea en dorado (heredan el color del texto si se pide). */
 function Icon({ children, color = 'var(--gold)' }: { children: ReactNode; color?: string }) {
@@ -56,6 +57,7 @@ export function Share({ link, slug }: { link: string; slug: string }) {
   const image = (kind: 'historia' | 'imagen') => fetch(`/c/${slug}/${kind}?lang=${lang}`).then((r) => r.blob());
 
   const story = async () => {
+    track('compartir', 'historia');
     const ok = await copy();
     const blob = await image('historia');
     const file = new File([blob], t('archivoHistoria'), { type: 'image/png' });
@@ -73,11 +75,13 @@ export function Share({ link, slug }: { link: string; slug: string }) {
   };
 
   const post = async () => {
+    track('compartir', 'descargar');
     download(await image('imagen'), t('archivoPost'));
     setNote(t('notaPost'));
   };
 
   const nativeShare = async () => {
+    track('compartir', 'nativo');
     try {
       await navigator.share({ title: t('shareTitle'), text: msg, url: link });
     } catch {
@@ -92,13 +96,13 @@ export function Share({ link, slug }: { link: string; slug: string }) {
     <div>
       <div className="copy-row">
         <span>{link.replace(/^https?:\/\//, '')}</span>
-        <button type="button" onClick={copy}>{copied ? t('copiado') : t('copiar')}</button>
+        <button type="button" onClick={() => { track('compartir', 'copiar_enlace'); copy(); }}>{copied ? t('copiado') : t('copiar')}</button>
       </div>
       <div className="share-list">
         {native && (
           <button type="button" className="btn block" onClick={nativeShare}>{I.share('var(--ink)')} {t('compartir')}</button>
         )}
-        {!native && <a className="btn-ghost share-item" href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>}
+        {!native && <a className="btn-ghost share-item" onClick={() => track('compartir', 'whatsapp')} href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>}
         <button type="button" className="btn-ghost share-item" onClick={story}>{I.ig()} {t('historia')}</button>
         <button type="button" className="btn-ghost share-item" onClick={post}>{I.dl()} {t('descargar')}</button>
       </div>
@@ -107,8 +111,8 @@ export function Share({ link, slug }: { link: string; slug: string }) {
       <details className="share-more">
         <summary>{t('masOpciones')}</summary>
         <div className="share-list">
-          {native && <a className="btn-ghost share-item" href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>}
-          <a className="btn-ghost share-item" href={mail}>{I.mail()} {t('correo')}</a>
+          {native && <a className="btn-ghost share-item" onClick={() => track('compartir', 'whatsapp')} href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>}
+          <a className="btn-ghost share-item" onClick={() => track('compartir', 'correo')} href={mail}>{I.mail()} {t('correo')}</a>
         </div>
         <span className="label">{t('mensajeCopiar')}</span>
         <div className="share-msg">
@@ -117,7 +121,7 @@ export function Share({ link, slug }: { link: string; slug: string }) {
           <span>{link}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8 }}>
-          <button type="button" className="btn-ghost small" onClick={async () => setMsgCopied(await toClipboard(full))}>
+          <button type="button" className="btn-ghost small" onClick={async () => { track('compartir', 'mensaje'); setMsgCopied(await toClipboard(full)); }}>
             {I.copy()} {msgCopied ? t('mensajeCopiado') : t('copiarMensaje')}
           </button>
         </div>

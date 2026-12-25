@@ -74,3 +74,11 @@ export function pareceRobot(b: { web?: unknown; t0?: unknown }) {
   const t0 = typeof b.t0 === 'number' ? b.t0 : 0;
   return t0 <= 0 || Date.now() - t0 < 2000;
 }
+
+/** Analítica anónima: apunta que ha pasado algo, sin datos de nadie. Nunca rompe la petición. */
+export async function evento(tipo: string, dato?: string | null, lang?: string) {
+  try {
+    const { error } = await db().rpc('registrar_evento', { p_tipo: tipo, p_dato: dato ?? null, p_lang: lang ?? null });
+    if (error && !/registrar_evento/.test(error.message)) console.error('[evento]', error.message);
+  } catch {}
+}

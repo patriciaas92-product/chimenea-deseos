@@ -1,0 +1,70 @@
+-- Analítica propia y anónima: cada fila es «pasó esto», sin IP, sin cookie, sin correo y sin ningún
+-- identificador de persona ni de chimenea. Sirve para el embudo y el bucle viral, y sobrevive al
+-- borrado de las chimeneas del 31/01/2027. Se borra el 31/01/2028.
+create table if not exists public.eventos (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  tipo text not null check (tipo ~ '^[a-z_]{2,30}$'),
+  dato text check (dato is null or dato ~ '^[a-z0-9_]{1,30}$'),
+  lang text check (lang in ('es', 'en'))
+);
+create index if not exists eventos_tipo_at_idx on public.eventos (tipo, at);
+alter table public.eventos enable row level security;
+revoke all on public.eventos from public, anon, authenticated;
+
+create or replace function public.registrar_evento(p_tipo text, p_dato text, p_lang text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if p_tipo not in ('portada','crear_inicio','crear_ok','compartir','visita','sobre_inicio','sobre_ok',
+                    'mi_entra','leidos_todos','pdf','aviso_ok','apagada') then
+    return;
+  end if;
+  insert into eventos (tipo, dato, lang)
+  values (p_tipo, nullif(left(regexp_replace(lower(coalesce(p_dato, '')), '[^a-z0-9_]', '', 'g'), 30), ''),
+          case when p_lang in ('es', 'en') then p_lang end);
+end $$;
+revoke execute on function public.registrar_evento(text,text,text) from public, authenticated;
+grant execute on function public.registrar_evento(text,text,text) to anon;
+
+-- Resumen para el panel. Solo con la clave del servidor.
+create or replace function public.kpis(p_secret text, p_desde timestamptz default '2026-12-01')
+returns json language plpgsql security definer set search_path = public as $$
+declare v json;
+begin
+  if not secreto_ok(p_secret) then raise exception 'no_autorizado'; end if;
+  select json_build_object(
+    'eventos', (select coalesce(json_object_agg(k, n), '{}') from (
+        select tipo || coalesce(':' || dato, '') as k, count(*) as n from eventos where at >= p_desde group by 1) e),
+    'por_dia', (select coalesce(json_agg(d order by d.dia), '[]') from (
+        select date_trunc('day', at at time zone 'Europe/Madrid')::date as dia,
+               count(*) filter (where tipo = 'crear_ok') as chimeneas,
+               count(*) filter (where tipo = 'sobre_ok') as sobres,
+               count(*) filter (where tipo = 'portada') as portada
+          from eventos where at >= p_desde group by 1) d),
+    'chimeneas', (select count(*) from chimeneas),
+    'chimeneas_con_sobre', (select count(*) from chimeneas c where exists (select 1 from sobres s where s.chimenea_id = c.id)),
+    'chimeneas_12', (select count(*) from chimeneas c where (select count(*) from sobres s where s.chimenea_id = c.id) >= 12),
+    'sobres', (select count(*) from sobres),
+    'novedades', (select count(*) from suscriptores where email is not null),
+    'idiomas', (select coalesce(json_object_agg(lang, n), '{}') from (select lang, count(*) n from chimeneas group by 1) l)
+  ) into v;
+  return v;
+end $$;
+revoke execute on function public.kpis(text,timestamptz) from public, authenticated;
+grant execute on function public.kpis(text,timestamptz) to anon;
+
+-- Borrado de los eventos con el resto, el 31/01/2028.
+create or replace function public.purgar()
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if now() >= timestamptz '2027-02-01 00:00 Europe/Madrid' then
+    delete from chimeneas;   -- en cascada: sobres y recuperaciones
+  end if;
+  if now() >= timestamptz '2028-02-01 00:00 Europe/Madrid' then
+    delete from suscriptores;
+    delete from eventos;
+  end if;
+  delete from limites where at < now() - interval '1 day';
+  delete from recuperaciones where expires_at < now() - interval '1 day';
+end $$;
+revoke execute on function public.purgar() from public, anon, authenticated;

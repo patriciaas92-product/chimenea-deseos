@@ -1,4 +1,4 @@
-import { db, demasiados, ipDe, limitar, siteUrl } from '@/lib/server';
+import { db, evento, demasiados, ipDe, limitar, siteUrl } from '@/lib/server';
 import { deseosPdf } from '@/lib/pdf';
 import { isLang } from '@/lib/i18n';
 import type { Chimenea } from '@/lib/catalogo';
@@ -15,6 +15,7 @@ export async function POST(req: Request) {
   if (!ch) return Response.json({ error: 'codigo' }, { status: 404 });
   if (!ch.open) return Response.json({ error: 'cerrada' }, { status: 403 });
   const lang = isLang(b.lang) ? b.lang : 'es';
+  await evento('pdf', null, lang);
   const pdf = await deseosPdf(ch, lang, siteUrl(req));
   const file = lang === 'en' ? 'my-wishes-2027.pdf' : 'mis-deseos-2027.pdf';
   return new Response(new Uint8Array(pdf), {

@@ -9,6 +9,7 @@ import { Footer } from '@/components/Footer';
 import { Titulo, useLang } from '@/components/Lang';
 import { MAX_SOBRES, WALLS, type Chimenea, type Sobre, type Wall } from '@/lib/catalogo';
 import type { Key } from '@/lib/i18n';
+import { trackOnce } from '@/lib/track';
 
 const KEY = 'chimenea-code';
 
@@ -51,6 +52,7 @@ export function Mine() {
       if (Array.isArray(o)) setOpened(o);
     } catch {}
     setCh(data);
+    trackOnce(`mi-${data.slug}-${data.open ? 'a' : 'c'}`, 'mi_entra', data.open ? 'abierta' : 'cerrada');
     setState('lista');
     setError('');
   }, []);
@@ -81,6 +83,7 @@ export function Mine() {
     try {
       localStorage.setItem(`leidos-${ch.slug}`, JSON.stringify(next));
     } catch {}
+    if (next.length >= ch.sobres.length && ch.sobres.length > 0) trackOnce(`todos-${ch.slug}`, 'leidos_todos');
   };
 
   const cambiarPared = async (w: Wall) => {

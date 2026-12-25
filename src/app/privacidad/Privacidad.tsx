@@ -15,6 +15,7 @@ const ES: S[] = [
     'Si pulsas «Avísame» (sale a partir del 1 de enero): tu correo y tu idioma, para avisarte de la chimenea de 2028.',
     'Si marcas la casilla de próximos proyectos o pulsas «Avísame»: además, la fecha, el texto exacto que aceptaste, tu idioma, el navegador que usaste y una huella (no la dirección) de tu IP, para poder demostrar que diste tu permiso.',
     'Para frenar abusos guardamos, como mucho 48 horas, una huella de la IP y del correo. La huella es un código calculado con una clave secreta del servidor: es un dato seudonimizado, no la IP ni el correo tal cual.',
+    'Para saber cómo se usa la web contamos visitas y pasos (por ejemplo, «se ha creado una chimenea» o «se ha pulsado compartir») sin cookies y sin guardar tu IP, tu correo ni ningún dato que te identifique. Las visitas las cuenta Vercel Web Analytics, al que no llega el nombre de ninguna chimenea ni ningún código.',
     'Importante: los nombres, los correos y el texto de los deseos se guardan tal cual, sin cifrar, porque la web los necesita para funcionar.',
   ] },
   { h: 'Para qué y con qué base', p: [
@@ -40,7 +41,7 @@ const ES: S[] = [
   ] },
   { h: 'Cómo darte de baja', p: [`En el correo de bienvenida tienes un enlace para darte de baja con un clic, y lo tendrás en cualquier correo de novedades que te enviemos. También puedes escribir a ${BRAND.contact}. Al darte de baja borramos tu nombre y tu correo de la lista, con todas las veces que te hubieras apuntado. Solo guardamos, como prueba y hasta el 31 de enero de 2028, las fechas en que diste y retiraste tu permiso y el texto que aceptaste.`] },
   { h: 'Menores', p: ['Si tienes menos de 14 años, pide a tu madre, padre o tutor que cree la chimenea o deje el sobre por ti.'] },
-  { h: 'Cookies', p: ['No usamos cookies ni herramientas de seguimiento. Tu navegador guarda en local tu idioma y el acceso a tu chimenea para que no tengas que escribir el código cada vez. Puedes borrarlo desde «Salir de esta chimenea» o desde los ajustes del navegador.'] },
+  { h: 'Cookies', p: ['No usamos cookies ni herramientas de seguimiento entre webs. Tu navegador guarda en local tu idioma y el acceso a tu chimenea para que no tengas que escribir el código cada vez. Puedes borrarlo desde «Salir de esta chimenea» o desde los ajustes del navegador.'] },
   { h: 'Tus derechos', p: [`Puedes pedir ver, corregir, borrar o llevarte tus datos, limitar u oponerte a su uso o retirar tu consentimiento escribiendo a ${BRAND.contact}. Te responderemos en menos de un mes. Si crees que no hemos respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).`] },
 ];
 
@@ -52,6 +53,7 @@ const EN: S[] = [
     'If you tap «Let me know» (shown from 1 January): your email and language, to tell you about the 2028 fireplace.',
     'If you tick the upcoming projects box or tap «Let me know»: also the date, the exact text you accepted, your language, the browser you used and a fingerprint (not the address) of your IP, so we can prove you gave your permission.',
     'To stop abuse we keep, for up to 48 hours, a fingerprint of the IP and the email. A fingerprint is a code computed with a secret server key: it is pseudonymised data, not the IP or email itself.',
+    'To understand how the website is used we count visits and steps (for example, «a fireplace was created» or «share was tapped») without cookies and without storing your IP, email or anything that identifies you. Visits are counted by Vercel Web Analytics, which never receives any fireplace name or code.',
     'Important: names, emails and the text of the wishes are stored as they are, not encrypted, because the website needs them to work.',
   ] },
   { h: 'Why, and on what basis', p: [
@@ -77,7 +79,7 @@ const EN: S[] = [
   ] },
   { h: 'How to unsubscribe', p: [`Your welcome email has a one-click unsubscribe link, and so will any news email we send you. You can also write to ${BRAND.contact}. When you unsubscribe we delete your name and email from the list, including every time you signed up. As proof, and until 31 January 2028, we only keep the dates you gave and withdrew your permission and the text you accepted.`] },
   { h: 'Children', p: ['If you are under 14, ask a parent or guardian to create the fireplace or leave the envelope for you.'] },
-  { h: 'Cookies', p: ['We use no cookies or tracking tools. Your browser stores your language and access to your fireplace locally so you do not have to type the code every time. You can clear it with "Leave this fireplace" or in your browser settings.'] },
+  { h: 'Cookies', p: ['We use no cookies or cross-site tracking tools. Your browser stores your language and access to your fireplace locally so you do not have to type the code every time. You can clear it with "Leave this fireplace" or in your browser settings.'] },
   { h: 'Your rights', p: [`You can ask to see, correct, delete or take your data, restrict or object to its use or withdraw your consent by writing to ${BRAND.contact}. We will reply within one month. If you think we have not respected your rights, you can complain to the Spanish Data Protection Agency (aepd.es).`] },
 ];
 
