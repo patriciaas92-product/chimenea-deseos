@@ -98,24 +98,30 @@ export function Share({ link, slug }: { link: string; slug: string }) {
         {native && (
           <button type="button" className="btn block" onClick={nativeShare}>{I.share('var(--ink)')} {t('compartir')}</button>
         )}
-        <a className="btn-ghost share-item" href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>
-        <a className="btn-ghost share-item" href={mail}>{I.mail()} {t('correo')}</a>
+        {!native && <a className="btn-ghost share-item" href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>}
         <button type="button" className="btn-ghost share-item" onClick={story}>{I.ig()} {t('historia')}</button>
         <button type="button" className="btn-ghost share-item" onClick={post}>{I.dl()} {t('descargar')}</button>
       </div>
       {note && <p className="note" role="status">{note}</p>}
 
-      <span className="label">{t('mensajeCopiar')}</span>
-      <div className="share-msg">
-        {msg}
-        <br />
-        <span>{link}</span>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8 }}>
-        <button type="button" className="btn-ghost small" onClick={async () => setMsgCopied(await toClipboard(full))}>
-          {I.copy()} {msgCopied ? t('mensajeCopiado') : t('copiarMensaje')}
-        </button>
-      </div>
+      <details className="share-more">
+        <summary>{t('masOpciones')}</summary>
+        <div className="share-list">
+          {native && <a className="btn-ghost share-item" href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>}
+          <a className="btn-ghost share-item" href={mail}>{I.mail()} {t('correo')}</a>
+        </div>
+        <span className="label">{t('mensajeCopiar')}</span>
+        <div className="share-msg">
+          {msg}
+          <br />
+          <span>{link}</span>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8 }}>
+          <button type="button" className="btn-ghost small" onClick={async () => setMsgCopied(await toClipboard(full))}>
+            {I.copy()} {msgCopied ? t('mensajeCopiado') : t('copiarMensaje')}
+          </button>
+        </div>
+      </details>
     </div>
   );
 }

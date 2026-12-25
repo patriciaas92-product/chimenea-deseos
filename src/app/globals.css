@@ -172,3 +172,9 @@ button.basket { cursor: pointer; }
 .faq summary::after { content: '+'; position: absolute; right: 4px; top: 12px; color: var(--gold); font-size: 20px; line-height: 1; transition: transform .2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 0 0 16px; }
+.share-more { margin-top: 14px; }
+.share-more summary { cursor: pointer; list-style: none; font-size: 14px; color: var(--gold); padding: 6px 0; }
+.share-more summary::-webkit-details-marker { display: none; }
+.share-more summary::before { content: '+ '; }
+.share-more[open] summary::before { content: '− '; }
+.share-more .share-list { margin-top: 8px; }
