@@ -62,7 +62,7 @@ export function Mine() {
     // El enlace del correo lleva el código tras «#», que el navegador no envía al servidor (no queda en registros).
     // Botones de los correos: ?o=bienvenida|aviso, para saber si el correo hace volver (sin saber quién).
     const o = new URLSearchParams(window.location.search).get('o');
-    if (o === 'bienvenida' || o === 'aviso') {
+    if (o === 'bienvenida' || o === 'aviso' || o === 'recordatorio') {
       try {
         if (!sessionStorage.getItem(`o-${o}`)) {
           sessionStorage.setItem(`o-${o}`, '1');

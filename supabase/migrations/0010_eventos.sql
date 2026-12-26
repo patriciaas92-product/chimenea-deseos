@@ -201,3 +201,31 @@ create table if not exists public.diario (
 );
 alter table public.diario enable row level security;
 revoke all on public.diario from public, anon, authenticated;
+
+-- Recordatorio del 30/12 a cada dueña cuya chimenea sigue cerrada: «quedan pocos días, vuelve a compartirla».
+alter table public.chimeneas add column if not exists recordatorio_at timestamptz;
+
+create or replace function public.recordatorios_pendientes(p_secret text, p_limit int)
+returns json language plpgsql security definer set search_path = public as $$
+begin
+  if not secreto_ok(p_secret) then raise exception 'no_autorizado'; end if;
+  return (select coalesce(json_agg(x), '[]') from (
+    select c.slug, c.owner_name as name, c.email, c.lang,
+           (select count(*) from sobres s where s.chimenea_id = c.id) as n
+      from chimeneas c
+     where c.recordatorio_at is null
+       and now() < coalesce(c.unlock_override, unlock_at(c.tz))
+     order by c.created_at
+     limit least(greatest(p_limit, 0), 100)) x);
+end $$;
+revoke execute on function public.recordatorios_pendientes(text,int) from public, authenticated;
+grant execute on function public.recordatorios_pendientes(text,int) to anon;
+
+create or replace function public.marcar_recordatorios(p_secret text, p_slugs text[])
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not secreto_ok(p_secret) then raise exception 'no_autorizado'; end if;
+  update chimeneas set recordatorio_at = now() where slug = any(p_slugs) and recordatorio_at is null;
+end $$;
+revoke execute on function public.marcar_recordatorios(text,text[]) from public, authenticated;
+grant execute on function public.marcar_recordatorios(text,text[]) to anon;

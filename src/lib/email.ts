@@ -70,6 +70,11 @@ const T = {
     abiertaBtn: 'Abrir mis sobres',
     abiertaTip: 'Ábrelos uno a uno, como las uvas. Puedes descargarlos todos en PDF hasta el 31 de enero, cuando se borran.',
     abiertaCode: '¿No tienes tu código a mano? Está en el correo de bienvenida, o puedes pedir uno nuevo desde la web.',
+    recSubject2: '⏳ Quedan muy pocos días para abrir tu chimenea',
+    recTitle2: (n: string) => `${n}, tu chimenea se abre el 1 de enero.`,
+    recLead2: (k: number) => k === 0 ? 'Aún no tienes ningún sobre. Estás a tiempo: comparte tu enlace hoy y deja que tu gente te escriba antes de las campanadas.' : `Llevas <strong style="color:#e4c77a">${k} ${k === 1 ? 'sobre' : 'sobres'}</strong>. Quedan muy pocos días: vuelve a compartir tu enlace para que no se quede nadie sin escribirte.`,
+    recLeadText2: (k: number) => k === 0 ? 'Aún no tienes ningún sobre. Estás a tiempo: comparte tu enlace hoy y deja que tu gente te escriba antes de las campanadas.' : `Llevas ${k} ${k === 1 ? 'sobre' : 'sobres'}. Quedan muy pocos días: vuelve a compartir tu enlace para que no se quede nadie sin escribirte.`,
+    recBtn2: 'Compartir mi chimenea',
   },
   en: {
     madeBy: 'Made with love by',
@@ -113,6 +118,11 @@ const T = {
     abiertaBtn: 'Open my envelopes',
     abiertaTip: 'Open them one by one, like the twelve grapes. You can download them all as a PDF until 31 January, when they are deleted.',
     abiertaCode: "Don't have your code to hand? It's in your welcome email, or you can ask for a new one on the website.",
+    recSubject2: '⏳ Only a few days left until your fireplace opens',
+    recTitle2: (n: string) => `${n}, your fireplace opens on 1 January.`,
+    recLead2: (k: number) => k === 0 ? "You don't have any envelopes yet. There's still time: share your link today so your people can write to you before midnight." : `You have <strong style="color:#e4c77a">${k} ${k === 1 ? 'envelope' : 'envelopes'}</strong>. Only a few days left: share your link again so nobody misses the chance to write to you.`,
+    recLeadText2: (k: number) => k === 0 ? "You don't have any envelopes yet. There's still time: share your link today so your people can write to you before midnight." : `You have ${k} ${k === 1 ? 'envelope' : 'envelopes'}. Only a few days left: share your link again so nobody misses the chance to write to you.`,
+    recBtn2: 'Share my fireplace',
   },
 } satisfies Record<Lang, unknown>;
 
@@ -203,5 +213,31 @@ export async function correosApertura(items: { to: string; lang: Lang; name: str
   });
   if (!res.ok) console.error('[email] Resend batch respondió', res.status, await res.text().catch(() => ''));
   for (let i = 0; i < items.length; i++) await evento(res.ok ? 'correo_ok' : 'correo_error', 'apertura');
+  return res.ok;
+}
+
+/** Recordatorio del 30/12 a las dueñas, en una sola llamada por tanda (API batch de Resend). */
+export async function correosRecordatorio(items: { to: string; lang: Lang; name: string; n: number }[], mine: string) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM || 'La chimenea de deseos <onboarding@resend.dev>';
+  if (!key || items.length === 0) return false;
+  const emails = items.map((it) => {
+    const L = T[it.lang];
+    const html = shell(it.lang, `<tr><td style="background:#0f0e0c;padding:32px;color:#efe6d6">
+<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#c9a24a">${L.kicker}</div>
+<h1 style="margin:12px 0 0;font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#f5ecdc">${esc(L.recTitle2(it.name))}</h1>
+<p style="color:#cfc4b2;font-size:16px;line-height:1.6">${L.recLead2(it.n)}</p>
+<p style="text-align:center;margin:24px 0 0"><a href="${esc(mine)}" style="display:inline-block;padding:14px 28px;background:#c9a24a;color:#0f0e0c;font-weight:bold;text-decoration:none">${L.recBtn2}</a></p>
+<p style="color:#8f8576;font-size:13px;line-height:1.6;margin-top:24px">${L.abiertaCode}</p></td></tr>`);
+    const text = `${L.recTitle2(it.name)}\n\n${L.recLeadText2(it.n)}\n\n${L.recBtn2}: ${mine}\n\n${L.abiertaCode}`;
+    return { from, to: [it.to], subject: L.recSubject2, html, text };
+  });
+  const res = await fetch('https://api.resend.com/emails/batch', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(emails),
+  });
+  if (!res.ok) console.error('[email] Resend batch (recordatorio) respondió', res.status, await res.text().catch(() => ''));
+  for (let i = 0; i < items.length; i++) await evento(res.ok ? 'correo_ok' : 'correo_error', 'recordatorio');
   return res.ok;
 }
