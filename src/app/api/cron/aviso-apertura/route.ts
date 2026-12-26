@@ -3,7 +3,7 @@ import { db, limitar, siteUrl } from '@/lib/server';
 import { correosApertura } from '@/lib/email';
 import { isLang } from '@/lib/i18n';
 
-// Tarea diaria (vercel.json). Cada día avisa como mucho a 80 dueñas: deja margen para los correos
+// Tarea diaria (vercel.json), a las 11:00 UTC: mediodía en España, cuando la gente ya se ha despertado tras la Nochevieja. Cada día avisa como mucho a 80 dueñas: deja margen para los correos
 // de bienvenida y de recuperación dentro del límite gratuito de Resend (~100 al día).
 const TANDA = 80;
 export const maxDuration = 60;
