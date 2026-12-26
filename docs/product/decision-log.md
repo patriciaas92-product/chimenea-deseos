@@ -16,3 +16,4 @@
 | D12 | 26/12/2026 | Cerradas anular_novedades y limite sin validación propia (S3.4). Blindarlas, para 2028 | Ya solo las llama el servidor; validar ahora podría bloquear altas y códigos si falla | Añadir comprobaciones en SQL ya | seguridad.md |
 | D13 | 26/12/2026 | Aprobado el modelo de datos v1.0 (documentado a posteriori desde la base real) | Encaja con las migraciones 0001-0011; las reglas clave las garantiza la base | — | data-model.md |
 | D14 | 26/12/2026 | Recarga de medianoche como mucho cada 10 s y sin echar a la dueña por un error (F07-CA15) | Con el reloj del móvil adelantado, agotaba el límite de intentos justo a las 00:00 | Dejarlo como riesgo aceptado | F07-apertura-1-enero.md |
+| D15 | 26/12/2026 | Aprobada la ficha F07 v1.0 (apertura del 1 de enero) | Describe lo construido con 15 criterios verificables | — | F07-apertura-1-enero.md |

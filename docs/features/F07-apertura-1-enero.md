@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.2 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D13 · data-model.md v1.0 · código en main (bae63e7) |
 | Restricciones que le afectan | R1 sin cuentas (se entra con el código) · RN2 apertura a las 00:00 de la zona de la dueña · RN3 nombres ocultos hasta el 1/1 · RN6 borrado el 31/01/2027 |
 
@@ -117,3 +117,4 @@ Necesita F01 (crear), F03 (dejar sobre) y F05 (entrar con código). Las pruebas 
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 0.2 | 26/12/2026 | CA15 arreglado (D14) |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D15) |
