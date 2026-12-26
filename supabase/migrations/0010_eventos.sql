@@ -214,6 +214,7 @@ begin
            (select count(*) from sobres s where s.chimenea_id = c.id) as n
       from chimeneas c
      where c.recordatorio_at is null
+       and c.created_at < now() - interval '24 hours'  -- quien la creó hace menos de un día acaba de recibir la bienvenida
        and now() < coalesce(c.unlock_override, unlock_at(c.tz))
      order by c.created_at
      limit least(greatest(p_limit, 0), 100)) x);
