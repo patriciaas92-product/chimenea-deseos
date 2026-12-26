@@ -22,7 +22,7 @@
 | F04 | Escena de la chimenea (6 paredes, repisa de 12, cesta, máximo 25) | Con pantalla | Must | Construida |
 | F05 | Mi chimenea: entrar con código, «N de 12 uvas», cambiar pared, nombres ocultos | Con pantalla | Must | Construida |
 | F06 | Recuperar el código (enlace de un solo uso, 30 min) | Con pantalla | Must | Construida |
-| F07 | Apertura del 1 de enero: campanadas, sobres uno a uno, cesta | Con pantalla | Must | Construida |
+| F07 | Apertura del 1 de enero: campanadas, sobres uno a uno, cesta ([ficha](features/F07-apertura-1-enero.md), propuesta) | Con pantalla | Must | Construida |
 | F08 | PDF de recuerdo con todos los deseos | Con pantalla | Must | Construida |
 | F09 | Correos: bienvenida y aviso del 1 de enero | Solo datos | Must (bienvenida) / Should (aviso) | Construida |
 | F10 | Español e inglés | Con pantalla | Must | Construida |
