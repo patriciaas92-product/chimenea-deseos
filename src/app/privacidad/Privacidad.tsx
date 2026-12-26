@@ -5,7 +5,7 @@ import { BRAND } from '@/lib/catalogo';
 
 type S = { h: string; p: string[] };
 
-const UPDATED = { es: 'Última actualización: 25 de diciembre de 2026.', en: 'Last updated: 25 December 2026.' };
+const UPDATED = { es: 'Última actualización: 26 de diciembre de 2026.', en: 'Last updated: 26 December 2026.' };
 
 const ES: S[] = [
   { h: 'Quién es la responsable', p: [`La chimenea de deseos es un proyecto personal y sin ánimo de lucro de ${BRAND.name}. Para cualquier cosa sobre tus datos, escribe a ${BRAND.contact}.`] },
@@ -20,7 +20,7 @@ const ES: S[] = [
     'Importante: los nombres, los correos y el texto de los deseos se guardan tal cual, sin cifrar, porque la web los necesita para funcionar.',
   ] },
   { h: 'Para qué y con qué base', p: [
-    'Usamos tu correo para enviarte tu código, el enlace para volver a tu chimenea y, el 1 de enero, un aviso de que ya puedes abrir tus sobres, y guardamos los sobres para entregárselos a quien los recibe el 1 de enero. La base es prestarte el servicio que pides (artículo 6.1.b del RGPD). El correo es necesario para crear la chimenea: sin él no podemos enviarte el código.',
+    'Usamos tu correo para enviarte tu código, el enlace para volver a tu chimenea, si lo pides, un enlace para recuperar tu código, el 30 o el 31 de diciembre un recordatorio para que vuelvas a compartir tu chimenea antes de que se abra y, el 1 de enero, un aviso de que ya puedes abrir tus sobres, y guardamos los sobres para entregárselos a quien los recibe el 1 de enero. La base es prestarte el servicio que pides (artículo 6.1.b del RGPD). El correo es necesario para crear la chimenea: sin él no podemos enviarte el código.',
     'Si pulsas «Avísame», para escribirte cuando se encienda la chimenea de 2028 y contarte los próximos proyectos. La base es tu consentimiento (artículo 6.1.a del RGPD), que puedes retirar cuando quieras.',
     `Si marcas que se puede publicar tu opinión, ${BRAND.name} puede mostrarla con tu nombre en sus redes y su portfolio. La base es tu consentimiento; si cambias de idea, escribe a ${BRAND.contact} y la retiramos.`,
     `Solo si marcas la casilla, también para contarte de vez en cuando los próximos proyectos de ${BRAND.name}. Es opcional, no afecta a tu chimenea y puedes retirarlo cuando quieras.`,
@@ -42,7 +42,7 @@ const ES: S[] = [
     'Si marcaste la casilla de próximos proyectos o pulsaste «Avísame», tu nombre y tu correo no se borran el 31 de enero de 2027: los conservamos para ese fin hasta que te des de baja y, como máximo, hasta el 31 de enero de 2028, cuando se borran automáticamente.',
     'Las opiniones del 1 de enero se conservan hasta el 31 de enero de 2028, cuando se borran automáticamente.',
   ] },
-  { h: 'Cómo darte de baja', p: [`En el correo de bienvenida tienes un enlace para darte de baja con un clic, y lo tendrás en cualquier correo de novedades que te enviemos. También puedes escribir a ${BRAND.contact}. Al darte de baja borramos tu nombre y tu correo de la lista, con todas las veces que te hubieras apuntado. Solo guardamos, como prueba y hasta el 31 de enero de 2028, las fechas en que diste y retiraste tu permiso y el texto que aceptaste.`] },
+  { h: 'Cómo darte de baja', p: [`Si marcaste la casilla, en el correo de bienvenida tienes un enlace para darte de baja con un clic; si pulsaste «Avísame», lo tienes en el correo de confirmación, y lo tendrás en cualquier correo de novedades que te enviemos. También puedes escribir a ${BRAND.contact}. Al darte de baja borramos tu nombre y tu correo de la lista, con todas las veces que te hubieras apuntado. Solo guardamos, como prueba y hasta el 31 de enero de 2028, las fechas en que diste y retiraste tu permiso y el texto que aceptaste.`] },
   { h: 'Menores', p: ['Si tienes menos de 14 años, pide a tu madre, padre o tutor que cree la chimenea o deje el sobre por ti.'] },
   { h: 'Cookies', p: ['No usamos cookies ni herramientas de seguimiento entre webs. Tu navegador guarda en local tu idioma y el acceso a tu chimenea para que no tengas que escribir el código cada vez. Puedes borrarlo desde «Salir de esta chimenea» o desde los ajustes del navegador.'] },
   { h: 'Tus derechos', p: [`Puedes pedir ver, corregir, borrar o llevarte tus datos, limitar u oponerte a su uso o retirar tu consentimiento escribiendo a ${BRAND.contact}. Te responderemos en menos de un mes. Si crees que no hemos respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).`] },
@@ -61,7 +61,7 @@ const EN: S[] = [
     'Important: names, emails and the text of the wishes are stored as they are, not encrypted, because the website needs them to work.',
   ] },
   { h: 'Why, and on what basis', p: [
-    'We use your email to send you your code, the link back to your fireplace and, on 1 January, a note that your envelopes are ready to open, and we keep the envelopes to deliver them to their recipient on 1 January. The basis is providing the service you ask for (Article 6.1.b GDPR). The email is required to create a fireplace: without it we cannot send you the code.',
+    'We use your email to send you your code, the link back to your fireplace, a link to recover your code if you ask for one, a reminder on 30 or 31 December to share your fireplace again before it opens and, on 1 January, a note that your envelopes are ready to open, and we keep the envelopes to deliver them to their recipient on 1 January. The basis is providing the service you ask for (Article 6.1.b GDPR). The email is required to create a fireplace: without it we cannot send you the code.',
     'If you tap «Let me know», to write when the 2028 fireplace lights up and tell you about upcoming projects. The basis is your consent (Article 6.1.a GDPR), which you can withdraw at any time.',
     `If you tick that your opinion can be published, ${BRAND.name} may show it with your name on her social media and portfolio. The basis is your consent; if you change your mind, write to ${BRAND.contact} and we will remove it.`,
     `Only if you tick the box, also to tell you now and then about upcoming projects by ${BRAND.name}. It is optional, does not affect your fireplace and you can withdraw it at any time.`,
@@ -83,7 +83,7 @@ const EN: S[] = [
     'If you ticked the upcoming projects box or tapped «Let me know», your name and email are not deleted on 31 January 2027: we keep them for that purpose until you unsubscribe and, at the latest, until 31 January 2028, when they are deleted automatically.',
     'Opinions left on 1 January are kept until 31 January 2028, when they are deleted automatically.',
   ] },
-  { h: 'How to unsubscribe', p: [`Your welcome email has a one-click unsubscribe link, and so will any news email we send you. You can also write to ${BRAND.contact}. When you unsubscribe we delete your name and email from the list, including every time you signed up. As proof, and until 31 January 2028, we only keep the dates you gave and withdrew your permission and the text you accepted.`] },
+  { h: 'How to unsubscribe', p: [`If you ticked the box, your welcome email has a one-click unsubscribe link; if you tapped «Let me know», it is in the confirmation email, and so will any news email we send you. You can also write to ${BRAND.contact}. When you unsubscribe we delete your name and email from the list, including every time you signed up. As proof, and until 31 January 2028, we only keep the dates you gave and withdrew your permission and the text you accepted.`] },
   { h: 'Children', p: ['If you are under 14, ask a parent or guardian to create the fireplace or leave the envelope for you.'] },
   { h: 'Cookies', p: ['We use no cookies or cross-site tracking tools. Your browser stores your language and access to your fireplace locally so you do not have to type the code every time. You can clear it with "Leave this fireplace" or in your browser settings.'] },
   { h: 'Your rights', p: [`You can ask to see, correct, delete or take your data, restrict or object to its use or withdraw your consent by writing to ${BRAND.contact}. We will reply within one month. If you think we have not respected your rights, you can complain to the Spanish Data Protection Agency (aepd.es).`] },
