@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Scene, WallSwatch } from '@/components/Scene';
@@ -39,9 +39,11 @@ export function Mine() {
   const [basketOpen, setBasketOpen] = useState(false);
   const { lang, t } = useLang();
 
-  const load = useCallback(async (c: string, silent = false) => {
+  const load = useCallback(async (c: string, silent = false, keep = false) => {
     const res = await fetch('/api/mi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: c }) }).catch(() => null);
     if (!res || !res.ok) {
+      // Recarga de medianoche: si falla (límite, red), seguimos en la chimenea y se reintenta.
+      if (keep) return;
       if (!silent) setError(res?.status === 429 ? 'limite' : 'codigo');
       setState('login');
       return;
@@ -84,8 +86,13 @@ export function Mine() {
 
   const cd = useCountdown(ch?.unlock_at);
   // Al llegar las 00:00 con la página abierta, recarga para recibir los mensajes.
+  // Como mucho cada 10 s: si el reloj del móvil va adelantado, no se agota el límite de intentos.
+  const lastTry = useRef(0);
   useEffect(() => {
-    if (ch && !ch.open && cd && cd.ms === 0) load(code, true);
+    if (!ch || ch.open || !cd || cd.ms > 0) return;
+    if (Date.now() - lastTry.current < 10_000) return;
+    lastTry.current = Date.now();
+    load(code, true, true);
   }, [ch, cd, code, load]);
 
   const markRead = (s: Sobre) => {

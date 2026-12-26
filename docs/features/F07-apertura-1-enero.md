@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Fecha | 26/12/2026 |
 | Estado | PROPUESTA |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D13 · data-model.md v1.0 · código en main (bae63e7) |
@@ -57,7 +57,7 @@ Resuelve **P1** (los deseos llegan dispersos y se pierden). Es el momento de val
 | F07-CA12 | Dadas dos dueñas en zonas distintas (Madrid y Canarias), entonces la de Canarias abre una hora después que la de Madrid | Sistema |
 | F07-CA13 | Dada una chimenea abierta, cuando un visitante entra por el enlace público, entonces ve «Esta chimenea ya se ha abierto», no ve nombres ni textos y no puede dejar sobre. Si lo intenta llamando al servidor, recibe el error «cerrada» | Pantalla + sistema |
 | F07-CA14 | Dado un código incorrecto, cuando lo escribe, entonces ve «Ese código no corresponde a ninguna chimenea…». Con más de 30 intentos en 10 minutos, ve «Demasiados intentos seguidos…» | Pantalla + sistema |
-| F07-CA15 | Dada la página abierta en la cuenta atrás con el reloj del móvil adelantado un minuto, cuando el móvil llega a 00:00, entonces la página sigue en la cuenta atrás o espera sin echar a la dueña a la pantalla del código, y se abre cuando el servidor lo permite | Pantalla. **Hoy probablemente FALLA** (ver Abierto) |
+| F07-CA15 | Dada la página abierta en la cuenta atrás con el reloj del móvil adelantado un minuto, cuando el móvil llega a 00:00, entonces la página sigue en la cuenta atrás o espera sin echar a la dueña a la pantalla del código, y se abre cuando el servidor lo permite | Pantalla. Arreglado (D14); prueba en local con el servidor simulado: 5 peticiones en 28 s y no sale de la chimenea con error 429 |
 
 ## 5. Estados y textos
 
@@ -107,7 +107,7 @@ Necesita F01 (crear), F03 (dejar sobre) y F05 (entrar con código). Las pruebas 
 
 ## 9. Abierto
 
-- **Hallazgo al escribir la ficha (F07-CA15).** Cuando la cuenta atrás del móvil llega a cero, la página vuelve a preguntar al servidor cada segundo hasta que este dice «abierta». Si el reloj del móvil va adelantado más de unos 30 segundos, salta el límite de 30 intentos en 10 minutos. Entonces la página echa a la dueña a la pantalla del código, justo a medianoche, y durante un rato tampoco la deja entrar con el código. Arreglo propuesto: preguntar como mucho cada 10 segundos y no echarla nunca por un error al recargar. Pendiente de la decisión de Patricia.
+- **Hallazgo al escribir la ficha (F07-CA15).** Cuando la cuenta atrás del móvil llega a cero, la página vuelve a preguntar al servidor cada segundo hasta que este dice «abierta». Si el reloj del móvil va adelantado más de unos 30 segundos, salta el límite de 30 intentos en 10 minutos. Entonces la página echa a la dueña a la pantalla del código, justo a medianoche, y durante un rato tampoco la deja entrar con el código. **Arreglado (D14, 26/12):** pregunta como mucho cada 10 segundos y no la echa por un error al recargar.
 - **Supuesto:** lo leído se recuerda por navegador. Si la dueña abre en el móvil y luego en el ordenador, en el ordenador todo aparece sin leer. No se pierde ningún deseo.
 - **DU1** (¿se valora el PDF?) se mide desde aquí, con leidos_todos y pdf.
 
@@ -116,3 +116,4 @@ Necesita F01 (crear), F03 (dejar sobre) y F05 (entrar con código). Las pruebas 
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 0.2 | 26/12/2026 | CA15 arreglado (D14) |
