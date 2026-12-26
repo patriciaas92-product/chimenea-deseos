@@ -8,6 +8,9 @@ const ORIGENES = new Set(['web', 'correo', 'pdf']);
 export async function GET(req: Request) {
   await connection();
   const o = new URL(req.url).searchParams.get('o') || '';
-  await evento('portfolio', ORIGENES.has(o) ? o : 'otro', undefined, { req });
-  return Response.redirect(BRAND.url, 302);
+  const origen = ORIGENES.has(o) ? o : 'otro';
+  await evento('portfolio', origen, undefined, { req });
+  const destino = new URL(BRAND.url);
+  destino.searchParams.set('utm_content', origen);
+  return Response.redirect(destino.toString(), 302);
 }
