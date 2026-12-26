@@ -7,6 +7,9 @@ import type { Lang } from './i18n';
 
 // PDF de recuerdo con todos los deseos, para descargar a partir del 1 de enero.
 
+// Emojis como imágenes (Twemoji, versión fija). Si una no carga, ese emoji se omite y el PDF sale igual.
+Font.registerEmojiSource({ format: 'png', url: 'https://raw.githubusercontent.com/jdecked/twemoji/v15.1.0/assets/72x72/' });
+
 let fontsReady: Promise<boolean> | null = null;
 function fonts() {
   fontsReady ??= (async () => {

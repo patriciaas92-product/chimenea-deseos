@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Fecha | 26/12/2026 |
 | Estado | PROPUESTA |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D15 · F07 v1.0 · código en main (fb904bb) |
@@ -51,7 +51,7 @@ Resuelve **P1** en su parte de «conservarlos»: sin el PDF, los deseos desapare
 | F08-CA10 | Dado un código erróneo, o más de 30 intentos en 10 minutos, entonces no hay PDF | Sistema |
 | F08-CA11 | Si falla la generación, entonces ve «No hemos podido preparar el PDF. Inténtalo de nuevo.» y puede reintentar | Pantalla |
 | F08-CA12 | Dada cada descarga, entonces queda un evento pdf, sin nada que identifique a la dueña | Sistema |
-| F08-CA13 | Dado un deseo con emojis («✨🎉❤️»), entonces el PDF los muestra o, como mínimo, no muestra símbolos raros | PDF. **Hoy FALLA** (ver Abierto) |
+| F08-CA13 | Dado un deseo con emojis («✨🎉❤️»), entonces el PDF los muestra o, como mínimo, no muestra símbolos raros | PDF. Arreglado (D16); probado en local: ✨🎉❤️, tonos de piel y banderas se ven |
 
 ## 5. Estados y textos
 
@@ -93,7 +93,7 @@ Necesita F07 y la apertura forzada de prueba, con los mismos datos de ejemplo de
 
 ## 9. Abierto
 
-- **Hallazgo al escribir la ficha (F08-CA13).** Los emojis no salen bien en el PDF. Probado en local el 26/12: «luz ✨🎉 y salud ❤️» sale como «luz (‰ y salud d». En la web se ven bien, pero en el recuerdo que se guarda salen símbolos raros, y mucha gente escribe deseos con emojis. Dos arreglos posibles: dibujar los emojis como imágenes (se ven, pero depende de un servicio externo al generar el PDF) o quitarlos del PDF (sin dependencias, pero se pierden). Pendiente de la decisión de Patricia.
+- **Hallazgo al escribir la ficha (F08-CA13).** Los emojis no salen bien en el PDF. Probado en local el 26/12: «luz ✨🎉 y salud ❤️» sale como «luz (‰ y salud d». En la web se ven bien, pero en el recuerdo que se guarda salen símbolos raros, y mucha gente escribe deseos con emojis. **Arreglado (D16, 26/12):** los emojis se dibujan como imágenes (Twemoji, versión fija). Si alguna no carga, ese emoji se omite y el PDF sale igual (probado).
 - **Supuesto:** la letra elegante se descarga de Google Fonts al generar el PDF. Si falla, sale en Times: se lee, pero es menos bonito.
 - **DU1** sigue abierta hasta tener datos tras el 1/1.
 
@@ -102,3 +102,4 @@ Necesita F07 y la apertura forzada de prueba, con los mismos datos de ejemplo de
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 0.2 | 26/12/2026 | CA13 arreglado (D16) |

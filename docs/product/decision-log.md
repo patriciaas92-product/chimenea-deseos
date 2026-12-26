@@ -17,3 +17,4 @@
 | D13 | 26/12/2026 | Aprobado el modelo de datos v1.0 (documentado a posteriori desde la base real) | Encaja con las migraciones 0001-0011; las reglas clave las garantiza la base | — | data-model.md |
 | D14 | 26/12/2026 | Recarga de medianoche como mucho cada 10 s y sin echar a la dueña por un error (F07-CA15) | Con el reloj del móvil adelantado, agotaba el límite de intentos justo a las 00:00 | Dejarlo como riesgo aceptado | F07-apertura-1-enero.md |
 | D15 | 26/12/2026 | Aprobada la ficha F07 v1.0 (apertura del 1 de enero) | Describe lo construido con 15 criterios verificables | — | F07-apertura-1-enero.md |
+| D16 | 26/12/2026 | Emojis del PDF dibujados como imágenes (F08-CA13) | El PDF es el recuerdo que se guarda y salían símbolos raros | Quitarlos del PDF; dejarlo así | F08-pdf-recuerdo.md |
