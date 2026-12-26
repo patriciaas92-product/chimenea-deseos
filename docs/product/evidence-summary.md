@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
-| Estado | APROBADO (Patricia, 26/12/2026; D1) |
+| Estado | PROPUESTA (1.0 aprobado por Patricia el 26/12, D1; 1.1 añade el origen de la idea) |
 | Se basa en | Conversación con Patricia (PM) del 18/12 al 26/12/2026; referente abeto.app (capturas aportadas por Patricia el 18/12) |
 | Restricciones que le afectan | R1 a R5 (ver «Restricciones detectadas») |
 
@@ -17,6 +17,7 @@
 | [PM-18/12] | Idea inicial de Patricia: «algo como abeto.app pero con deseos de año nuevo» | Afirmación de la PM | Una persona, sin datos |
 | [PM-26/12] | Problema contado por Patricia: «en fin de año siempre nos damos buenos deseos pero los olvidamos» | Afirmación de la PM | Una persona, sin datos |
 | [PM-26/12b] | Propuesta de valor acordada: ilusión de ver la chimenea llenarse sin saber quién escribe, cuesta poco, es divertido y queda como una carta bonita | Afirmación de la PM | Una persona, sin datos |
+| [PM-26/12c] | Origen contado por Patricia: en Nochebuena (24/12/2026) su madre abrió los deseos de otra app y dijo que iba a hacer una captura de pantalla para guardarlos, porque le encantaba lo que le había escrito | Observación de la PM (una persona, su madre), contada de primera mano | Un solo caso, en su entorno cercano |
 | [ABETO] | abeto.app: árbol de Navidad que llenan los amigos con regalos-mensaje que se abren el 25/12 | Referente de producto (existe y se usa) | No dice nada de su uso real ni de sus métricas; es inspiración, no evidencia de necesidad |
 
 ## 2. Mapa de actores y necesidades (hipotético)
@@ -25,11 +26,15 @@
 | --- | --- | --- |
 | Quien recibe los deseos (dueña de la chimenea) | Recibir los buenos deseos de su gente y poder volver a ellos | HP1, HP2 |
 | Quien deja un deseo (amigo, familiar) | Felicitar el año de forma más especial que un mensaje más | HP4, HP5 |
-| Patricia (creadora) | Aprender de producto y datos, y ganar visibilidad profesional | [PM-26/12] |
+| Patricia (creadora) | Aprender analítica y SQL con datos reales (motivo principal del ejercicio), además de producto y visibilidad profesional | [PM-26/12], [PM-26/12c] |
 
 ## 3. Hallazgos (H)
 
-Ninguno todavía. No hay material observado ni testimonios de usuarios.
+| ID | Actor | Tarea | Contexto | Fricción | Solución actual | Consecuencia | Fuente | Tipo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| H1 | Madre de Patricia, que recibió deseos en una app de mensajes que se abren en una fecha | Conservar los mensajes que le escribieron | Nochebuena, al abrirlos | La app no deja descargarlos ni guardarlos | Hacer una captura de pantalla | Los deseos quedan como una imagen suelta en el carrete | [PM-26/12c] | Observación indirecta (contada por la PM), 1 caso |
+
+Es un único caso y del entorno cercano: apoya HP3 (querer conservarlos) pero no lo valida. Es el origen de la función de descarga en PDF (F08).
 
 ## 4. Interpretaciones (I) e hipótesis (HP), no validadas
 
@@ -94,4 +99,5 @@ Ninguno todavía. No hay material observado ni testimonios de usuarios.
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Primer borrador |
 | 1.0 | 26/12/2026 | Aprobado por Patricia (D1) |
+| 1.1 | 26/12/2026 | H1: origen de la idea (la madre de Patricia hace una captura para guardar sus deseos, Nochebuena); el aprendizaje de analítica y SQL, motivo principal del ejercicio |
 | 0.2 | 26/12/2026 | P1 y HP3 con el matiz de Patricia: los deseos están dispersos por canales, no es que no se puedan conservar |
