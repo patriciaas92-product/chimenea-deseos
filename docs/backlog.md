@@ -49,6 +49,7 @@ F01 a F16 (todas construidas). Dependencias principales: F03 y F05 dependen de F
 | ID | Feature | Motivo |
 | --- | --- | --- |
 | F19 | Doble confirmación de novedades | Decidido por Patricia el 26/12: para el año que viene |
+| F21 | Huella de códigos con sal (HMAC) y validación propia en anular_novedades y limite | Seguridad, D8 y D12 |
 | F20 | Cloudflare Turnstile | Solo si la vigilancia detecta spam o saturación (Patricia, 26/12) |
 
 ## Fuera del backlog

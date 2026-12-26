@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Fecha | 26/12/2026 |
 | Estado | PROPUESTA |
 | Se basa en | mvp.md v1.0 · backlog.md v1.0 · problem.md v1.0 · migraciones 0001-0011 |
@@ -125,10 +125,11 @@ El código en claro · IP en claro (solo HMAC para límites y consentimiento) ·
 
 | ID | Decisión |
 | --- | --- |
-| DP1 | Aceptar que el servidor use la clave secreta (desviación de la regla de la skill), porque cierra la base a internet |
+| DP1 | ~~Aceptar que el servidor use la clave secreta~~ → Aceptado por Patricia (D7, 26/12) |
 
 ## Historial
 
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta: modelo leído de la base real tras aplicar 0009-0011 |
+| 0.2 | 26/12/2026 | DP1 resuelta (D7) |
