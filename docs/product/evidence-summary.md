@@ -4,7 +4,7 @@
 | --- | --- |
 | Versión | 1.1 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA (1.0 aprobado por Patricia el 26/12, D1; 1.1 añade el origen de la idea) |
+| Estado | APROBADO (1.0: D1; 1.1: D28) |
 | Se basa en | Conversación con Patricia (PM) del 18/12 al 26/12/2026; referente abeto.app (capturas aportadas por Patricia el 18/12) |
 | Restricciones que le afectan | R1 a R5 (ver «Restricciones detectadas») |
 
@@ -99,5 +99,5 @@ Es un único caso y del entorno cercano: apoya HP3 (querer conservarlos) pero no
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Primer borrador |
 | 1.0 | 26/12/2026 | Aprobado por Patricia (D1) |
-| 1.1 | 26/12/2026 | H1: origen de la idea (la madre de Patricia hace una captura para guardar sus deseos, Nochebuena); el aprendizaje de analítica y SQL, motivo principal del ejercicio |
+| 1.1 | 26/12/2026 | H1: origen de la idea (la madre de Patricia hace una captura para guardar sus deseos, Nochebuena); el aprendizaje de analítica y SQL, motivo principal del ejercicio. Aprobado por Patricia (D28) |
 | 0.2 | 26/12/2026 | P1 y HP3 con el matiz de Patricia: los deseos están dispersos por canales, no es que no se puedan conservar |
