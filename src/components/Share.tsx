@@ -110,12 +110,8 @@ export function Share({ link, slug }: { link: string; slug: string }) {
       </div>
       {note && <p className="note" role="status">{note}</p>}
 
-      <details className="share-more">
-        <summary>{t('masOpciones')}</summary>
-        <div className="share-list">
-          {native && <a className="btn-ghost share-item" onClick={() => track('compartir', 'whatsapp')} href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>}
-          <a className="btn-ghost share-item" onClick={() => track('compartir', 'correo')} href={mail}>{I.mail()} {t('correo')}</a>
-        </div>
+      {/* Mensaje listo para copiar y pegar: a la vista, porque es la forma más usada de compartir. */}
+      <div style={{ marginTop: 18 }}>
         <span className="label">{t('mensajeCopiar')}</span>
         <div className="share-msg">
           {msg}
@@ -126,6 +122,14 @@ export function Share({ link, slug }: { link: string; slug: string }) {
           <button type="button" className="btn-ghost small" onClick={async () => { track('compartir', 'mensaje'); setMsgCopied(await toClipboard(`${msg}\n${L('copia')}`)); }}>
             {I.copy()} {msgCopied ? t('mensajeCopiado') : t('copiarMensaje')}
           </button>
+        </div>
+      </div>
+
+      <details className="share-more">
+        <summary>{t('masOpciones')}</summary>
+        <div className="share-list">
+          {native && <a className="btn-ghost share-item" onClick={() => track('compartir', 'whatsapp')} href={wa} target="_blank" rel="noopener noreferrer">{I.wa()} {t('whatsapp')}</a>}
+          <a className="btn-ghost share-item" onClick={() => track('compartir', 'correo')} href={mail}>{I.mail()} {t('correo')}</a>
         </div>
       </details>
     </div>
