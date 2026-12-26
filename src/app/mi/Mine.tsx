@@ -252,13 +252,12 @@ export function Mine() {
                     </ul>
                   </>
                 )}
-                {readCount === n ? (
+                {/* El PDF solo se ofrece al abrir todos los sobres, para no destripar la sorpresa (D17). */}
+                {readCount === n && (
                   <>
                     <button type="button" className="btn block" style={{ marginTop: 26 }} onClick={descargarPdf} disabled={pdfBusy}>{pdfBusy ? t('pdfCreando') : t('pdf')}</button>
                     <p className="help">{t('pdfNota')}</p>
                   </>
-                ) : (
-                  <div style={{ marginTop: 18 }}><button type="button" className="link-btn" onClick={descargarPdf} disabled={pdfBusy}>{pdfBusy ? t('pdfCreando') : t('pdfPeque')}</button></div>
                 )}
                 {pdfErr && <p className="error" role="alert">{t('pdfError')}</p>}
                 {readCount > 0 && <Opinion nombre={ch.owner_name} />}
