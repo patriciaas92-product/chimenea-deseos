@@ -25,3 +25,7 @@
 **Fallo encontrado y arreglado:** con varios deseos de una sola persona, la portada decía «2 deseos de 1 persona que te quieren» («who love you» en inglés). Ahora dice «que te quiere» / «who loves you».
 
 **Prueba en producción (26/12, 16:06, commit 2d30181):** chimenea de prueba creada por SQL (13 sobres con emojis, uno de 500 caracteres), abierta con unlock_override. POST /api/pdf en chimeneadedeseos.app → 200 en 3,5 s (ES) y 1,8 s (EN), 4 páginas, ~119 KB; emojis como imágenes, cesta y cierre correctos (evidencia: verificacion/pdf-produccion.png). Después se borró la chimenea y los 2 eventos pdf: base a 0.
+
+## 26/12/2026 · PDF fiel (D29)
+
+Generados en local 7 PDF (6 paredes, ES y EN, 12-14 sobres con todas las combinaciones de forma, tamaño, color, acabado y lacre). Portada y sobres revisados a ojo contra la escena de la web (capturas en /mnt/project-files/chimenea/diseno/pdf-fiel-*.png). g5: 29/29 PASA tras el cambio. F08-CA14 PASA.

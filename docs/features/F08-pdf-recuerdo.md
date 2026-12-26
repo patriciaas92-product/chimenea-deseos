@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
-| Estado | APROBADO |
+| Estado | APROBADO (1.0: D18; 1.1: D29) |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D15 · F07 v1.0 · código en main (fb904bb) |
 | Restricciones que le afectan | R1 sin cuentas (solo con el código) · RN2 solo desde la apertura · RN6 borrado el 31/01/2027 |
 
@@ -22,7 +22,7 @@ Resuelve **P1** en su parte de «conservarlos»: sin el PDF, los deseos desapare
 | --- | --- |
 | Botón del PDF solo cuando ha abierto todos los sobres (D17) | Leer los deseos (F07) |
 | Portada: fecha, «Los deseos de {nombre} para 2027», dibujo de su chimenea con los colores de sus sobres y el recuento | Imprimir y enviar en papel (no previsto) |
-| Página «Las 12 uvas» y página «De la cesta» con cada deseo, su sobre en miniatura y su firma | Elegir qué deseos salen (no previsto) |
+| Página «Las 12 uvas» y página «De la cesta» con cada deseo, su sobre tal como se personalizó (forma, tamaño, color, acabado y lacre) y su firma | Elegir qué deseos salen (no previsto) |
 | Cierre «¡Feliz 2027!» e invitación al año que viene | Compartir el PDF desde la web (no previsto) |
 | Firma «by Patricia Álvarez» con enlace a su portfolio | |
 | En el idioma que tenga elegido la dueña | |
@@ -42,7 +42,7 @@ Resuelve **P1** en su parte de «conservarlos»: sin el PDF, los deseos desapare
 | F08-CA1 | Dada una chimenea abierta con todo leído, entonces ve el botón «Descargar mis deseos en PDF» y debajo «Guárdalos: el 31 de enero borramos todas las chimeneas y sus deseos.» | Pantalla |
 | F08-CA2 | Dada una chimenea abierta con algún sobre sin abrir, entonces no ve ninguna opción de PDF (D17) | Pantalla |
 | F08-CA3 | Cuando pulsa el botón, entonces el texto cambia a «Preparando tu PDF…» y se descarga «mis-deseos-2027.pdf» («my-wishes-2027.pdf» en inglés) | Pantalla |
-| F08-CA4 | Dado el PDF, entonces la portada muestra «1 DE ENERO DE 2027», «Los deseos de {nombre}», «para 2027», su pared y «{n} deseos de {p} personas que te quieren» (con 1 persona: «1 persona»; con 1 deseo: «1 deseo de alguien que te quiere») | PDF |
+| F08-CA4 | Dado el PDF, entonces la portada muestra «1 DE ENERO DE 2027», «Los deseos de {nombre}», «para 2027», su chimenea dibujada como en la web (pared, guirnalda, los 12 sobres de la repisa con su aspecto y, si hay, la cesta con su etiqueta) y «{n} deseos de {p} personas que te quieren» (con 1 persona: «1 persona»; con 1 deseo: «1 deseo de alguien que te quiere») | PDF |
 | F08-CA5 | Dados 3 sobres, entonces hay una página «Las 12 uvas» con «UVA 1» a «UVA 3» en orden de llegada, cada una con el texto completo y «— {firma}», y el cierre «¡Feliz 2027!» | PDF |
 | F08-CA6 | Dados 15 sobres, entonces la página de la cesta tiene «CESTA · 1» a «CESTA · 3», y el cierre va al final de la cesta | PDF |
 | F08-CA7 | Dado un deseo de 500 caracteres, entonces sale entero y no se parte entre dos páginas | PDF |
@@ -52,6 +52,7 @@ Resuelve **P1** en su parte de «conservarlos»: sin el PDF, los deseos desapare
 | F08-CA11 | Si falla la generación, entonces ve «No hemos podido preparar el PDF. Inténtalo de nuevo.» y puede reintentar | Pantalla |
 | F08-CA12 | Dada cada descarga, entonces queda un evento pdf, sin nada que identifique a la dueña | Sistema |
 | F08-CA13 | Dado un deseo con emojis («✨🎉❤️»), entonces el PDF los muestra o, como mínimo, no muestra símbolos raros | PDF. Arreglado (D16); probado en local: ✨🎉❤️, tonos de piel y banderas se ven |
+| F08-CA14 | Dados sobres con distintas formas, tamaños, colores, acabados y lacres en cualquiera de las 6 paredes, entonces la portada y cada deseo los muestran como se eligieron (D29) | PDF. Probado en local el 26/12 con las 6 paredes, ES y EN |
 
 ## 5. Estados y textos
 
@@ -106,3 +107,4 @@ Necesita F07 y la apertura forzada de prueba, con los mismos datos de ejemplo de
 | 0.2 | 26/12/2026 | CA13 arreglado (D16) |
 | 0.3 | 26/12/2026 | PDF solo al abrir todos los sobres (D17) |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D18) |
+| 1.1 | 26/12/2026 | PDF fiel a lo personalizado: portada con la escena de la web y sobres completos (D29) |
