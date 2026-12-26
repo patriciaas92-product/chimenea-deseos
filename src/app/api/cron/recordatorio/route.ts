@@ -10,10 +10,10 @@ export const maxDuration = 60;
 
 export async function GET(req: Request) {
   await connection(); // siempre en el momento, nunca prerenderizada
+  if (!cronAutorizado(req)) return new Response('no', { status: 401 }); // solo Vercel, con CRON_SECRET
   // Solo el 30 y el 31 de diciembre, aunque alguien llame a la ruta otro día.
   const ahora = Date.now();
   if (ahora < Date.UTC(2026, 11, 30) || ahora >= Date.UTC(2027, 0, 1)) return Response.json({ enviados: 0, motivo: 'fuera_de_fecha' });
-  if (!cronAutorizado(req)) return new Response('no', { status: 401 }); // solo Vercel, con CRON_SECRET
   const secret = process.env.RECOVERY_SECRET || '';
   const { data, error } = await db().rpc('recordatorios_pendientes', { p_secret: secret, p_limit: TANDA });
   if (error) {
