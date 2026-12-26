@@ -76,7 +76,7 @@ const T = {
     recLeadText2: (k: number) => k === 0 ? 'Aún no tienes ningún sobre. Estás a tiempo: comparte tu enlace hoy y deja que tu gente te escriba antes de las campanadas.' : `Llevas ${k} ${k === 1 ? 'sobre' : 'sobres'}. Quedan muy pocos días: vuelve a compartir tu enlace para que no se quede nadie sin escribirte.`,
     recBtn2: 'Compartir mi chimenea',
     recWa: 'Enviar por WhatsApp',
-    recTuEnlace: 'Tu enlace para compartir',
+    recTuEnlace: 'Mensaje para copiar y pegar',
     recVer: 'Ver mi chimenea',
     recMsg: 'He encendido mi chimenea de deseos 🔥 ¿Me dejas un sobre con tu deseo para 2027? Se abre el 1 de enero:',
   },
@@ -128,7 +128,7 @@ const T = {
     recLeadText2: (k: number) => k === 0 ? "You don't have any envelopes yet. There's still time: share your link today so your people can write to you before midnight." : `You have ${k} ${k === 1 ? 'envelope' : 'envelopes'}. Only a few days left: share your link again so nobody misses the chance to write to you.`,
     recBtn2: 'Share my fireplace',
     recWa: 'Send on WhatsApp',
-    recTuEnlace: 'Your link to share',
+    recTuEnlace: 'Message to copy and paste',
     recVer: 'See my fireplace',
     recMsg: "I've lit my wishing fireplace 🔥 Will you leave me an envelope with your wish for 2027? It opens on 1 January:",
   },
@@ -240,11 +240,11 @@ export async function correosRecordatorio(items: { to: string; lang: Lang; name:
 <h1 style="margin:12px 0 0;font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#f5ecdc">${esc(L.recTitle2(it.name))}</h1>
 <p style="color:#cfc4b2;font-size:16px;line-height:1.6">${L.recLead2(it.n)}</p>
 <div style="margin:24px 0 0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c9a24a">${L.recTuEnlace}</div>
-<div style="margin-top:8px;padding:14px 16px;border:1px dashed #6b5a3a;color:#e4c77a;font-size:16px;word-break:break-all">${esc(link)}</div>
+<div style="margin-top:8px;padding:14px 16px;border:1px dashed #6b5a3a;color:#efe6d6;font-size:16px;line-height:1.5">${esc(L.recMsg)}<br><span style="color:#e4c77a;word-break:break-all">${esc(link)}</span></div>
 <p style="text-align:center;margin:24px 0 0"><a href="${esc(wa)}" style="display:inline-block;padding:14px 28px;background:#c9a24a;color:#0f0e0c;font-weight:bold;text-decoration:none">${L.recWa}</a></p>
 <p style="text-align:center;margin:16px 0 0"><a href="${esc(mine)}" style="color:#e4c77a;font-size:15px">${L.recVer}</a></p>
 <p style="color:#8f8576;font-size:13px;line-height:1.6;margin-top:24px">${L.abiertaCode}</p></td></tr>`);
-    const text = `${L.recTitle2(it.name)}\n\n${L.recLeadText2(it.n)}\n\n${L.recTuEnlace}: ${link}\n${L.recWa}: ${wa}\n${L.recVer}: ${mine}\n\n${L.abiertaCode}`;
+    const text = `${L.recTitle2(it.name)}\n\n${L.recLeadText2(it.n)}\n\n${L.recTuEnlace}:\n${L.recMsg}\n${link}\n\n${L.recWa}: ${wa}\n${L.recVer}: ${mine}\n\n${L.abiertaCode}`;
     return { from, to: [it.to], subject: L.recSubject2, html, text };
   });
   const res = await fetch('https://api.resend.com/emails/batch', {
