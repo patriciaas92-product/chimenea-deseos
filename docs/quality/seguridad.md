@@ -74,3 +74,14 @@ Ningún control **Crítico** ni **Alto** en FALLA: el aislamiento (deseos solo c
 5. **(Baja · S5.11) Huella con clave.** Guardar `code_hash = hmac(code, pepper)` con un secreto de `app_config` no legible por anon (requiere migrar los códigos existentes al primer uso o regenerar).
 6. **(Baja · S5.3) Rechazar en lugar de recortar.** En `/api/sobre`, `/api/crear` y `/api/opinion`, 400 si el texto supera el máximo, para que el usuario no pierda parte del deseo sin saberlo.
 7. **(Baja · S6.1) CSP completa.** Añadir `object-src 'none'; base-uri 'self'; form-action 'self'` (sin romper los scripts de Next) y quitar `access-control-allow-origin: *` de las páginas si no se necesita.
+
+
+## Correcciones aplicadas (26/12/2026, 08:30)
+
+| ID | Estado nuevo | Evidencia |
+| --- | --- | --- |
+| S5.6 | PASS | Crons fallan cerrado sin CRON_SECRET (commits f014ea1, 61327ae). `GET /api/cron/recordatorio` sin cabecera → 401 en producción |
+| S2.5 | PASS | PANEL_KEY, CRON_SECRET y SUPABASE_SECRET_KEY creadas en Vercel (Production, sensitive) |
+| S5.7 | PASS | Migración 0011: EXECUTE revocado a anon/authenticated en todas las funciones de public y concedido a service_role. RPC directa con la clave publicable → 401; la web (clave secreta) responde bien (`/api/chimenea/x` → 404 esperado) |
+| S5.8 | PASS | `limitar()` falla cerrado en claves sensibles |
+| S5.11, S5.12, S5.3, S6.1 | RIESGO aceptado (Bajo) | Pendientes, no bloquean el lanzamiento |
