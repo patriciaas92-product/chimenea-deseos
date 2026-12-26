@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.3 |
+| Versión | 1.4 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 |
@@ -50,6 +50,7 @@ F01 a F16 (todas construidas). Dependencias principales: F03 y F05 dependen de F
 | --- | --- | --- |
 | F19 | Doble confirmación de novedades | Decidido por Patricia el 26/12: para el año que viene |
 | F21 | Huella de códigos con sal (HMAC) y validación propia en anular_novedades y limite | Seguridad, D8 y D12 |
+| F22 | Ajustes menores de la base: índice en limites (k, at), índice en recuperaciones.chimenea_id y CHECK de longitud en suscriptores.email | Avisos de la auditoría del 26/12; esperar a tener un Supabase de pruebas (Patricia, 26/12) |
 | F20 | Cloudflare Turnstile | Solo si la vigilancia detecta spam o saturación (Patricia, 26/12) |
 
 ## Fuera del backlog
@@ -58,6 +59,7 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 
 ## Historial
 
+- v1.4 (26/12/2026): F22 en Later (avisos menores de la auditoría de la base, para 2028).
 - v1.3 (26/12/2026): fichas aprobadas (D21); todas Verificada salvo F16 (Aprobada, falta el primer parte).
 - v1.2 (26/12/2026): F07 y F08 pasan a Verificada (informe de verificación); solo cambia el estado.
 - v1.1 (26/12/2026): F21 en Later (seguridad para 2028, D8 y D12).

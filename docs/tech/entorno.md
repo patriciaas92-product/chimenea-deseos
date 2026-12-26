@@ -33,4 +33,4 @@
 | Aviso | limites | Sin clave primaria ni índice | — | Índice (k, at) si crece el tráfico; hoy se purga cada hora |
 | Aviso | recuperaciones | Clave ajena sin índice | — | Índice en chimenea_id (opcional, tabla mínima) |
 | Aviso | suscriptores.email | Sin CHECK de longitud | ≤254 en T1 | El servidor ya lo valida; añadir CHECK si se toca la tabla |
-| Aviso | data-model §4-5 | Funciones `chimeneas_de_correo`, `kpis` y `registrar_config` no nombradas | — | Nombrarlas en la próxima versión del modelo |
+| Aviso (resuelto) | data-model §5 | Funciones `chimeneas_de_correo`, `kpis` y `registrar_config` no nombradas | — | Nombradas en data-model v1.1. Los otros 4 avisos van a F22 (backlog, 2028) |

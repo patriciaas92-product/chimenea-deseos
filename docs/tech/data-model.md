@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.0 · problem.md v1.0 · migraciones 0001-0011 |
@@ -90,6 +90,8 @@ No hay cuentas (R1). Se entra así:
 
 **Operaciones enteras en el servidor:** crear chimenea con consentimiento, dejar sobre con límite, recuperar código, darse de baja, marcar envíos.
 
+**Funciones auxiliares** (también solo service_role): `chimeneas_de_correo` (busca las chimeneas de un correo para enviar el enlace de recuperación; exige RECOVERY_SECRET), `kpis` (cifras agregadas del panel /panel; exige RECOVERY_SECRET) y `registrar_config` (guarda una fila anónima en T8 configuraciones).
+
 **Desviación aceptada:** la skill pide que la clave de servicio no se use desde la aplicación. Aquí el servidor (nunca el navegador) usa la clave secreta, porque no hay cuentas y así ninguna función queda expuesta en internet (revisión de seguridad 26/12, S5.7). → DP1.
 
 ## 6. Fechas y horas
@@ -134,3 +136,4 @@ El código en claro · IP en claro (solo HMAC para límites y consentimiento) ·
 | 0.1 | 26/12/2026 | Propuesta: modelo leído de la base real tras aplicar 0009-0011 |
 | 0.2 | 26/12/2026 | DP1 resuelta (D7) |
 | 1.0 | 26/12/2026 | Aprobado por Patricia (D13). Sin copia de seguridad (plan gratis): asumido para el MVP; si en 2028 hay cuentas, rehacer |
+| 1.1 | 26/12/2026 | Tras la auditoría de la base: nombradas las funciones auxiliares chimeneas_de_correo, kpis y registrar_config. Solo documentación, sin cambios en la base (Patricia, «vale») |
