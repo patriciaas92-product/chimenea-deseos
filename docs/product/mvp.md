@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.2 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | problem.md v1.0 · decision-log.md (D1-D3) |
 | Restricciones que le afectan | R1 a R5 |
 
@@ -122,4 +122,5 @@ Además: personalización anónima por sobre y chimenea (tabla configuraciones) 
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta: documentación a posteriori de lo construido |
+| 1.0 | 26/12/2026 | Aprobado por Patricia (D5, D6) |
 | 0.2 | 26/12/2026 | F18 pasa a Now y se construye (correo del 30/12 a dueñas con la chimenea cerrada, sin las creadas en las últimas 24 h; commits 74014fc y 230684b). F19 y F20 se quedan en Later con el criterio de Patricia |

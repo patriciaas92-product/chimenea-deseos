@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
-| Se basa en | mvp.md v0.1 |
+| Estado | APROBADO |
+| Se basa en | mvp.md v1.0 |
 
 ## Reglas del backlog
 
@@ -57,6 +57,7 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 
 ## Historial
 
+- v1.0 (26/12/2026): aprobado por Patricia (D5, D6).
 - v0.2 (26/12/2026): F18 pasa de Later a Now y se construye este año, a petición de Patricia (commit 74014fc).
 
 | Versión | Fecha | Cambio |
