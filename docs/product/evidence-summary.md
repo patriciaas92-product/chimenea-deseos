@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Fecha | 26/12/2026 |
 | Estado | BORRADOR |
 | Se basa en | Conversación con Patricia (PM) del 18/12 al 26/12/2026; referente abeto.app (capturas aportadas por Patricia el 18/12) |
@@ -37,7 +37,7 @@ Ninguno todavía. No hay material observado ni testimonios de usuarios.
 | --- | --- | --- |
 | HP1 | En fin de año la gente se manda muchos buenos deseos (WhatsApp, en persona) | Patricia [PM-26/12] |
 | HP2 | Esos deseos se pierden entre mensajes y se olvidan en pocos días; no queda nada que volver a leer | Patricia [PM-26/12] |
-| HP3 | A quien los recibe le gustaría conservarlos | Patricia [PM-26/12] |
+| HP3 | A quien los recibe le gustaría conservarlos; podría copiarlos a mano, pero no lo hace | Patricia [PM-26/12, matiz 00:15] |
 | HP4 | No saber qué dicen ni quién los ha escrito hasta el 1 de enero genera ilusión | Patricia [PM-26/12b] |
 | HP5 | Dejar un deseo cuesta poco y resulta divertido, lo suficiente para hacerlo en vez de (o además de) un WhatsApp | Patricia [PM-26/12b] |
 | HP6 | Recibir los deseos como una carta bonita los hace más especiales que un mensaje | Patricia [PM-26/12b] |
@@ -84,6 +84,13 @@ Ninguno todavía. No hay material observado ni testimonios de usuarios.
 
 | ID | Enunciado |
 | --- | --- |
-| P1 | Los buenos deseos de fin de año se pierden entre mensajes y se olvidan, y quien los recibe no tiene forma de conservarlos. |
+| P1 | Los buenos deseos de fin de año llegan dispersos por varios canales (WhatsApp, Instagram, correo); se agradecen en el momento y luego se pierden, porque nadie se pone a recopilarlos a mano. |
 | P2 | Felicitar el año se ha vuelto un mensaje más entre cientos, y quien felicita no tiene una forma sencilla de hacerlo especial. |
 | P3 | Quien recibe felicitaciones las lee de una en una y deprisa, sin un momento para disfrutarlas juntas. |
+
+## Historial
+
+| Versión | Fecha | Cambio |
+| --- | --- | --- |
+| 0.1 | 26/12/2026 | Primer borrador |
+| 0.2 | 26/12/2026 | P1 y HP3 con el matiz de Patricia: los deseos están dispersos por canales, no es que no se puedan conservar |
