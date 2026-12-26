@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · código en main |
@@ -38,7 +38,7 @@ Resuelve **P2** en el momento de más actividad (D6).
 | --- | --- | --- |
 | F18-CA1 | El 30/12 a las 11:00 UTC, cada dueña con chimenea cerrada creada hace más de 24 h recibe el recordatorio, una vez | Sistema + correo |
 | F18-CA2 | Una chimenea creada hace 2 horas no lo recibe | Sistema |
-| F18-CA3 | El botón lleva a «Mi chimenea» (entra sola si ya entró antes en ese navegador; si no, pide el código, que el recordatorio no lleva) y cuenta como «desde_correo: recordatorio» | Pantalla + sistema |
+| F18-CA3 | El correo lleva el enlace público de su chimenea escrito, un botón «Enviar por WhatsApp» con el mensaje y el enlace (?d=wa) y «Ver mi chimenea» (/mi?o=recordatorio, que cuenta como «desde_correo: recordatorio»). No lleva el código: solo se guarda su huella (D22) | Correo + sistema |
 | F18-CA4 | Llamada fuera del 30-31/12, responde «fuera_de_fecha» sin enviar | Sistema |
 | F18-CA5 | Sin la clave del cron, responde «no autorizado» | Sistema (comprobado en producción el 26/12: 401) |
 | F18-CA6 | Con más de 80 pendientes, el 31/12 salen los que faltan | Sistema |
@@ -70,3 +70,4 @@ Antes del 30/12 solo se puede comprobar la protección (CA4, CA5) y la selecció
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 0.2 | 26/12/2026 | CA3 ajustado a lo construido tras verificar |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
+| 1.1 | 26/12/2026 | El recordatorio lleva enlace y botón de WhatsApp para compartir sin entrar (D22) |

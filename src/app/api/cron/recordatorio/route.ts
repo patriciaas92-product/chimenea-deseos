@@ -24,8 +24,8 @@ export async function GET(req: Request) {
   if (items.length === 0) return Response.json({ enviados: 0 });
   if (!(await limitar('cron:recordatorio', 1, 20 * 3600))) return Response.json({ enviados: 0, motivo: 'ya_hoy' });
   const ok = await correosRecordatorio(
-    items.map((x) => ({ to: x.email, lang: isLang(x.lang) ? x.lang : 'es', name: x.name, n: Number(x.n) })),
-    `${siteUrl(req)}/mi?o=recordatorio`,
+    items.map((x) => ({ to: x.email, lang: isLang(x.lang) ? x.lang : 'es', name: x.name, n: Number(x.n), slug: x.slug })),
+    siteUrl(req),
   );
   if (!ok) return Response.json({ error: 'envio' }, { status: 502 });
   const { error: e2 } = await db().rpc('marcar_recordatorios', { p_secret: secret, p_slugs: items.map((x) => x.slug) });

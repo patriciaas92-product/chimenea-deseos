@@ -13,3 +13,5 @@
 | F18-CA4 | PASA | 29/12: {"enviados":0,"motivo":"fuera_de_fecha"}; 1/1: {"enviados":0,"motivo":"fuera_de_fecha"} |
 | F18-CA5 | PASA | sin clave 401 |
 | F18-CA6 | PASA | 30/12: {"enviados":80}; otra vez el 30: {"enviados":0,"motivo":"ya_hoy"}; 31/12: {"enviados":2} |
+
+**Cambio D22 (26/12):** el correo lleva enlace público y botón de WhatsApp. F18-CA1 a CA6 se volvieron a pasar tras el cambio (todos pasan); el correo se ve en `recordatorio.png`.
