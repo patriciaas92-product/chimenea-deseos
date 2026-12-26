@@ -1,13 +1,15 @@
 # Informe de verificación · La chimenea de deseos
 
-- **Versión:** 1.1 · **Fecha:** 26/12/2026 · **Estado:** PROPUESTA
+- **Versión:** 1.2 · **Fecha:** 26/12/2026 · **Estado:** PROPUESTA
 - **Commit probado:** 9fcce42 (main, publicado en producción). La v1.0 probó c7e7f8d.
-- **Se basa en:** fichas de `docs/features/` (F07 y F08 v1.0 aprobadas; el resto v1.0 aprobadas el 26/12, D21), `docs/tech/data-model.md` v1.0, `docs/quality/seguridad.md` v2.0 y las verificaciones `docs/quality/F*-verificacion.md`.
+- **Se basa en:** fichas de `docs/features/` (F07 y F08 v1.0 aprobadas; el resto v1.0 aprobadas el 26/12, D21), `docs/tech/data-model.md` v1.0, `docs/quality/seguridad.md` v2.1 (repaso de los cambios, sin hallazgos críticos, altos ni medios) y las verificaciones `docs/quality/F*-verificacion.md`.
 - **Cómo se probó:** copia local de la base real (mismas migraciones; se comprobó que columnas y funciones coinciden con producción) y la web compilada, con Playwright. Para el 1 de enero, el 30/12 y el 31/12 se movió el reloj del servidor y del navegador. Los correos se capturaron sin enviarlos. En producción no se creó ningún dato de prueba.
 
 ## Resultado
 
-**150 de 151 criterios pasan. 1 pendiente (F16-CA1, se comprueba mañana con el primer parte).**
+**150 de 151 criterios pasan, también en el repaso completo sobre 9fcce42. 1 pendiente (F16-CA1, se comprueba mañana con el primer parte).**
+
+**Veredicto:** 16 features **Verificadas** y F16 **Aprobada** a falta del primer parte. Seguridad v2.1 sin Críticos ni Altos en FALLA: nada impide seguir en producción.
 
 | Feature | Criterios | Resultado | Estado propuesto |
 | --- | --- | --- | --- |
