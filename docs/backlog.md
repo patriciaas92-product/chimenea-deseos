@@ -32,7 +32,7 @@
 | F14 | Opinión del 1 de enero con casilla para publicar | Con pantalla | Should | Construida |
 | F15 | Analítica anónima y panel privado de KPIs | Medición | Should | Construida |
 | F16 | Vigilancia diaria de salud | Medición | Could | Construida |
-| F18 | Recordatorio del 30/12 a las dueñas | Correo | Should | Construida (se activa al aplicar 0010) |
+| F18 | Recordatorio del 30/12 a las dueñas (sin las creadas en las últimas 24 h) | Correo | Should | Construida (se activa al aplicar 0010) |
 
 ## Now
 

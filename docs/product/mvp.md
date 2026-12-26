@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Fecha | 26/12/2026 |
 | Estado | PROPUESTA |
 | Se basa en | problem.md v1.0 · decision-log.md (D1-D3) |
@@ -48,9 +48,9 @@ Tomados de problem.md: resolver P1 (reunir y conservar los deseos) apoyándose e
 
 | Horizonte | Qué | Motivo |
 | --- | --- | --- |
-| Now (construido) | F01 a F16 | Lanzamiento 27-28/12 y apertura el 1/1 |
+| Now (construido) | F01 a F16 y F18 (recordatorio del 30/12) | Lanzamiento 27-28/12, empujón final antes de las campanadas y apertura el 1/1 |
 | Next (enero 2027) | Resumen anónimo de la personalización antes del borrado; entrevistas; actualizar problema con datos | Aprender antes de que R2 borre los datos |
-| Later (edición 2028) | Recordatorio el 30/12 a quien aún no ha dejado sobre; lanzar antes; doble confirmación de novedades; Cloudflare Turnstile si hay spam; responder como hola@ | Dependen de lo que digan los datos de 2027 |
+| Later (edición 2028) | Lanzar antes; F19 doble confirmación de novedades (Patricia, 26/12: el año que viene); F20 Cloudflare Turnstile solo si la vigilancia ve spam o saturación (Patricia, 26/12); responder como hola@ | Dependen de lo que digan los datos de 2027 |
 | Fuera, sin fecha | Borrar un sobre ya dejado (D: Patricia, 25/12); Buy Me a Coffee (descartado, 25/12); cifrar los deseos (decidido no cifrar, 25/12) | Decisiones vigentes |
 
 ## 6. PRD breve
@@ -103,7 +103,7 @@ Ver docs/backlog.md.
 | EV12 | apagada | Ve la portada «hasta diciembre» |
 | EV13 | opinion_ok | Deja su opinión (publicable o privada) |
 | EV14 | portfolio | Clic hacia la web de Patricia (web, correo, PDF) |
-| EV15 | desde_correo | Llega desde un botón de correo (bienvenida, aviso) |
+| EV15 | desde_correo | Llega desde un botón de correo (bienvenida, recordatorio, aviso) |
 | EV16 | correo_ok / correo_error | Correo aceptado o rechazado por Resend |
 | EV17 | limite | Salta un límite antiabuso |
 | EV18 | pared_cambio | La dueña cambia la pared después |
@@ -115,10 +115,11 @@ Además: personalización anónima por sobre y chimenea (tabla configuraciones) 
 | ID | Decisión |
 | --- | --- |
 | DP1 | Aprobar este MVP como descripción de lo construido |
-| DP2 | Confirmar los horizontes Next y Later |
+| DP2 | Confirmar los horizontes Next y Later (Later revisado con Patricia el 26/12) |
 
 ## Historial
 
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta: documentación a posteriori de lo construido |
+| 0.2 | 26/12/2026 | F18 pasa a Now y se construye (correo del 30/12 a dueñas con la chimenea cerrada, sin las creadas en las últimas 24 h; commits 74014fc y 230684b). F19 y F20 se quedan en Later con el criterio de Patricia |
