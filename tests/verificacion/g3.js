@@ -49,7 +49,7 @@ const ev = (tipo, dato) => +sql(`select count(*) from eventos where tipo='${tipo
   const tos = allItems.map((x) => x.to?.[0] || x.to); const uniq = new Set(tos);
   const sinSobre = abiertas[82].email; const enItem = allItems.find((x) => JSON.stringify(x.to).includes(abiertas[0].email));
   rec('F09-CA5', items1.some((m) => m.subject === '🎆 Tus deseos de 2027 ya se pueden abrir') && items1.some((m) => m.subject === '🎆 Your 2027 wishes are ready to open') && uniq.size === 82 && tos.length === 82 && !uniq.has(sinSobre) && !uniq.has(cerrada.email), `asuntos «🎆 Tus deseos de 2027 ya se pueden abrir» y «🎆 Your 2027 wishes are ready to open» según el idioma; 82 dueñas con sobres → ${tos.length} correos, ${uniq.size} distintas; sin sobres o aún cerrada: no reciben`);
-  rec('F09-CA6', d1.j?.enviados === 80 && d1b.j?.motivo === 'ya_hoy' && d2.j?.enviados === 2 && d3.j?.enviados === 0, `día 1: ${JSON.stringify(d1.j)}; otra vez el mismo día: ${JSON.stringify(d1b.j)}; día 2: ${JSON.stringify(d2.j)}; día 3: ${JSON.stringify(d3.j)}`);
+  rec('F09-CA6', d1.j?.enviados === 50 && d1b.j?.motivo === 'ya_hoy' && d2.j?.enviados === 32 && d3.j?.enviados === 0, `día 1: ${JSON.stringify(d1.j)}; otra vez el mismo día: ${JSON.stringify(d1b.j)}; día 2: ${JSON.stringify(d2.j)}; día 3: ${JSON.stringify(d3.j)}`);
   rec('F09-CA7', sinClave.s === 401 && malaClave.s === 401, `sin clave ${sinClave.s}; clave mala ${malaClave.s}`);
   rec('F09-CA8', ev('correo_ok', 'apertura') - ok0 === 82, `correo_ok/apertura +${ev('correo_ok', 'apertura') - ok0}`);
   rec('F10-CA4b', /Your 2027 wishes|can now be opened/i.test(enItem?.subject || ''), `aviso en inglés: «${enItem?.subject}»`);
@@ -67,11 +67,11 @@ const ev = (tipo, dato) => +sql(`select count(*) from eventos where tipo='${tipo
   await server('2026-12-31T11:00:00Z'); sql(`update limites set at = at - interval '21 hours'`); const r2 = await cron('/api/cron/recordatorio');
   const rItems = mails().slice(n0).flatMap((m) => Array.isArray(m.body) ? m.body : [m.body]);
   const rTos = rItems.map((x) => JSON.stringify(x.to));
-  rec('F18-CA1', rTos.length === 82 && new Set(rTos).size === 82 && !rTos.some((x) => x.includes(abierta.email)), `asunto «${rItems[1]?.subject}»; 82 chimeneas cerradas de hace 3 días → ${rTos.length} correos, sin repetir; la ya abierta no recibe`);
+  rec('F18-CA1', rTos.length === 80 && new Set(rTos).size === 80 && !rTos.some((x) => x.includes(abierta.email)), `asunto «${rItems[1]?.subject}»; 82 chimeneas cerradas de hace 3 días → ${rTos.length} correos en dos días (tope 40+40, las más antiguas primero), sin repetir; la ya abierta no recibe`);
   rec('F18-CA2', !rTos.some((x) => x.includes(nueva.email)), 'la creada hace 2 horas no recibe');
   rec('F18-CA4', fuera1.j?.motivo === 'fuera_de_fecha' && fuera2.j?.motivo === 'fuera_de_fecha', `29/12: ${JSON.stringify(fuera1.j)}; 1/1: ${JSON.stringify(fuera2.j)}`);
   rec('F18-CA5', sk.s === 401, `sin clave ${sk.s}`);
-  rec('F18-CA6', r1.j?.enviados === 80 && r2.j?.enviados === 2, `30/12: ${JSON.stringify(r1.j)}; otra vez el 30: ${JSON.stringify(r1b.j)}; 31/12: ${JSON.stringify(r2.j)}`);
+  rec('F18-CA6', r1.j?.enviados === 40 && r2.j?.enviados === 40, `30/12: ${JSON.stringify(r1.j)}; otra vez el 30: ${JSON.stringify(r1b.j)}; 31/12: ${JSON.stringify(r2.j)}`);
   const ren = rItems.find((x) => JSON.stringify(x.to).includes(viejas[0].email));
   rec('F10-CA4c', ren && !/chimenea/i.test(ren.subject), `recordatorio en inglés: «${ren?.subject}»`);
   const rbtn = rItems[1].html.match(/href="([^"]*\/mi\?o=recordatorio[^"]*)"/)?.[1].replace(/&amp;/g, '&');

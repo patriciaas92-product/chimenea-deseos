@@ -69,7 +69,7 @@ Tomados de problem.md: resolver P1 (reunir y conservar los deseos) apoyándose e
 | RN5 | Un sobre dejado no se puede borrar | Patricia, 25/12 |
 | RN6 | Chimeneas y deseos se borran el 31/01/2027 | Patricia, 23/12 |
 | RN7 | Desde el 1/1 no se crean chimeneas; se ofrece «Avísame» para 2028 | Patricia, 25/12 |
-| RN8 | El aviso del 1 de enero sale a mediodía (España), en tandas de 80 al día | Patricia, 26/12 |
+| RN8 | El aviso del 1 de enero sale a mediodía (España), en tandas de 50 al día (recordatorio: 40 el 30 y 40 el 31/12) | Patricia, 26/12 (D24) |
 
 - **Restricciones:** R1 a R5 (problem.md).
 - **Criterios de éxito:** media de 4 sobres por chimenea con 20 chimeneas; portada → crea 10-20 %; factor K 0,2-0,4.

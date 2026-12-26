@@ -15,3 +15,5 @@
 | F18-CA6 | PASA | 30/12: {"enviados":80}; otra vez el 30: {"enviados":0,"motivo":"ya_hoy"}; 31/12: {"enviados":2} |
 
 **Cambio D22 (26/12):** el correo lleva enlace público y botón de WhatsApp. F18-CA1 a CA6 se volvieron a pasar tras el cambio (todos pasan); el correo se ve en `recordatorio.png`.
+
+**Cambio D24 (26/12):** tandas más pequeñas. Repetido: F18-CA1: 82 cerradas → 80 correos en dos días, sin repetir; F18-CA6: 30/12: 40, otra vez el 30: ya_hoy, 31/12: 40 → PASA.

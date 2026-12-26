@@ -16,3 +16,5 @@
 | F09-CA7 | PASA | sin clave 401; clave mala 401 |
 | F09-CA8 | PASA | correo_ok/apertura +82 |
 | F09-CA8b | PASA | un envío rechazado deja correo_error y el servidor avisa a la pantalla (emailSent=false) |
+
+**Cambio D24 (26/12):** tandas más pequeñas. Repetido: F09-CA6 día 1: 50, mismo día: ya_hoy, día 2: 32, día 3: 0 → PASA.

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · código en main |
@@ -21,7 +21,7 @@ Protege **P1** (no perder los deseos) y es la vuelta del 1/1, que mide si la sor
 | Entra | No entra (dónde va) |
 | --- | --- |
 | Bienvenida al crear: código, enlace para entrar, enlace público e imagen | Recordatorio del 30/12 (F18) |
-| Aviso del 1/1 a mediodía (España) a las dueñas con al menos 1 sobre, en tandas de 80 al día | Correo de recuperación (F06) |
+| Aviso del 1/1 a mediodía (España) a las dueñas con al menos 1 sobre, en tandas de 50 al día | Correo de recuperación (F06) |
 | Enlace de baja en la bienvenida si marcó la casilla | Confirmación de «Avísame» (F13) |
 | En el idioma elegido al crear | |
 
@@ -29,7 +29,7 @@ Protege **P1** (no perder los deseos) y es la vuelta del 1/1, que mide si la sor
 
 | RN | Cómo se aplica aquí |
 | --- | --- |
-| RN8 | El aviso sale a las 11:00 UTC (12:00 en España), como mucho 80 al día, y cada dueña lo recibe una sola vez |
+| RN8 | El aviso sale a las 11:00 UTC (12:00 en España), como mucho 50 al día (deja ~50 correos para bienvenidas y recuperaciones; Resend gratis: 100/día, D24), y cada dueña lo recibe una sola vez |
 | Solo con sobres | Las chimeneas vacías no reciben aviso |
 | Solo Vercel | La tarea del aviso solo responde con la clave secreta del cron |
 
@@ -42,7 +42,7 @@ Protege **P1** (no perder los deseos) y es la vuelta del 1/1, que mide si la sor
 | F09-CA3 | Si marcó la casilla, el correo lleva el enlace de baja; si no, no | Correo |
 | F09-CA4 | Si el correo falla, la pantalla «¡Está encendida!» no dice «Te hemos enviado el código», y el código sigue a la vista | Pantalla |
 | F09-CA5 | El 1/1 a las 11:00 UTC, cada dueña con sobres y chimenea abierta recibe «🎆 Tus deseos de 2027 ya se pueden abrir», una sola vez | Sistema + correo |
-| F09-CA6 | Con más de 80 pendientes, el primer día salen 80 y el resto al día siguiente | Sistema |
+| F09-CA6 | Con más de 50 pendientes, el primer día salen 50 y el resto en los días siguientes | Sistema |
 | F09-CA7 | Sin la clave del cron, la tarea responde «no autorizado» y no envía nada | Sistema |
 | F09-CA8 | Cada envío deja correo_ok o correo_error en la analítica | Sistema |
 
@@ -72,3 +72,4 @@ Una chimenea con un correo de prueba al que se tenga acceso. El aviso del 1/1 se
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
+| 1.1 | 26/12/2026 | Tanda del aviso de 80 a 50 al día, para reservar cupo de Resend a las bienvenidas (D24) |
