@@ -3,9 +3,9 @@ import { cronAutorizado, db, limitar, siteUrl } from '@/lib/server';
 import { correosApertura } from '@/lib/email';
 import { isLang } from '@/lib/i18n';
 
-// Tarea diaria (vercel.json), a las 11:00 UTC: mediodía en España, cuando la gente ya se ha despertado tras la Nochevieja. Cada día avisa como mucho a 50 dueñas: deja margen para los correos
+// Tarea diaria (vercel.json), a las 11:00 UTC: mediodía en España, cuando la gente ya se ha despertado tras la Nochevieja. Cada día avisa como mucho a 80 dueñas: deja margen para los correos
 // de bienvenida y de recuperación dentro del límite gratuito de Resend (~100 al día).
-const TANDA = 50; // deja ~50 correos al día para bienvenidas, recuperaciones y Avísame (Resend gratis, 100 al día). D24.
+const TANDA = 80; // desde el 1/1 ya no se crean chimeneas: deja ~20 correos para recuperaciones y Avísame (Resend gratis, 100 al día). D25.
 export const maxDuration = 60;
 
 export async function GET(req: Request) {

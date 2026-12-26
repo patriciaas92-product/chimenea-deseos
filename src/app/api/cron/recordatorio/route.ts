@@ -4,9 +4,9 @@ import { correosRecordatorio } from '@/lib/email';
 import { isLang } from '@/lib/i18n';
 
 // Recordatorio del 30/12 (y del 31 para quien no entró en la tanda): «quedan pocos días, vuelve a compartirla».
-// Tandas de 40 (30 y 31/12: hasta 80 dueñas, las más antiguas primero) para dejar ~60 correos al día
-// a las bienvenidas y recuperaciones (Resend gratis, 100 al día). D24.
-const TANDA = 40;
+// Tandas de 25 (30 y 31/12: hasta 50 dueñas, las más antiguas primero). Prioridad a los correos de
+// bienvenida con el código: quedan ~75 al día para ellos (Resend gratis, 100 al día). D24, D25.
+const TANDA = 25;
 export const maxDuration = 60;
 
 export async function GET(req: Request) {

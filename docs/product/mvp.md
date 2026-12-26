@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.1 |
+| Versión | 1.2 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | problem.md v1.0 · decision-log.md (D1-D24) |
@@ -69,7 +69,7 @@ Tomados de problem.md: resolver P1 (reunir y conservar los deseos) apoyándose e
 | RN5 | Un sobre dejado no se puede borrar | Patricia, 25/12 |
 | RN6 | Chimeneas y deseos se borran el 31/01/2027 | Patricia, 23/12 |
 | RN7 | Desde el 1/1 no se crean chimeneas; se ofrece «Avísame» para 2028 | Patricia, 25/12 |
-| RN8 | El aviso del 1 de enero sale a mediodía (España), en tandas de 50 al día (recordatorio: 40 el 30 y 40 el 31/12) | Patricia, 26/12 (D24) |
+| RN8 | El aviso del 1 de enero sale a mediodía (España), en tandas de 80 al día (recordatorio: 25 el 30 y 25 el 31/12, para priorizar las bienvenidas) | Patricia, 26/12 (D24, D25) |
 
 - **Restricciones:** R1 a R5 (problem.md).
 - **Criterios de éxito:** media de 4 sobres por chimenea con 20 chimeneas; portada → crea 10-20 %; factor K 0,2-0,4.
@@ -79,7 +79,7 @@ Tomados de problem.md: resolver P1 (reunir y conservar los deseos) apoyándose e
 | --- | --- | --- | --- |
 | DU1 | ¿Se valora el PDF? | % de quien lee todo que lo descarga | F08 |
 | DU2 | ¿Juega la gente con la personalización? | % de sobres personalizados | F03 |
-| DU3 | ¿Bastan 100 correos al día de Resend? (mitigada con D24: tandas de 50 y 40) | Parte diario de salud | F09 |
+| DU3 | ~~¿Bastan 100 correos al día de Resend?~~ Cerrada (D25): bastan, sin Resend Pro | Decisión de Patricia, vigilada en el parte diario | F09 |
 
 ## 7. Features (resumen)
 
@@ -124,4 +124,5 @@ Además: personalización anónima por sobre y chimenea (tabla configuraciones) 
 | 0.1 | 26/12/2026 | Propuesta: documentación a posteriori de lo construido |
 | 0.2 | 26/12/2026 | F18 pasa a Now y se construye (correo del 30/12 a dueñas con la chimenea cerrada, sin las creadas en las últimas 24 h; commits 74014fc y 230684b). F19 y F20 se quedan en Later con el criterio de Patricia |
 | 1.0 | 26/12/2026 | Aprobado por Patricia (D5, D6) |
+| 1.2 | 26/12/2026 | RN8 con las tandas de D25; DU3 cerrada (D25) |
 | 1.1 | 26/12/2026 | RN8 con las tandas de D24; F21 y F22 en Later; DU3 mitigada por D24 (revisión de coherencia) |

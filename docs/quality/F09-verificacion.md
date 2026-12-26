@@ -18,3 +18,5 @@
 | F09-CA8b | PASA | un envío rechazado deja correo_error y el servidor avisa a la pantalla (emailSent=false) |
 
 **Cambio D24 (26/12):** tandas más pequeñas. Repetido: F09-CA6 día 1: 50, mismo día: ya_hoy, día 2: 32, día 3: 0 → PASA.
+
+**Cambio D25 (26/12):** aviso de nuevo a 80/día. Repetido F09-CA6: día 1: 80, mismo día: ya_hoy, día 2: 2, día 3: 0 → PASA.
