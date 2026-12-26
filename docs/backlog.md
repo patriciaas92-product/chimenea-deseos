@@ -16,23 +16,23 @@
 
 | ID | Feature | Tipo | Prioridad | Estado |
 | --- | --- | --- | --- | --- |
-| F01 | Crear chimenea (nombre, pared, correo, código privado) | Con pantalla | Must | Construida |
-| F02 | Compartir (móvil, WhatsApp, historia, imagen, correo, copiar) | Con pantalla | Must | Construida |
-| F03 | Dejar un sobre personalizado (tamaño, forma, color, acabado, lacre; deseo de 500) | Con pantalla | Must | Construida |
-| F04 | Escena de la chimenea (6 paredes, repisa de 12, cesta, máximo 25) | Con pantalla | Must | Construida |
-| F05 | Mi chimenea: entrar con código, «N de 12 uvas», cambiar pared, nombres ocultos | Con pantalla | Must | Construida |
-| F06 | Recuperar el código (enlace de un solo uso, 30 min) | Con pantalla | Must | Construida |
+| F01 | Crear chimenea (nombre, pared, correo, código privado) ([ficha](features/F01-crear-chimenea.md), propuesta) | Con pantalla | Must | Construida |
+| F02 | Compartir (móvil, WhatsApp, historia, imagen, correo, copiar) ([ficha](features/F02-compartir.md), propuesta) | Con pantalla | Must | Construida |
+| F03 | Dejar un sobre personalizado (tamaño, forma, color, acabado, lacre; deseo de 500) ([ficha](features/F03-dejar-sobre.md), propuesta) | Con pantalla | Must | Construida |
+| F04 | Escena de la chimenea (6 paredes, repisa de 12, cesta, máximo 25) ([ficha](features/F04-escena.md), propuesta) | Con pantalla | Must | Construida |
+| F05 | Mi chimenea: entrar con código, «N de 12 uvas», cambiar pared, nombres ocultos ([ficha](features/F05-mi-chimenea.md), propuesta) | Con pantalla | Must | Construida |
+| F06 | Recuperar el código (enlace de un solo uso, 30 min) ([ficha](features/F06-recuperar-codigo.md), propuesta) | Con pantalla | Must | Construida |
 | F07 | Apertura del 1 de enero: campanadas, sobres uno a uno, cesta ([ficha](features/F07-apertura-1-enero.md) aprobada) | Con pantalla | Must | Construida |
 | F08 | PDF de recuerdo con todos los deseos ([ficha](features/F08-pdf-recuerdo.md) aprobada) | Con pantalla | Must | Construida |
-| F09 | Correos: bienvenida y aviso del 1 de enero | Solo datos | Must (bienvenida) / Should (aviso) | Construida |
-| F10 | Español e inglés | Con pantalla | Must | Construida |
-| F11 | Privacidad, consentimiento, baja con un clic y preguntas frecuentes | Con pantalla | Must | Construida |
-| F12 | Antiabuso: límites de intentos y trampa para robots | Solo datos | Must | Construida |
-| F13 | Temporada cerrada y «Avísame» para 2028 | Con pantalla | Should | Construida |
-| F14 | Opinión del 1 de enero con casilla para publicar | Con pantalla | Should | Construida |
-| F15 | Analítica anónima y panel privado de KPIs | Medición | Should | Construida |
-| F16 | Vigilancia diaria de salud | Medición | Could | Construida |
-| F18 | Recordatorio del 30/12 a las dueñas (sin las creadas en las últimas 24 h) | Correo | Should | Construida (se activa al aplicar 0010) |
+| F09 | Correos: bienvenida y aviso del 1 de enero ([ficha](features/F09-correos.md), propuesta) | Solo datos | Must (bienvenida) / Should (aviso) | Construida |
+| F10 | Español e inglés ([ficha](features/F10-idiomas.md), propuesta) | Con pantalla | Must | Construida |
+| F11 | Privacidad, consentimiento, baja con un clic y preguntas frecuentes ([ficha](features/F11-privacidad.md), propuesta) | Con pantalla | Must | Construida |
+| F12 | Antiabuso: límites de intentos y trampa para robots ([ficha](features/F12-antiabuso.md), propuesta) | Solo datos | Must | Construida |
+| F13 | Temporada cerrada y «Avísame» para 2028 ([ficha](features/F13-temporada-cerrada.md), propuesta) | Con pantalla | Should | Construida |
+| F14 | Opinión del 1 de enero con casilla para publicar ([ficha](features/F14-opinion.md), propuesta) | Con pantalla | Should | Construida |
+| F15 | Analítica anónima y panel privado de KPIs ([ficha](features/F15-analitica-panel.md), propuesta) | Medición | Should | Construida |
+| F16 | Vigilancia diaria de salud ([ficha](features/F16-vigilancia.md), propuesta) | Medición | Could | Construida |
+| F18 | Recordatorio del 30/12 a las dueñas (sin las creadas en las últimas 24 h) ([ficha](features/F18-recordatorio.md), propuesta) | Correo | Should | Construida (se activa al aplicar 0010) |
 
 ## Now
 

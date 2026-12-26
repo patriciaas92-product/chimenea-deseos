@@ -22,8 +22,8 @@ Resuelve **P1** (los deseos llegan dispersos y se pierden). Es el momento de val
 | --- | --- |
 | Cuenta atrás hasta las 00:00 del 1/1 en la zona de la dueña | Correo del 1/1 (F09) |
 | Al llegar la hora con la página abierta, se abre sola | PDF de recuerdo (F08) |
-| Sobres de la repisa (12) uno a uno, en orden de llegada («uvas») | Opinión «¿Te ha gustado?» (F16) |
-| Cesta con los sobres 13 a 25, después de la repisa | Portada «apagada» y «Avísame» (F14) |
+| Sobres de la repisa (12) uno a uno, en orden de llegada («uvas») | Opinión «¿Te ha gustado?» (F14) |
+| Cesta con los sobres 13 a 25, después de la repisa | Portada «apagada» y «Avísame» (F13) |
 | Carta con el deseo y la firma, y botón para pasar al siguiente | Responder o dar las gracias a quien escribió (no previsto) |
 | Lista de deseos ya leídos, para volver a abrirlos | Leer en otro dispositivo con lo leído recordado (no previsto) |
 | Mensaje para la chimenea sin sobres | |
@@ -118,3 +118,4 @@ Necesita F01 (crear), F03 (dejar sobre) y F05 (entrar con código). Las pruebas 
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 0.2 | 26/12/2026 | CA15 arreglado (D14) |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D15) |
+| 1.0.1 | 26/12/2026 | Corregidas dos referencias a features (F13, F14); sin cambio de contenido |
