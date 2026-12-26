@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
-| Estado | APROBADO |
-| Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19 · data-model v1.0 · F01 · código en main (becd297) |
+| Estado | APROBADO (1.0: D21; 1.1: D33) |
+| Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19, D33 · data-model v1.0 · F01 · código en main (becd297) |
 | Restricciones que le afectan | R1 sin cuentas (quien deja el sobre no se registra ni da su correo) · RN1 25 sobres · RN3 nombres ocultos · RN4 500 caracteres · RN5 no se borra |
 
 > **Ficha a posteriori.** Describe lo que hace hoy el código publicado. Lo que no hace bien está en «Abierto».
@@ -43,7 +43,7 @@ Resuelve **P1** (los deseos quedan juntos en un solo sitio) y es la métrica de 
 | F03-CA1 | Dado el enlace de una chimenea cerrada, entonces ve «Deja tu deseo a {nombre}», «{n} de 12 uvas» y el sobre de serie (grande, rectangular, rosa, liso, corazón rojo) | Pantalla |
 | F03-CA2 | Cuando cambia cualquier opción, entonces la vista previa cambia al momento. Con «Sin lacre» desaparece el color del lacre | Pantalla |
 | F03-CA3 | Cuando escribe el deseo, entonces el contador muestra «{n}/500» y no deja pasar de 500 | Pantalla |
-| F03-CA4 | Con nombre y deseo, cuando pulsa «Dejar mi sobre en la repisa», entonces el sobre aparece en la repisa con lo elegido y sale «¡Tu sobre ya está en la repisa! ¿Quieres una chimenea para ti?» con «Crea la tuya» | Pantalla |
+| F03-CA4 | Con nombre y deseo, cuando pulsa «Dejar mi sobre en la repisa», entonces el sobre aparece en la repisa con lo elegido y el panel cambia a la pantalla de gracias (F03-EP4), sin formulario, con «Crea la tuya» y «Dejar otro sobre». Al pulsar «Dejar otro sobre» vuelve el formulario con el contador al día (D33) | Pantalla |
 | F03-CA5 | Sin nombre o sin deseo, entonces ve «Escribe tu nombre y tu deseo para dejar el sobre.» | Pantalla |
 | F03-CA6 | Con un deseo de 501 caracteres enviado al servidor, entonces se rechaza y no se guarda nada | Sistema |
 | F03-CA7 | Con opciones que no existen (color «fucsia») enviadas al servidor, entonces se rechaza | Sistema |
@@ -62,7 +62,7 @@ Resuelve **P1** (los deseos quedan juntos en un solo sitio) y es la métrica de 
 | F03-EP1 | Cargando | «Encendiendo…» |
 | F03-EP2 | Formulario | «{n} de 12 uvas» (o «¡12 uvas! {n} sobres en total») · «Deja tu deseo a {nombre}» · «Elige tu sobre. Se quedará cerrado en la repisa hasta el 1 de enero.» · Tamaño · Forma · Color · Acabado · Sello de lacre · Color del lacre · «Tu nombre» («Cómo te conoce {nombre}») · «Tu deseo para 2027» («Que este año…») · «{n}/500» · «Al dejarlo aceptas la política de privacidad y confirmas que tienes 14 años o más.» · «Solo {nombre} podrá leerlo, a partir del 1 de enero. Hasta entonces tampoco sabrá que es tuyo.» |
 | F03-EP3 | Enviando | «Dejando el sobre…» |
-| F03-EP4 | Enviado | «¡Tu sobre ya está en la repisa! ¿Quieres una chimenea para ti?» · «Crea la tuya» |
+| F03-EP4 | Enviado (D33) | Sustituye al formulario: «Sobre entregado» · «¡Gracias, {firma}!» · «Tu sobre ya está en la repisa de {nombre}. Lo abrirá el 1 de enero, sin saber hasta entonces que es tuyo.» · su sobre en grande · «¿Quieres que también te dejen deseos a ti?» · «Crea la tuya» (principal) · «Dejar otro sobre». En el móvil la página sube para ver caer el sobre |
 | F03-EP5 | Faltan datos | «Escribe tu nombre y tu deseo para dejar el sobre.» |
 | F03-EP6 | Llena | «Esta chimenea ya está llena» · «{nombre} ya tiene sus 25 sobres…» · «Crear mi chimenea» |
 | F03-EP7 | Ya abierta | «Esta chimenea ya se ha abierto» (ver F07-EP11) |
@@ -107,3 +107,4 @@ Necesita F01. Correos @example.com, borrado después.
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
+| 1.1 | 26/12/2026 | Pantalla de gracias tras dejar el sobre en vez del aviso pequeño (D33, feedback de una beta tester) |

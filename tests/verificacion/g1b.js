@@ -37,8 +37,12 @@ const mails = () => fs.existsSync('/tmp/v/mails.jsonl') ? fs.readFileSync('/tmp/
   await p.locator('#de').fill('Ana'); await p.locator('#deseo').fill('Que 2027 te traiga luz ✨'); await p.waitForTimeout(2100);
   await p.getByRole('button', { name: /Dejar mi sobre en la repisa/ }).click(); await p.waitForTimeout(1500);
   t = await txt(p);
-  rec('F03-CA4', t.includes('¡Tu sobre ya está en la repisa! ¿Quieres una chimenea para ti?') && t.includes('Crea la tuya') && t.includes('1 de 12 uvas') && sql(`select count(*) from sobres s join chimeneas c on c.id=s.chimenea_id where c.slug='${c.slug}'`) === '1', 'aviso, «Crea la tuya», contador 1 de 12 y 1 sobre en la base');
+  const enRepisa = await p.locator('.stage svg g, .stage [data-sobre]').count();
   await p.screenshot({ path: '/tmp/v/F03-enviado.png' });
+  const gracias = t.includes('¡Gracias, Ana!') && t.includes('Tu sobre ya está en la repisa de') && t.includes('Crea la tuya') && t.includes('Dejar otro sobre') && !(await p.locator('#deseo').count());
+  await p.getByRole('button', { name: 'Dejar otro sobre' }).click(); await p.waitForTimeout(300);
+  const otra = (await txt(p)).includes('1 de 12 uvas') && (await p.locator('#deseo').count()) === 1;
+  rec('F03-CA4', gracias && otra && enRepisa > 0 && sql(`select count(*) from sobres s join chimeneas c on c.id=s.chimenea_id where c.slug='${c.slug}'`) === '1', `panel de gracias con «Crea la tuya» y «Dejar otro sobre» (sin formulario): ${gracias}; al pulsar «Dejar otro sobre» vuelve el formulario con 1 de 12 uvas: ${otra}; 1 sobre en la base`);
   const r6 = await sobre(c.slug, 'Ana', 'x'.repeat(501));
   rec('F03-CA6', r6.s === 400, `501 caracteres: HTTP ${r6.s}`);
   const r7 = await sobre(c.slug, 'Ana', 'hola', { color: 'fucsia' });

@@ -76,6 +76,7 @@ export function Visit() {
       localStorage.setItem('sobre-dejado', '1');
     } catch {}
     setMsg('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (missing)
@@ -120,6 +121,17 @@ export function Visit() {
                 <Link className="btn block" href="/" style={{ marginTop: 22 }}>{t('crearMia')}</Link>
               </>
             )}
+            <Footer />
+          </div>
+        ) : sent ? (
+          <div role="status">
+            <div className="kicker">{t('graciasKicker')}</div>
+            <h1 className="h1">{t('graciasTitulo', { name: from.trim() })}</h1>
+            <p className="lead">{t('graciasLead', { name: ch.owner_name })}</p>
+            <div className="preview" aria-hidden="true"><Envelope e={look} scale={1.4} /></div>
+            <p className="lead" style={{ marginTop: 18 }}>{t('graciasTuya')}</p>
+            <Link className="btn block" href="/" style={{ marginTop: 14 }}>{t('creaLaTuya')}</Link>
+            <button type="button" className="btn-ghost" style={{ width: '100%', marginTop: 10 }} onClick={() => setSent(null)}>{t('otroSobre')}</button>
             <Footer />
           </div>
         ) : (
@@ -167,13 +179,6 @@ export function Visit() {
         )}
       </div>
 
-      {sent && (
-        <div className="toast" role="status">
-          <span>{t('toast')}</span>
-          <Link href="/" style={{ fontWeight: 600, whiteSpace: 'nowrap', color: 'var(--gold-2)' }}>{t('creaLaTuya')}</Link>
-          <button type="button" aria-label={t('cerrar')} onClick={() => setSent(null)} style={{ background: 'none', border: 'none', color: 'var(--beige)', fontSize: 18, cursor: 'pointer' }}>×</button>
-        </div>
-      )}
     </main>
   );
 }

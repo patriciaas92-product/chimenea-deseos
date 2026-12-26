@@ -22,3 +22,5 @@
 | F03-CA12 | PASA | trampa 400; 0,9 s 400; reloj +5 min 200 |
 | F03-CA13 | PASA | respuesta pública: {"slug":"lucia-dkbuwrfs","owner_name":"Lucía","wall":"madera","lang":"es","unlock_at":"2026-12-31T23:00:00+00:00","open":false,"sobres":[{"id":"fe9a6127-a0de-44 |
 | F03-CA14 | PASA | URL tras «Crea la tuya»: / |
+
+**Nota 26/12 17:55 (D33, F03 v1.1):** pantalla de gracias tras dejar el sobre. Repetidas en local g1b (35/35, F03-CA4 nuevo: panel de gracias sin formulario, «Crea la tuya», «Dejar otro sobre» vuelve al formulario con el contador; F03-CA14 sigue contando «tras_sobre»), g1 (13/13) y g3b (12 PASA + F11-CA6, que solo se comprueba en producción). Capturas en ordenador y en iPhone 13.

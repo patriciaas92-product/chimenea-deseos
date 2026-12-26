@@ -62,7 +62,7 @@ const mails = () => fs.readFileSync('/tmp/v/mails.jsonl', 'utf8').trim().split('
   const cp = await clk.newPage(); await cp.goto(`${B}/c/${v.slug}`); await cp.waitForTimeout(600);
   await cp.locator('#de').fill('Reloj'); await cp.locator('#deseo').fill('Feliz año'); await cp.waitForTimeout(2500);
   await cp.getByRole('button', { name: /Dejar mi sobre en la repisa/ }).click(); await cp.waitForTimeout(1200);
-  rec('F12-CA4', (await txt(cp)).includes('¡Tu sobre ya está en la repisa!'), 'navegador con el reloj 10 min adelantado deja su sobre');
+  rec('F12-CA4', (await txt(cp)).includes('Tu sobre ya está en la repisa de'), 'navegador con el reloj 10 min adelantado deja su sobre');
   const ipLike = sql(`select count(*) from (select row_to_json(t)::text j from limites t union all select row_to_json(t)::text from eventos t union all select row_to_json(t)::text from suscriptores t union all select row_to_json(t)::text from opiniones t) x where j ~ '10\\.0\\.[0-9]+\\.[0-9]+'`);
   rec('F12-CA5', ipLike === '0', `filas con una IP de prueba (10.0.x.x) en claro en límites, eventos, suscriptores u opiniones: ${ipLike}`);
   fs.writeFileSync('/tmp/v/res-g3b.json', JSON.stringify(L.res, null, 1));
