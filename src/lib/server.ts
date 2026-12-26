@@ -1,12 +1,13 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
-import { randomInt, createHmac } from 'node:crypto';
+import { randomInt, createHmac, createHash, timingSafeEqual } from 'node:crypto';
 
-// La clave publicable solo permite llamar a las funciones de la base de datos,
-// que son las que hacen cumplir las reglas (ver supabase/migrations).
+// El servidor habla con la base de datos con la clave secreta (solo en Vercel, nunca en el navegador):
+// así las funciones solo se pueden llamar desde aquí, donde están los límites y la trampa para robots.
+// Mientras no exista, usa la publicable (ver supabase/migrations/0011).
 export function db() {
   const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) throw new Error('Faltan SUPABASE_URL o SUPABASE_PUBLISHABLE_KEY');
   return createClient(url, key, { auth: { persistSession: false } });
 }
@@ -62,7 +63,9 @@ export async function limitar(clave: string, max: number, secs: number) {
   // Se guarda solo una huella de la clave (que incluye IP o correo), nunca el dato tal cual.
   const k = huella(clave);
   const { data, error } = await db().rpc('limite', { p_k: k, p_max: max, p_secs: secs });
-  if (error) return true;
+  // Si la base de datos falla, los límites que protegen códigos, correos, altas, el panel y los envíos
+  // masivos se cierran (mejor un error que quedarse sin protección); el resto se deja pasar.
+  if (error) return !/^(codigo|recuperar|crear|cron|panel|aviso|baja|opinion|sobre)/.test(clave);
   // Para el panel de salud: se apunta qué límite saltó (solo el tipo, sin IP ni correo).
   if (data === false) await evento('limite', clave.split(':')[0].replace(/-/g, '_'));
   return data !== false;
@@ -99,4 +102,13 @@ export async function evento(tipo: string, dato?: string | null, lang?: string, 
     const { error } = await db().rpc('registrar_evento', { p_tipo: tipo, p_dato: dato ?? null, p_lang: lang ?? null, p_canal: canal, p_disp: disp });
     if (error && !/registrar_evento/.test(error.message)) console.error('[evento]', error.message);
   } catch {}
+}
+
+/** Las tareas programadas solo las puede lanzar Vercel: exige CRON_SECRET y, si falta, no se ejecutan. */
+export function cronAutorizado(req: Request) {
+  const cron = process.env.CRON_SECRET;
+  if (!cron || cron.length < 16) return false;
+  const a = createHash('sha256').update(req.headers.get('authorization') ?? '').digest();
+  const b = createHash('sha256').update(`Bearer ${cron}`).digest();
+  return timingSafeEqual(a, b);
 }

@@ -1,5 +1,5 @@
 import { connection } from 'next/server';
-import { db, limitar, siteUrl } from '@/lib/server';
+import { cronAutorizado, db, limitar, siteUrl } from '@/lib/server';
 import { correosApertura } from '@/lib/email';
 import { isLang } from '@/lib/i18n';
 
@@ -10,9 +10,7 @@ export const maxDuration = 60;
 
 export async function GET(req: Request) {
   await connection(); // siempre en el momento, nunca prerenderizada
-  // Si existe CRON_SECRET, Vercel lo manda; si no, el tope global de una tanda cada 20 h impide abusar.
-  const cron = process.env.CRON_SECRET;
-  if (cron && req.headers.get('authorization') !== `Bearer ${cron}`) return new Response('no', { status: 401 });
+  if (!cronAutorizado(req)) return new Response('no', { status: 401 }); // solo Vercel, con CRON_SECRET
   const secret = process.env.RECOVERY_SECRET || '';
   const { data, error } = await db().rpc('avisos_pendientes', { p_secret: secret, p_limit: TANDA });
   if (error) {

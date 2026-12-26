@@ -1,5 +1,5 @@
 import { connection } from 'next/server';
-import { db, limitar, siteUrl } from '@/lib/server';
+import { cronAutorizado, db, limitar, siteUrl } from '@/lib/server';
 import { correosRecordatorio } from '@/lib/email';
 import { isLang } from '@/lib/i18n';
 
@@ -13,9 +13,7 @@ export async function GET(req: Request) {
   // Solo el 30 y el 31 de diciembre, aunque alguien llame a la ruta otro día.
   const ahora = Date.now();
   if (ahora < Date.UTC(2026, 11, 30) || ahora >= Date.UTC(2027, 0, 1)) return Response.json({ enviados: 0, motivo: 'fuera_de_fecha' });
-  // Si existe CRON_SECRET, Vercel lo manda; si no, el tope global de una tanda cada 20 h impide abusar.
-  const cron = process.env.CRON_SECRET;
-  if (cron && req.headers.get('authorization') !== `Bearer ${cron}`) return new Response('no', { status: 401 });
+  if (!cronAutorizado(req)) return new Response('no', { status: 401 }); // solo Vercel, con CRON_SECRET
   const secret = process.env.RECOVERY_SECRET || '';
   const { data, error } = await db().rpc('recordatorios_pendientes', { p_secret: secret, p_limit: TANDA });
   if (error) {
