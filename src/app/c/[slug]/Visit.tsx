@@ -61,7 +61,7 @@ export function Visit() {
     const res = await fetch('/api/sobre', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, from, msg, ...look, web, t0: t0.current, canal: canal(), toques: toques.current }),
+      body: JSON.stringify({ slug, from, msg, ...look, web, t0: t0.current, ms: Date.now() - t0.current, canal: canal(), toques: toques.current }),
     }).catch(() => null);
     setBusy(false);
     if (!res || !res.ok) {

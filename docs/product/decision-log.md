@@ -20,3 +20,4 @@
 | D16 | 26/12/2026 | Emojis del PDF dibujados como imágenes (F08-CA13) | El PDF es el recuerdo que se guarda y salían símbolos raros | Quitarlos del PDF; dejarlo así | F08-pdf-recuerdo.md |
 | D17 | 26/12/2026 | El PDF solo se ofrece cuando se han abierto todos los sobres (sustituye el enlace pequeño previo del 22/12) | Que nadie se destripe la sorpresa leyendo el PDF antes | Mantener el enlace pequeño | F08-pdf-recuerdo.md |
 | D18 | 26/12/2026 | Aprobada la ficha F08 v1.0 (PDF de recuerdo) | Describe lo construido con 13 criterios verificables | — | F08-pdf-recuerdo.md |
+| D19 | 26/12/2026 | La trampa para robots mide en el navegador cuánto lleva abierto el formulario, en vez de comparar relojes (crear, sobre, Avísame) | Rechazaba a personas reales con el reloj adelantado | Dejarlo así | F01, F03, F13 |

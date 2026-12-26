@@ -66,7 +66,7 @@ export function Home() {
       const res = await fetch('/api/crear', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current, origen: dejoSobre() ? 'tras_sobre' : 'directo', toques: toquesPared.current }),
+        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current, ms: Date.now() - t0.current, origen: dejoSobre() ? 'tras_sobre' : 'directo', toques: toquesPared.current }),
       });
       if (res.status === 410) {
         window.location.reload(); // la temporada acaba de terminar: se enseña la portada de «hasta diciembre»

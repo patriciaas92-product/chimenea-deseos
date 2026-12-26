@@ -78,9 +78,12 @@ export async function limitar(clave: string, max: number, secs: number) {
 export const demasiados = () => Response.json({ error: 'limite' }, { status: 429 });
 
 /** Trampa para robots: el campo oculto «web» debe venir vacío y el formulario no puede enviarse en menos de 2 s. */
-export function pareceRobot(b: { web?: unknown; t0?: unknown }) {
+export function pareceRobot(b: { web?: unknown; t0?: unknown; ms?: unknown }) {
   if (typeof b.web === 'string' && b.web.trim()) return true;
-  const t0 = typeof b.t0 === 'number' ? b.t0 : 0;
+  // ms: milisegundos que lleva abierto el formulario, medidos en el propio navegador.
+  // Así no depende de que el reloj del navegador coincida con el del servidor (D19).
+  if (typeof b.ms === 'number' && Number.isFinite(b.ms)) return b.ms < 2000;
+  const t0 = typeof b.t0 === 'number' ? b.t0 : 0; // páginas abiertas antes del cambio
   return t0 <= 0 || Date.now() - t0 < 2000;
 }
 

@@ -35,7 +35,7 @@ export function Aviso({ slug }: { slug?: string }) {
       const res = await fetch('/api/avisame', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, lang, slug, web, t0: t0.current }),
+        body: JSON.stringify({ email, lang, slug, web, t0: t0.current, ms: Date.now() - t0.current }),
       });
       setEstado(res.ok ? 'ok' : 'error');
     } catch {
