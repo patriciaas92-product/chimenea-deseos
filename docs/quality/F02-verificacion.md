@@ -19,3 +19,7 @@
 | F02-CA10 | PASA | og:image /c/lucia-pk7jd2gf/opengraph-image?df960f61c8bdfbc9 → 200 image/png |
 
 **Cambio pedido por Patricia (070ea94):** el «Mensaje para copiar y pegar» sale siempre a la vista, fuera de «Más opciones». F02-CA7 se volvió a comprobar tras el cambio.
+
+## 26/12/2026 · Imágenes fieles (D32)
+
+Historia, cuadrada y vista previa generadas en local con las 6 paredes (ES y EN, 3 a 14 sobres) y por la ruta real de la web compilada (/c/[slug]/historia: 200 en 0,9 s). g2: 22/22 PASA. F02-CA11 PASA. Capturas: /mnt/project-files/chimenea/diseno/historias-fiel-6-paredes.png y cuadrada-y-vista-previa-fiel.png.

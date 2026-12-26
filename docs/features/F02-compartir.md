@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
-| Estado | APROBADO |
+| Estado | APROBADO (1.0: D21; 1.1: D32) |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · F01 · F05 · código en main |
 | Restricciones que le afectan | R2 datos mínimos (la analítica de canal es anónima) |
 
@@ -50,6 +50,7 @@ Resuelve **P2**: sin compartir no hay sobres. La métrica norte (sobres recibido
 | F02-CA8 | Cuando alguien llega por un enlace con ?d=…, la visita se cuenta con ese canal | Sistema |
 | F02-CA9 | Ninguna imagen ni mensaje contiene el código privado | Pantalla + sistema |
 | F02-CA10 | Al compartir el enlace, la vista previa (WhatsApp, redes) muestra la imagen de su chimenea | Pantalla |
+| F02-CA11 | La chimenea de la historia, la imagen cuadrada y la vista previa es la de la web: su pared y guirnalda, los sobres de la repisa como se eligieron y la cesta si hay más de 12; sin dibujar los huecos vacíos (D32) | Imagen. Probado en local el 26/12 con las 6 paredes |
 
 ## 5. Estados y textos
 
@@ -86,3 +87,4 @@ Necesita F01. La parte de WhatsApp, menú del sistema e Instagram se comprueba e
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 0.2 | 26/12/2026 | Mensaje para copiar y pegar a la vista, pedido por Patricia (verificación) |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
+| 1.1 | 26/12/2026 | Imágenes de compartir con la chimenea fiel a la web (D32) |

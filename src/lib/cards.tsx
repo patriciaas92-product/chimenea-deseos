@@ -3,8 +3,8 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { db } from './server';
-import { miniSvg, svgDataUri } from './miniSvg';
-import { BRAND, COLORS, WALLS, type Chimenea, type Wall } from './catalogo';
+import { sceneSvg } from './sceneSvg';
+import { BRAND, WALLS, type Chimenea, type Wall } from './catalogo';
 import { isLang, tituloChimenea, type Lang } from './i18n';
 
 // Fuente incluida en el proyecto: así el nombre de la dueña no se envía a ningún servicio externo.
@@ -37,7 +37,7 @@ export async function card(ch: Chimenea | null, kind: 'og' | 'story' | 'square',
   const c = COPY[lang];
   const name = ch?.owner_name ?? '';
   const wall: Wall = ch && WALLS.some((w) => w.id === ch.wall) ? ch.wall : 'madera';
-  const img = svgDataUri(miniSvg(wall, (ch?.sobres ?? []).map((s) => COLORS[s.color]?.hex ?? '#EFE4CF')));
+  const img = `data:image/svg+xml;base64,${Buffer.from(sceneSvg(wall, ch?.sobres ?? [], lang)).toString('base64')}`;
   const title = name ? tituloChimenea(lang, name) : c.generic;
   const link = (opts.link ?? '').replace(/^https?:\/\//, '');
   const font = await serif(title + c.line + 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789áéíóúüñÁÉÍÓÚÜÑ .,:;@¿?¡!-·()\'’');
@@ -55,7 +55,7 @@ export async function card(ch: Chimenea | null, kind: 'og' | 'story' | 'square',
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: bg, color: '#f5ecdc', padding: 80 }}>
           <div style={{ display: 'flex', fontFamily: ff, fontStyle: 'italic', fontSize: 104, lineHeight: 1.05, textAlign: 'center', justifyContent: 'center' }}>{c.line}</div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={img} width={900} height={727} alt="" style={{ marginTop: 60, borderRadius: 8, border: '2px solid #c9a24a' }} />
+          <img src={img} width={900} height={759} alt="" style={{ marginTop: 60, borderRadius: 8, border: '2px solid #c9a24a' }} />
           <div style={{ display: 'flex', fontFamily: ff, fontStyle: 'italic', fontSize: 64, lineHeight: 1.1, marginTop: 56, textAlign: 'center', color: '#e4c77a' }}>{title}</div>
           <div style={{ display: 'flex', fontSize: 38, marginTop: 18, color: '#cfc4b2' }}>{c.opens}</div>
           <div style={{ display: 'flex', marginTop: 60 }}>{pill(link.length > 40 ? 28 : 32)}</div>
@@ -71,7 +71,7 @@ export async function card(ch: Chimenea | null, kind: 'og' | 'story' | 'square',
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: bg, color: '#f5ecdc', padding: 56 }}>
           <div style={{ display: 'flex', fontFamily: ff, fontStyle: 'italic', fontSize: 72, lineHeight: 1.05, textAlign: 'center' }}>{c.line}</div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={img} width={700} height={565} alt="" style={{ marginTop: 34, borderRadius: 6, border: '2px solid #c9a24a' }} />
+          <img src={img} width={680} height={573} alt="" style={{ marginTop: 34, borderRadius: 6, border: '2px solid #c9a24a' }} />
           <div style={{ display: 'flex', fontFamily: ff, fontStyle: 'italic', fontSize: 48, marginTop: 26, color: '#e4c77a' }}>{title}</div>
           <div style={{ display: 'flex', marginTop: 24 }}>{pill(link.length > 40 ? 24 : 28)}</div>
           <div style={{ display: 'flex', marginTop: 30 }}>{by(24)}</div>
@@ -84,7 +84,7 @@ export async function card(ch: Chimenea | null, kind: 'og' | 'story' | 'square',
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 56, background: bg, color: '#f5ecdc', padding: 56 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img} width={560} height={452} alt="" style={{ borderRadius: 8, border: '2px solid #c9a24a' }} />
+        <img src={img} width={560} height={472} alt="" style={{ borderRadius: 8, border: '2px solid #c9a24a' }} />
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', maxWidth: 480 }}>
           <div style={{ fontSize: 22, letterSpacing: 6, textTransform: 'uppercase', color: '#c9a24a' }}>{c.top}</div>
           <div style={{ display: 'flex', fontFamily: ff, fontStyle: 'italic', fontSize: 64, lineHeight: 1.1, marginTop: 14 }}>{title}</div>
