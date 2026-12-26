@@ -10,7 +10,7 @@ export async function POST(req: Request) {
     typeof b.seal_color === 'string' && Object.hasOwn(SEAL_COLORS, b.seal_color);
   if (!ok) return Response.json({ error: 'datos' }, { status: 400 });
   if (pareceRobot(b)) return Response.json({ error: 'datos' }, { status: 400 });
-  if (!(await limitar(`sobre:${ipDe(req)}`, 30, 3600)) || !(await limitar(`sobre:${ipDe(req)}:${b.slug}`, 6, 86400))) return demasiados();
+  if (!(await limitar(`sobre:${ipDe(req)}`, 30, 3600)) || !(await limitar(`sobre:${ipDe(req)}:${b.slug}`, 15, 86400))) return demasiados();
   const { data, error } = await db().rpc('dejar_sobre', {
     p_slug: b.slug, p_from: from, p_msg: msg, p_size: b.size, p_shape: b.shape,
     p_color: b.color, p_finish: b.finish, p_seal: b.seal, p_seal_color: b.seal_color,

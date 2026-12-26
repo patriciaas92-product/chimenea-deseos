@@ -21,3 +21,4 @@
 | D17 | 26/12/2026 | El PDF solo se ofrece cuando se han abierto todos los sobres (sustituye el enlace pequeño previo del 22/12) | Que nadie se destripe la sorpresa leyendo el PDF antes | Mantener el enlace pequeño | F08-pdf-recuerdo.md |
 | D18 | 26/12/2026 | Aprobada la ficha F08 v1.0 (PDF de recuerdo) | Describe lo construido con 13 criterios verificables | — | F08-pdf-recuerdo.md |
 | D19 | 26/12/2026 | La trampa para robots mide en el navegador cuánto lleva abierto el formulario, en vez de comparar relojes (crear, sobre, Avísame) | Rechazaba a personas reales con el reloj adelantado | Dejarlo así | F01, F03, F13 |
+| D20 | 26/12/2026 | Límite de sobres por conexión y chimenea: de 6 a 15 al día | En Nochevieja toda la familia deja deseos desde el mismo wifi | Dejarlo en 6 | F03-dejar-sobre.md |
