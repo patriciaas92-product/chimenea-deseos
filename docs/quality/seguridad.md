@@ -84,4 +84,4 @@ Ningún control **Crítico** ni **Alto** en FALLA: el aislamiento (deseos solo c
 | S2.5 | PASS | PANEL_KEY, CRON_SECRET y SUPABASE_SECRET_KEY creadas en Vercel (Production, sensitive) |
 | S5.7 | PASS | Migración 0011: EXECUTE revocado a anon/authenticated en todas las funciones de public y concedido a service_role. RPC directa con la clave publicable → 401; la web (clave secreta) responde bien (`/api/chimenea/x` → 404 esperado) |
 | S5.8 | PASS | `limitar()` falla cerrado en claves sensibles |
-| S5.11, S5.12, S5.3, S6.1 | RIESGO aceptado (Bajo) | Pendientes, no bloquean el lanzamiento |
+| S5.11, S5.12, S5.3, S6.1 | Pendiente (Bajo) | Pendientes, no bloquean el lanzamiento |
