@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.2 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | BORRADOR |
+| Estado | APROBADO (Patricia, 26/12/2026; D1) |
 | Se basa en | Conversación con Patricia (PM) del 18/12 al 26/12/2026; referente abeto.app (capturas aportadas por Patricia el 18/12) |
 | Restricciones que le afectan | R1 a R5 (ver «Restricciones detectadas») |
 
@@ -93,4 +93,5 @@ Ninguno todavía. No hay material observado ni testimonios de usuarios.
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Primer borrador |
+| 1.0 | 26/12/2026 | Aprobado por Patricia (D1) |
 | 0.2 | 26/12/2026 | P1 y HP3 con el matiz de Patricia: los deseos están dispersos por canales, no es que no se puedan conservar |
