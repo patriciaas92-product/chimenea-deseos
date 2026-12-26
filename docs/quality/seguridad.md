@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | **2.0** |
+| Versión | **2.1** |
 | Estado | **PROPUESTA** (pendiente de revisión de la PM) |
 | Modo | **Pre-producción** (todos los controles, todo el proyecto) |
 | Rama | `main` |
@@ -19,7 +19,8 @@
 | 1.0 | 22/12/2026 | `d6cb51a` | 1 Alta en FALLA (sin rate limit), 2 Medias en FALLA (spam, cabeceras). |
 | 1.1 | 22/12/2026 | `36fa122` | Corregidos: límites de intentos (tabla `limites`), 25 sobres con `for update`, cabeceras, código fuera de la URL, recuperación en dos pasos, trampa para robots, `Object.hasOwn`. |
 | 1.2 | 23/12/2026 | `e7900d0` | Dominio propio verificado en Resend y `EMAIL_FROM`. |
-| **2.0** | **26/12/2026** | **`6a8c08a`** | Revisión completa tras migraciones 0005-0010 (consentimiento, baja, opiniones, eventos, panel, crons). Ningún Crítico ni Alto en FALLA. 2 Medias en FALLA (S5.6 cron sin secreto, S5.7 límites solo en la capa web). |
+| 2.0 | 26/12/2026 | `6a8c08a` | Revisión completa tras migraciones 0005-0010 (consentimiento, baja, opiniones, eventos, panel, crons). Ningún Crítico ni Alto en FALLA. 2 Medias en FALLA (S5.6 cron sin secreto, S5.7 límites solo en la capa web). |
+| **2.1** | **26/12/2026** | **`8e9e280`** | Repaso por cambios (f014ea1→8e9e280, 13 archivos de código). 0 hallazgos nuevos Críticos, Altos ni Medios; 1 Baja informativa (S5.13). |
 
 ## Tabla de controles
 
@@ -60,6 +61,25 @@
 | S6.3 | Dependencias (`npm audit --omit=dev`) | PASS | Media | `found 0 vulnerabilities`. | |
 | S6.4 | Datos de prueba en producción | PASS | Media | 7 chimeneas, 2 sobres, 0 con `unlock_override`, 0 abiertas, 0 tokens de recuperación vivos. Las chimeneas de prueba de la v1.0 ya no están. | |
 | S6.5 | Borrado programado | PASS | Media | `cron.job`: `purgar-cada-hora` (`15 * * * *`); `purgar()` borra chimeneas desde el 01/02/2027 y el resto desde el 01/02/2028; no ejecutable por anon. | |
+
+## Repaso por cambios v2.1 (26/12/2026, 10:30 · commit `8e9e280`, producción)
+
+Modo «por feature» sobre todo lo que cambió desde la v2.0: compartir, recordatorio del 30/12, recuperar código, PDF, trampa para robots, límite de sobres, recarga de medianoche y CSP.
+
+| ID | Control | Estado | Severidad | Evidencia |
+| --- | --- | --- | --- | --- |
+| S1.1b | Secretos en los commits nuevos | PASS | Crítica | `git log -p 6a8c08a..HEAD` sin claves (solo menciones de texto en este informe). Ningún `.env*` añadido. `tests/verificacion/` solo lleva claves falsas de la copia local (`cron-local-…`, `panel-local-…`); el JWT local se lee de `/tmp`, no está en el repo. |
+| S1.3b | Bundle de cliente | PASS | Crítica | Build de 9fcce42: `grep` de secretos, ref y `supabase.co` en `.next/static` → 0 ficheros; 0 `.map`. |
+| S3.1b | RLS y funciones en producción | PASS | Crítica | Advisors: solo INFO «RLS sin políticas» (intencionado). SQL: 0 tablas sin RLS, 0 funciones ejecutables por `anon`, 0 `SECURITY DEFINER` sin `search_path`. |
+| S5.10 | Correo del recordatorio (D22) | PASS | Alta | El enlace se construye con `SITE_URL` (no con la cabecera Host) y un slug generado por el servidor; todo pasa por `esc()`. No lleva el código privado ni datos de nadie más: cada correo, solo su chimenea. |
+| S5.11b | Recuperar código | PASS | Alta | El enlace se lee una vez y se borra de la barra de direcciones (no queda en el historial ni sale como referer). Sigue siendo de un solo uso y 30 min. |
+| S5.12b | Textos largos (D10) | PASS | Alta | `cleanText` devuelve vacío si pasa del máximo → 400. Cuenta caracteres reales (emojis). |
+| S5.8b | Límite de sobres (D20) | PASS | Media | 15/día por conexión y chimenea, más 30/hora por conexión y el tope de 25 por chimenea en la base (`for update`). |
+| S5.13 | Trampa para robots con `ms` (D19) | RIESGO BAJO | Baja | `ms` lo manda el navegador, así que un robot hecho a medida puede falsearlo. Ya pasaba con `t0`: la trampa solo frena robots genéricos. Lo que protege de verdad son los límites por conexión y correo. Si hubiera spam: Turnstile (ya previsto). |
+| S5.14 | Emojis del PDF (D16) | PASS | Baja | El servidor pide imágenes a una dirección fija (Twemoji v15.1.0 en GitHub) formada solo con el código del emoji: el usuario no puede elegir otra dirección. Si GitHub falla, el emoji se omite. |
+| S6.2b | Cabeceras y dependencias | PASS | Media | CSP con `frame-ancestors`, `object-src`, `base-uri`, `form-action` (D11); `Referrer-Policy strict-origin-when-cross-origin`. `npm audit --omit=dev`: 0 vulnerabilidades. |
+
+Puerta: sigue abierta para producción. Siguen igual los riesgos bajos aceptados de la v2.0 (D8, D9).
 
 ## Puerta
 
