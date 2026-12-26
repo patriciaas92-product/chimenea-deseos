@@ -32,6 +32,7 @@
 | F14 | Opinión del 1 de enero con casilla para publicar | Con pantalla | Should | Construida |
 | F15 | Analítica anónima y panel privado de KPIs | Medición | Should | Construida |
 | F16 | Vigilancia diaria de salud | Medición | Could | Construida |
+| F18 | Recordatorio del 30/12 a las dueñas | Correo | Should | Construida (se activa al aplicar 0010) |
 
 ## Now
 
@@ -47,15 +48,16 @@ F01 a F16 (todas construidas). Dependencias principales: F03 y F05 dependen de F
 
 | ID | Feature | Motivo |
 | --- | --- | --- |
-| F18 | Recordatorio el 30/12 a quien comparte | Efecto fecha límite (por confirmar con datos) |
-| F19 | Doble confirmación de novedades | Decisión abierta de Patricia |
-| F20 | Cloudflare Turnstile | Solo si hay spam |
+| F19 | Doble confirmación de novedades | Decidido por Patricia el 26/12: para el año que viene |
+| F20 | Cloudflare Turnstile | Solo si la vigilancia detecta spam o saturación (Patricia, 26/12) |
 
 ## Fuera del backlog
 
 Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado de los deseos (decidido no).
 
 ## Historial
+
+- v0.2 (26/12/2026): F18 pasa de Later a Now y se construye este año, a petición de Patricia (commit 74014fc).
 
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
