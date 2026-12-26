@@ -1,0 +1,15 @@
+# Verificación F18 · Recordatorio del 30 de diciembre
+
+- **Versión:** 1.0 · **Fecha:** 26/12/2026 · **Estado:** EN VERDE
+- **Commit probado:** c7e7f8d (main) · **Ficha:** [F18-recordatorio.md](../features/F18-recordatorio.md) v0.1
+- **Entorno:** copia local idéntica a la base real (migraciones 0001-0011) + web compilada; reloj del servidor movido para las fechas. Cómo repetirlo: `tests/verificacion/README.md`.
+- **Resultado:** 6 de 6 criterios pasan.
+
+| Criterio | Resultado | Evidencia |
+| --- | --- | --- |
+| F18-CA1 | PASA | asunto «⏳ Quedan muy pocos días para abrir tu chimenea»; 82 chimeneas cerradas de hace 3 días → 82 correos, sin repetir; la ya abierta no recibe |
+| F18-CA2 | PASA | la creada hace 2 horas no recibe |
+| F18-CA3 | PASA | botón /mi?o=recordatorio; pantalla: pide el código · el correo no lleva el código: entra sola solo si ya entró antes en ese navegador |
+| F18-CA4 | PASA | 29/12: {"enviados":0,"motivo":"fuera_de_fecha"}; 1/1: {"enviados":0,"motivo":"fuera_de_fecha"} |
+| F18-CA5 | PASA | sin clave 401 |
+| F18-CA6 | PASA | 30/12: {"enviados":80}; otra vez el 30: {"enviados":0,"motivo":"ya_hoy"}; 31/12: {"enviados":2} |

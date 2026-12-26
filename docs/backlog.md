@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.1 |
+| Versión | 1.2 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 |
@@ -22,8 +22,8 @@
 | F04 | Escena de la chimenea (6 paredes, repisa de 12, cesta, máximo 25) ([ficha](features/F04-escena.md), propuesta) | Con pantalla | Must | Construida |
 | F05 | Mi chimenea: entrar con código, «N de 12 uvas», cambiar pared, nombres ocultos ([ficha](features/F05-mi-chimenea.md), propuesta) | Con pantalla | Must | Construida |
 | F06 | Recuperar el código (enlace de un solo uso, 30 min) ([ficha](features/F06-recuperar-codigo.md), propuesta) | Con pantalla | Must | Construida |
-| F07 | Apertura del 1 de enero: campanadas, sobres uno a uno, cesta ([ficha](features/F07-apertura-1-enero.md) aprobada) | Con pantalla | Must | Construida |
-| F08 | PDF de recuerdo con todos los deseos ([ficha](features/F08-pdf-recuerdo.md) aprobada) | Con pantalla | Must | Construida |
+| F07 | Apertura del 1 de enero: campanadas, sobres uno a uno, cesta ([ficha](features/F07-apertura-1-enero.md) aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F08 | PDF de recuerdo con todos los deseos ([ficha](features/F08-pdf-recuerdo.md) aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
 | F09 | Correos: bienvenida y aviso del 1 de enero ([ficha](features/F09-correos.md), propuesta) | Solo datos | Must (bienvenida) / Should (aviso) | Construida |
 | F10 | Español e inglés ([ficha](features/F10-idiomas.md), propuesta) | Con pantalla | Must | Construida |
 | F11 | Privacidad, consentimiento, baja con un clic y preguntas frecuentes ([ficha](features/F11-privacidad.md), propuesta) | Con pantalla | Must | Construida |
@@ -58,6 +58,7 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 
 ## Historial
 
+- v1.2 (26/12/2026): F07 y F08 pasan a Verificada (informe de verificación); solo cambia el estado.
 - v1.1 (26/12/2026): F21 en Later (seguridad para 2028, D8 y D12).
 - v1.0 (26/12/2026): aprobado por Patricia (D5, D6).
 - v0.2 (26/12/2026): F18 pasa de Later a Now y se construye este año, a petición de Patricia (commit 74014fc).

@@ -1,0 +1,11 @@
+const { chromium } = require('playwright'); const L = require('./lib'); const fs = require('fs');
+(async () => { L.resetLimits(); const op = await L.crear('Lucía'); await L.sobre(op.slug); L.sql(`update chimeneas set unlock_override = now() - interval '1 hour' where slug='${op.slug}'`);
+ const br = await chromium.launch(); const ctx = await br.newContext({ locale: 'es-ES', timezoneId: 'Europe/Madrid' });
+ await ctx.clock.install({ time: new Date('2027-01-01T00:30:00Z') });
+ const p = await ctx.newPage(); await p.goto('http://localhost:3101/'); await p.waitForTimeout(1500);
+ const t1 = await p.locator('body').textContent();
+ L.rec('F13-CA1b', t1.includes('La chimenea de 2027 ya se ha apagado'), 'servidor y navegador en 01/01/2027 01:30 Madrid: la portada sale apagada sin ?vista');
+ await p.goto('http://localhost:3101/c/' + op.slug); await p.waitForTimeout(1500); const t2 = await p.locator('body').textContent();
+ L.rec('F13-CA6', t2.includes('Lucía ya está leyendo sus deseos. La chimenea de 2028 se enciende en diciembre: si quieres, te avisamos.') && await p.locator('input[type=email]').count() > 0, 'chimenea ajena abierta, ya en temporada cerrada: texto de 2028 y formulario «Avísame»');
+ await p.screenshot({ path: '/tmp/v/F13-ajena.png' });
+ fs.writeFileSync('/tmp/v/res-g4b.json', JSON.stringify(L.res, null, 1)); await br.close(); })();

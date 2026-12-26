@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Fecha | 26/12/2026 |
 | Estado | PROPUESTA |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · F01 · F05 · código en main |
@@ -26,7 +26,7 @@ Resuelve **P2**: sin compartir no hay sobres. La métrica norte (sobres recibido
 | Imagen vertical para historia de Instagram o estado, con el enlace escrito | |
 | Imagen cuadrada para descargar | |
 | Correo con asunto y mensaje | |
-| Mensaje para copiar y pegar | |
+| Mensaje para copiar y pegar, siempre a la vista (fuera de «Más opciones») | |
 | Marca de canal en el enlace (?d=wa, ig, correo, copia, nativo) | |
 
 ## 3. Reglas de negocio
@@ -84,3 +84,4 @@ Necesita F01. La parte de WhatsApp, menú del sistema e Instagram se comprueba e
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 0.2 | 26/12/2026 | Mensaje para copiar y pegar a la vista, pedido por Patricia (verificación) |

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Fecha | 26/12/2026 |
 | Estado | PROPUESTA |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · código en main |
@@ -38,11 +38,11 @@ Condición legal y de confianza para todo el producto.
 
 | ID | Dado… cuando… entonces… | Se comprueba |
 | --- | --- | --- |
-| F11-CA1 | /privacidad y /preguntas se ven en los dos idiomas y enlazan desde el pie | Pantalla |
+| F11-CA1 | /privacidad y /preguntas se ven en los dos idiomas; el pie de la portada enlaza «Preguntas frecuentes», y la política se enlaza desde las preguntas y desde cada formulario | Pantalla |
 | F11-CA2 | La política nombra a la responsable (Patricia Álvarez), el contacto hola@, cada dato, su base legal, sus plazos y los proveedores | Pantalla |
 | F11-CA3 | Cuando abre el enlace de baja, no se da de baja hasta pulsar el botón | Pantalla + sistema |
 | F11-CA4 | Cuando pulsa el botón, ve la confirmación, y su nombre y correo desaparecen de todas sus suscripciones; queda la prueba | Pantalla + sistema |
-| F11-CA5 | Con un enlace de baja inválido o ya usado, ve el aviso con el contacto hola@ | Pantalla |
+| F11-CA5 | Con un enlace de baja inválido, ve el aviso con el contacto hola@. Con uno ya usado, vuelve a ver «Listo, ya no te escribiremos» (la baja ya está hecha) | Pantalla |
 | F11-CA6 | La tarea de borrado existe y se ejecuta cada hora | Sistema |
 | F11-CA7 | Los formularios de crear, sobre y «Avísame» enlazan la política y piden confirmar 14 años o más | Pantalla |
 
@@ -71,3 +71,4 @@ Una suscripción de prueba (@example.com) con su enlace de baja.
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 0.2 | 26/12/2026 | CA1 y CA5 ajustados a lo construido tras verificar |

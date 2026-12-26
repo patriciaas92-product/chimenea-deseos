@@ -1,0 +1,83 @@
+const { chromium } = require('playwright');
+const L = require('./lib'); const { B, sql, api, rec, crear, sobre, resetLimits } = L;
+const fs = require('fs'); const { execSync } = require('child_process');
+const txt = (p) => p.locator('body').textContent();
+const mails = () => fs.readFileSync('/tmp/v/mails.jsonl', 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+const CRON = 'Bearer cron-local-0123456789-abcdefghijklmnop';
+const T = 'http://localhost:3101';
+const server = async (fake) => { execSync(`/tmp/v/start.sh 3101 ${fake}`); for (let i = 0; i < 40; i++) { await new Promise((r) => setTimeout(r, 500)); try { if ((await fetch(T + '/')).ok) return; } catch {} } };
+const cron = async (path, auth = CRON) => { const r = await fetch(T + path, { headers: auth ? { authorization: auth } : {} }); let j; try { j = await r.json(); } catch { j = null; } return { s: r.status, j }; };
+const ev = (tipo, dato) => +sql(`select count(*) from eventos where tipo='${tipo}'${dato ? ` and dato='${dato}'` : ''}`);
+(async () => {
+  resetLimits();
+  const br = await chromium.launch();
+  const ctx = await br.newContext({ locale: 'es-ES', timezoneId: 'Europe/Madrid' }); const p = await ctx.newPage();
+  // ---------- F09 bienvenida ----------
+  let n0 = mails().length; const a = await crear('Lucía', undefined, { news: true }); const b = await crear('Pablo', undefined, { news: false });
+  const ma = mails().slice(n0).find((m) => JSON.stringify(m.body).includes(a.email)); const mb = mails().slice(n0).find((m) => JSON.stringify(m.body).includes(b.email));
+  rec('F09-CA1', ma?.body.subject === '🔥 Tu chimenea está encendida. Guarda tu código' && ma.body.text.includes(a.code) && ma.body.text.includes(`/mi?o=bienvenida#c=${a.code}`) && ma.body.text.includes(`/c/${a.slug}`), `asunto «${ma?.body.subject}»; código, botón y enlace dentro`);
+  rec('F09-CA3', /\/baja\?t=/.test(JSON.stringify(ma.body)) && !/\/baja\?t=/.test(JSON.stringify(mb.body)), 'con casilla lleva baja; sin casilla no');
+  const btn = ma.body.html.match(/href="([^"]*\/mi\?o=bienvenida[^"]*)"/)?.[1].replace(/&amp;/g, '&');
+  const e0 = +sql(`select count(*) from eventos where tipo='desde_correo' and dato='bienvenida'`);
+  await p.goto(btn.replace(/^https?:\/\/[^/]+/, B)); await p.waitForTimeout(2500);
+  const e1 = +sql(`select count(*) from eventos where tipo='desde_correo' and dato='bienvenida'`);
+  rec('F09-CA2', (await txt(p)).includes('Tu chimenea') && e1 === e0 + 1, `entra sin código; eventos desde_correo/bienvenida ${e0}→${e1}`);
+  await p.route('**/api/crear', async (r) => { const res = await r.fetch(); const j = await res.json(); j.emailSent = false; r.fulfill({ response: res, json: j }); });
+  await p.goto(B + '/'); await p.getByRole('button', { name: /Crear mi chimenea/i }).first().click();
+  await p.locator('#nombre').fill('Sin correo'); await p.locator('#correo').fill(`fallo${Date.now()}@example.com`); await p.waitForTimeout(2100);
+  await p.getByRole('button', { name: /Encender mi chimenea/i }).click(); await p.getByText('Paso 2 de 2').waitFor();
+  const t4 = await txt(p);
+  rec('F09-CA4', !t4.includes('Te hemos enviado el código') && /[A-Z0-9]{4}-[A-Z0-9]{4}/.test(await p.locator('.code').textContent()), `sin «Te hemos enviado»; mensaje: «${t4.match(/No hemos podido enviar[^.]*\.|Guárdalo[^.]*\./)?.[0]}»`);
+  // ---------- F09 aviso 1/1 ----------
+  sql('delete from chimeneas'); resetLimits();
+  const abiertas = [];
+  for (let i = 0; i < 83; i++) { const c = await crear('D' + i, undefined, { lang: i === 0 ? 'en' : 'es' }); abiertas.push(c); if (i % 9 === 8) resetLimits(); }
+  resetLimits(); for (const c of abiertas.slice(0, 82)) await sobre(c.slug, 'Amiga', 'Feliz año');
+  sql(`update chimeneas set unlock_override = now() - interval '11 hours'`);
+  const cerrada = await crear('Cerrada'); await sobre(cerrada.slug, 'A', 'b');  // sigue cerrada: no debe recibir
+  await server('2027-01-01T11:00:00Z');
+  const sinClave = await cron('/api/cron/aviso-apertura', null), malaClave = await cron('/api/cron/aviso-apertura', 'Bearer otra');
+  n0 = mails().length; const ok0 = ev('correo_ok', 'apertura');
+  const d1 = await cron('/api/cron/aviso-apertura'); const batch1 = mails().slice(n0);
+  const items1 = batch1.flatMap((m) => Array.isArray(m.body) ? m.body : [m.body]);
+  const d1b = await cron('/api/cron/aviso-apertura');
+  sql(`update limites set at = at - interval '21 hours'`);
+  const d2 = await cron('/api/cron/aviso-apertura');
+  sql(`update limites set at = at - interval '21 hours'`);
+  const d3 = await cron('/api/cron/aviso-apertura');
+  const allItems = mails().slice(n0).flatMap((m) => Array.isArray(m.body) ? m.body : [m.body]);
+  const tos = allItems.map((x) => x.to?.[0] || x.to); const uniq = new Set(tos);
+  const sinSobre = abiertas[82].email; const enItem = allItems.find((x) => JSON.stringify(x.to).includes(abiertas[0].email));
+  rec('F09-CA5', items1[0]?.subject === '🎆 Tus deseos de 2027 ya se pueden abrir' && uniq.size === 82 && tos.length === 82 && !uniq.has(sinSobre) && !uniq.has(cerrada.email), `asunto «${items1[0]?.subject}»; 82 dueñas con sobres → ${tos.length} correos, ${uniq.size} distintas; sin sobres o aún cerrada: no reciben`);
+  rec('F09-CA6', d1.j?.enviados === 80 && d1b.j?.motivo === 'ya_hoy' && d2.j?.enviados === 2 && d3.j?.enviados === 0, `día 1: ${JSON.stringify(d1.j)}; otra vez el mismo día: ${JSON.stringify(d1b.j)}; día 2: ${JSON.stringify(d2.j)}; día 3: ${JSON.stringify(d3.j)}`);
+  rec('F09-CA7', sinClave.s === 401 && malaClave.s === 401, `sin clave ${sinClave.s}; clave mala ${malaClave.s}`);
+  rec('F09-CA8', ev('correo_ok', 'apertura') - ok0 === 82, `correo_ok/apertura +${ev('correo_ok', 'apertura') - ok0}`);
+  rec('F10-CA4b', /Your 2027 wishes|can now be opened/i.test(enItem?.subject || ''), `aviso en inglés: «${enItem?.subject}»`);
+  // ---------- F18 recordatorio ----------
+  sql('delete from chimeneas'); resetLimits();
+  const viejas = []; for (let i = 0; i < 82; i++) { viejas.push(await crear('R' + i, undefined, { lang: i === 0 ? 'en' : 'es' })); if (i % 9 === 8) resetLimits(); }
+  sql(`update chimeneas set created_at = now() - interval '3 days'`);
+  resetLimits(); const nueva = await crear('Nueva'); sql(`update chimeneas set created_at = now() - interval '2 hours' where slug='${nueva.slug}'`);
+  const abierta = await crear('Abierta'); sql(`update chimeneas set created_at = now() - interval '3 days', unlock_override = now() - interval '1 hour' where slug='${abierta.slug}'`);
+  await server('2026-12-29T11:00:00Z'); const fuera1 = await cron('/api/cron/recordatorio');
+  await server('2027-01-01T11:00:00Z'); const fuera2 = await cron('/api/cron/recordatorio');
+  await server('2026-12-30T11:00:00Z');
+  const sk = await cron('/api/cron/recordatorio', null);
+  n0 = mails().length; const r1 = await cron('/api/cron/recordatorio'); const r1b = await cron('/api/cron/recordatorio');
+  await server('2026-12-31T11:00:00Z'); sql(`update limites set at = at - interval '21 hours'`); const r2 = await cron('/api/cron/recordatorio');
+  const rItems = mails().slice(n0).flatMap((m) => Array.isArray(m.body) ? m.body : [m.body]);
+  const rTos = rItems.map((x) => JSON.stringify(x.to));
+  rec('F18-CA1', rTos.length === 82 && new Set(rTos).size === 82 && !rTos.some((x) => x.includes(abierta.email)), `asunto «${rItems[1]?.subject}»; 82 chimeneas cerradas de hace 3 días → ${rTos.length} correos, sin repetir; la ya abierta no recibe`);
+  rec('F18-CA2', !rTos.some((x) => x.includes(nueva.email)), 'la creada hace 2 horas no recibe');
+  rec('F18-CA4', fuera1.j?.motivo === 'fuera_de_fecha' && fuera2.j?.motivo === 'fuera_de_fecha', `29/12: ${JSON.stringify(fuera1.j)}; 1/1: ${JSON.stringify(fuera2.j)}`);
+  rec('F18-CA5', sk.s === 401, `sin clave ${sk.s}`);
+  rec('F18-CA6', r1.j?.enviados === 80 && r2.j?.enviados === 2, `30/12: ${JSON.stringify(r1.j)}; otra vez el 30: ${JSON.stringify(r1b.j)}; 31/12: ${JSON.stringify(r2.j)}`);
+  const ren = rItems.find((x) => JSON.stringify(x.to).includes(viejas[0].email));
+  rec('F10-CA4c', ren && !/chimenea/i.test(ren.subject), `recordatorio en inglés: «${ren?.subject}»`);
+  const rbtn = rItems[1].html.match(/href="([^"]*\/mi\?o=recordatorio[^"]*)"/)?.[1].replace(/&amp;/g, '&');
+  const q0 = +sql(`select count(*) from eventos where tipo='desde_correo' and dato='recordatorio'`);
+  const p3 = await (await br.newContext({ locale: 'es-ES' })).newPage(); await p3.goto((rbtn || '').replace(/^https?:\/\/[^/]+/, B)); await p3.waitForTimeout(2500);
+  rec('F18-CA3', rbtn && +sql(`select count(*) from eventos where tipo='desde_correo' and dato='recordatorio'`) === q0 + 1, `botón ${rbtn?.replace(/^https?:\/\/[^/]+/, '')}; pantalla: ${(await txt(p3)).includes('Tu chimenea') ? 'entra en su chimenea' : 'pide el código'}`);
+  fs.writeFileSync('/tmp/v/res-g3a.json', JSON.stringify(L.res, null, 1));
+  await br.close();
+})().catch((e) => { console.error(e); fs.writeFileSync('/tmp/v/res-g3a.json', JSON.stringify(L.res, null, 1)); process.exit(1); });
