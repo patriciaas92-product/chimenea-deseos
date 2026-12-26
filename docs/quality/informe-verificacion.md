@@ -2,7 +2,7 @@
 
 - **Versión:** 1.0 · **Fecha:** 26/12/2026 · **Estado:** PROPUESTA
 - **Commit probado:** c7e7f8d (main, publicado en producción)
-- **Se basa en:** fichas de `docs/features/` (F07 y F08 v1.0 aprobadas; el resto v0.1-0.2 propuestas), `docs/tech/data-model.md` v1.0, `docs/quality/seguridad.md` v2.0 y las verificaciones `docs/quality/F*-verificacion.md`.
+- **Se basa en:** fichas de `docs/features/` (F07 y F08 v1.0 aprobadas; el resto v1.0 aprobadas el 26/12, D21), `docs/tech/data-model.md` v1.0, `docs/quality/seguridad.md` v2.0 y las verificaciones `docs/quality/F*-verificacion.md`.
 - **Cómo se probó:** copia local de la base real (mismas migraciones; se comprobó que columnas y funciones coinciden con producción) y la web compilada, con Playwright. Para el 1 de enero, el 30/12 y el 31/12 se movió el reloj del servidor y del navegador. Los correos se capturaron sin enviarlos. En producción no se creó ningún dato de prueba.
 
 ## Resultado
@@ -11,23 +11,23 @@
 
 | Feature | Criterios | Resultado | Estado propuesto |
 | --- | --- | --- | --- |
-| F01 Crear | 14 | 14 pasan | Verificada al aprobar la ficha |
-| F02 Compartir | 10 | 10 pasan | Verificada al aprobar la ficha |
-| F03 Dejar un sobre | 15 | 15 pasan | Verificada al aprobar la ficha |
-| F04 Escena | 7 | 7 pasan | Verificada al aprobar la ficha |
-| F05 Mi chimenea | 11 | 11 pasan | Verificada al aprobar la ficha |
-| F06 Recuperar el código | 8 | 8 pasan (tras arreglo; confirmado en producción por Patricia) | Verificada al aprobar la ficha |
+| F01 Crear | 14 | 14 pasan | **Verificada** |
+| F02 Compartir | 10 | 10 pasan | **Verificada** |
+| F03 Dejar un sobre | 15 | 15 pasan | **Verificada** |
+| F04 Escena | 7 | 7 pasan | **Verificada** |
+| F05 Mi chimenea | 11 | 11 pasan | **Verificada** |
+| F06 Recuperar el código | 8 | 8 pasan (tras arreglo; confirmado en producción por Patricia) | **Verificada** |
 | F07 Apertura del 1/1 | 15 | 15 pasan | **Verificada** |
 | F08 PDF | 14 | 14 pasan (tras arreglo de texto) | **Verificada** |
-| F09 Correos | 9 | 9 pasan | Verificada al aprobar la ficha |
-| F10 Idiomas | 7 | 7 pasan | Verificada al aprobar la ficha |
-| F11 Privacidad | 7 | 7 pasan | Verificada al aprobar la ficha |
-| F12 Antiabuso | 6 | 6 pasan | Verificada al aprobar la ficha |
-| F13 Temporada cerrada | 8 | 8 pasan | Verificada al aprobar la ficha |
-| F14 Opinión | 6 | 6 pasan | Verificada al aprobar la ficha |
-| F15 Analítica y panel | 5 | 5 pasan | Verificada al aprobar la ficha |
-| F16 Vigilancia diaria | 3 | 2 pasan, 1 pendiente | Pendiente del primer parte |
-| F18 Recordatorio | 6 | 6 pasan | Verificada al aprobar la ficha |
+| F09 Correos | 9 | 9 pasan | **Verificada** |
+| F10 Idiomas | 7 | 7 pasan | **Verificada** |
+| F11 Privacidad | 7 | 7 pasan | **Verificada** |
+| F12 Antiabuso | 6 | 6 pasan | **Verificada** |
+| F13 Temporada cerrada | 8 | 8 pasan | **Verificada** |
+| F14 Opinión | 6 | 6 pasan | **Verificada** |
+| F15 Analítica y panel | 5 | 5 pasan | **Verificada** |
+| F16 Vigilancia diaria | 3 | 2 pasan, 1 pendiente | Aprobada; Verificada con el primer parte |
+| F18 Recordatorio | 6 | 6 pasan | **Verificada** |
 
 ## Fallos encontrados hoy y arreglados
 

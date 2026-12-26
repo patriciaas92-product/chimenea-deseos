@@ -22,3 +22,4 @@
 | D18 | 26/12/2026 | Aprobada la ficha F08 v1.0 (PDF de recuerdo) | Describe lo construido con 13 criterios verificables | — | F08-pdf-recuerdo.md |
 | D19 | 26/12/2026 | La trampa para robots mide en el navegador cuánto lleva abierto el formulario, en vez de comparar relojes (crear, sobre, Avísame) | Rechazaba a personas reales con el reloj adelantado | Dejarlo así | F01, F03, F13 |
 | D20 | 26/12/2026 | Límite de sobres por conexión y chimenea: de 6 a 15 al día | En Nochevieja toda la familia deja deseos desde el mismo wifi | Dejarlo en 6 | F03-dejar-sobre.md |
+| D21 | 26/12/2026 | Aprobadas las fichas F01-F06, F09-F16 y F18 v1.0 | Describen lo construido y su verificación salió en verde (150/151; F16-CA1 pendiente del primer parte) | Aprobar por grupos | informe-verificacion.md |

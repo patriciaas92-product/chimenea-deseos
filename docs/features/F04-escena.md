@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · código en main |
 | Restricciones que le afectan | RN1 12 + cesta hasta 25 · RN3 nombres ocultos |
 
@@ -75,3 +75,4 @@ Chimeneas de prueba con 0, 5, 13 y 15 sobres, una por pared.
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |

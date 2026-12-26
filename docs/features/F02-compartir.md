@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.2 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · F01 · F05 · código en main |
 | Restricciones que le afectan | R2 datos mínimos (la analítica de canal es anónima) |
 
@@ -85,3 +85,4 @@ Necesita F01. La parte de WhatsApp, menú del sistema e Instagram se comprueba e
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 0.2 | 26/12/2026 | Mensaje para copiar y pegar a la vista, pedido por Patricia (verificación) |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |

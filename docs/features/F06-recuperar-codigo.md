@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19 · F05 · seguridad.md v2.0 · código en main |
 | Restricciones que le afectan | R1 sin cuentas · no revelar qué correos tienen chimenea |
 
@@ -80,3 +80,4 @@ Necesita F01 y la llegada real del correo (Resend). Una chimenea con un correo d
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |

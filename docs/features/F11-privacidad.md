@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.2 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · código en main |
 | Restricciones que le afectan | R2 datos mínimos · RGPD · RN6 borrado 31/01/2027 y 31/01/2028 |
 
@@ -72,3 +72,4 @@ Una suscripción de prueba (@example.com) con su enlace de baja.
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 0.2 | 26/12/2026 | CA1 y CA5 ajustados a lo construido tras verificar |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |

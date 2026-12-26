@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19 · F01 · F07 v1.0 · código en main |
 | Restricciones que le afectan | R1 sin cuentas (se entra con el código) · RN3 nombres ocultos hasta el 1/1 · D9 código guardado en el navegador hasta «Salir» |
 
@@ -90,3 +90,4 @@ Necesita F01 y F03. Mismos datos de ejemplo que F07 («Lucía» con 3 sobres, «
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |

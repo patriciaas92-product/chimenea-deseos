@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.2 |
+| Versión | 1.3 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 |
@@ -16,23 +16,23 @@
 
 | ID | Feature | Tipo | Prioridad | Estado |
 | --- | --- | --- | --- | --- |
-| F01 | Crear chimenea (nombre, pared, correo, código privado) ([ficha](features/F01-crear-chimenea.md), propuesta) | Con pantalla | Must | Construida |
-| F02 | Compartir (móvil, WhatsApp, historia, imagen, correo, copiar) ([ficha](features/F02-compartir.md), propuesta) | Con pantalla | Must | Construida |
-| F03 | Dejar un sobre personalizado (tamaño, forma, color, acabado, lacre; deseo de 500) ([ficha](features/F03-dejar-sobre.md), propuesta) | Con pantalla | Must | Construida |
-| F04 | Escena de la chimenea (6 paredes, repisa de 12, cesta, máximo 25) ([ficha](features/F04-escena.md), propuesta) | Con pantalla | Must | Construida |
-| F05 | Mi chimenea: entrar con código, «N de 12 uvas», cambiar pared, nombres ocultos ([ficha](features/F05-mi-chimenea.md), propuesta) | Con pantalla | Must | Construida |
-| F06 | Recuperar el código (enlace de un solo uso, 30 min) ([ficha](features/F06-recuperar-codigo.md), propuesta) | Con pantalla | Must | Construida |
+| F01 | Crear chimenea (nombre, pared, correo, código privado) ([ficha](features/F01-crear-chimenea.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F02 | Compartir (móvil, WhatsApp, historia, imagen, correo, copiar) ([ficha](features/F02-compartir.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F03 | Dejar un sobre personalizado (tamaño, forma, color, acabado, lacre; deseo de 500) ([ficha](features/F03-dejar-sobre.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F04 | Escena de la chimenea (6 paredes, repisa de 12, cesta, máximo 25) ([ficha](features/F04-escena.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F05 | Mi chimenea: entrar con código, «N de 12 uvas», cambiar pared, nombres ocultos ([ficha](features/F05-mi-chimenea.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F06 | Recuperar el código (enlace de un solo uso, 30 min) ([ficha](features/F06-recuperar-codigo.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
 | F07 | Apertura del 1 de enero: campanadas, sobres uno a uno, cesta ([ficha](features/F07-apertura-1-enero.md) aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
 | F08 | PDF de recuerdo con todos los deseos ([ficha](features/F08-pdf-recuerdo.md) aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
-| F09 | Correos: bienvenida y aviso del 1 de enero ([ficha](features/F09-correos.md), propuesta) | Solo datos | Must (bienvenida) / Should (aviso) | Construida |
-| F10 | Español e inglés ([ficha](features/F10-idiomas.md), propuesta) | Con pantalla | Must | Construida |
-| F11 | Privacidad, consentimiento, baja con un clic y preguntas frecuentes ([ficha](features/F11-privacidad.md), propuesta) | Con pantalla | Must | Construida |
-| F12 | Antiabuso: límites de intentos y trampa para robots ([ficha](features/F12-antiabuso.md), propuesta) | Solo datos | Must | Construida |
-| F13 | Temporada cerrada y «Avísame» para 2028 ([ficha](features/F13-temporada-cerrada.md), propuesta) | Con pantalla | Should | Construida |
-| F14 | Opinión del 1 de enero con casilla para publicar ([ficha](features/F14-opinion.md), propuesta) | Con pantalla | Should | Construida |
-| F15 | Analítica anónima y panel privado de KPIs ([ficha](features/F15-analitica-panel.md), propuesta) | Medición | Should | Construida |
-| F16 | Vigilancia diaria de salud ([ficha](features/F16-vigilancia.md), propuesta) | Medición | Could | Construida |
-| F18 | Recordatorio del 30/12 a las dueñas (sin las creadas en las últimas 24 h) ([ficha](features/F18-recordatorio.md), propuesta) | Correo | Should | Construida (se activa al aplicar 0010) |
+| F09 | Correos: bienvenida y aviso del 1 de enero ([ficha](features/F09-correos.md), aprobada) | Solo datos | Must (bienvenida) / Should (aviso) | Verificada ([informe](quality/informe-verificacion.md)) |
+| F10 | Español e inglés ([ficha](features/F10-idiomas.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F11 | Privacidad, consentimiento, baja con un clic y preguntas frecuentes ([ficha](features/F11-privacidad.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F12 | Antiabuso: límites de intentos y trampa para robots ([ficha](features/F12-antiabuso.md), aprobada) | Solo datos | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F13 | Temporada cerrada y «Avísame» para 2028 ([ficha](features/F13-temporada-cerrada.md), aprobada) | Con pantalla | Should | Verificada ([informe](quality/informe-verificacion.md)) |
+| F14 | Opinión del 1 de enero con casilla para publicar ([ficha](features/F14-opinion.md), aprobada) | Con pantalla | Should | Verificada ([informe](quality/informe-verificacion.md)) |
+| F15 | Analítica anónima y panel privado de KPIs ([ficha](features/F15-analitica-panel.md), aprobada) | Medición | Should | Verificada ([informe](quality/informe-verificacion.md)) |
+| F16 | Vigilancia diaria de salud ([ficha](features/F16-vigilancia.md), aprobada) | Medición | Could | Aprobada |
+| F18 | Recordatorio del 30/12 a las dueñas (sin las creadas en las últimas 24 h) ([ficha](features/F18-recordatorio.md), aprobada) | Correo | Should | Verificada ([informe](quality/informe-verificacion.md)) |
 
 ## Now
 
@@ -58,6 +58,7 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 
 ## Historial
 
+- v1.3 (26/12/2026): fichas aprobadas (D21); todas Verificada salvo F16 (Aprobada, falta el primer parte).
 - v1.2 (26/12/2026): F07 y F08 pasan a Verificada (informe de verificación); solo cambia el estado.
 - v1.1 (26/12/2026): F21 en Later (seguridad para 2028, D8 y D12).
 - v1.0 (26/12/2026): aprobado por Patricia (D5, D6).

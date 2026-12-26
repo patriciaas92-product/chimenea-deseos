@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · código en main |
 | Restricciones que le afectan | R2 datos mínimos · límite gratuito de Resend (~100 al día, DU3) · RN8 |
 
@@ -71,3 +71,4 @@ Una chimenea con un correo de prueba al que se tenga acceso. El aviso del 1/1 se
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |

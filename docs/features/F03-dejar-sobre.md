@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.1 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19 · data-model v1.0 · F01 · código en main (becd297) |
 | Restricciones que le afectan | R1 sin cuentas (quien deja el sobre no se registra ni da su correo) · RN1 25 sobres · RN3 nombres ocultos · RN4 500 caracteres · RN5 no se borra |
 
@@ -106,3 +106,4 @@ Necesita F01. Correos @example.com, borrado después.
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
