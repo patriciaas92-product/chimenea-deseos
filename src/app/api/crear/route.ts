@@ -46,7 +46,7 @@ export async function POST(req: Request) {
       } else unsub = `${base}/baja?t=${token}`;
     }
     await config('chimenea', { wall, distintos: wall === 'madera' ? 0 : 1, toques: body.toques });
-    await evento('crear_ok', body.origen === 'tras_sobre' ? 'tras_sobre' : 'directo', lang, { req });
+    await evento('crear_ok', body.origen === 'tras_sobre' ? 'tras_sobre' : 'directo', lang, { req, canal: body.canal });
     const sent = await correoBienvenida({ to: email, lang, name, code, link, mine: `${base}/mi?o=bienvenida#c=${encodeURIComponent(code)}`, image: `${link}/imagen?lang=${lang}`, unsub });
     return Response.json({ slug, code, link, emailSent: sent });
   }

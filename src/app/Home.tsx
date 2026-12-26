@@ -6,7 +6,7 @@ import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
 import { Honeypot } from '@/components/Honeypot';
 import { Aviso, useTemporadaCerrada } from '@/components/Aviso';
-import { trackOnce } from '@/lib/track';
+import { trackOnce, canal } from '@/lib/track';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
 import { WALLS, MAX_NAME, type Sobre, type Wall } from '@/lib/catalogo';
@@ -66,7 +66,7 @@ export function Home() {
       const res = await fetch('/api/crear', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current, ms: Date.now() - t0.current, origen: dejoSobre() ? 'tras_sobre' : 'directo', toques: toquesPared.current }),
+        body: JSON.stringify({ name, wall, email, news, tz, lang, web, t0: t0.current, ms: Date.now() - t0.current, origen: dejoSobre() ? 'tras_sobre' : 'directo', canal: canal(), toques: toquesPared.current }),
       });
       if (res.status === 410) {
         window.location.reload(); // la temporada acaba de terminar: se enseña la portada de «hasta diciembre»

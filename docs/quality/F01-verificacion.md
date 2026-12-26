@@ -21,3 +21,5 @@
 | F01-CA12 | PASA | campo trampa: 400; 0,8 s: 400; reloj +5 min y 30 s escribiendo: 200 |
 | F01-CA13 | PASA | servidor simulado con error 500 |
 | F01-CA14 | PASA | evento crear_ok con dato tras_sobre +1 |
+
+**Nota 26/12 18:10 (D34, F01 v1.1):** crear_ok guarda el canal. En local: desde la web tras dejar un sobre → crear_ok tras_sobre con canal «directo»; por API con canal «ig» → «ig»; con un canal inventado → vacío (lo filtra la base). g1 13/13 y g1b 35/35.

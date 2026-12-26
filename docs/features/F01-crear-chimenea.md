@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
-| Estado | APROBADO |
-| Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D18 · data-model v1.0 · código en main (a8c5c48) |
+| Estado | APROBADO (1.0: D21; 1.1: D34) |
+| Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D18, D34 · data-model v1.0 · código en main (a8c5c48) |
 | Restricciones que le afectan | R1 sin cuentas · R2 datos mínimos (nombre y correo) · RN6 borrado 31/01/2027 · RN7 no se crean desde el 1/1 |
 
 > **Ficha a posteriori.** Describe lo que hace hoy el código publicado. Lo que no hace bien está en «Abierto».
@@ -78,7 +78,7 @@ Es la puerta de **P1**: sin chimenea no hay dónde dejar los deseos. También al
 | --- | --- | --- |
 | EV01 portada | Primera vista de la portada en ese navegador | — |
 | EV02 crear_inicio | Pulsa «Crear mi chimenea» | — |
-| EV03 crear_ok | Chimenea creada | directo / tras_sobre, idioma |
+| EV03 crear_ok | Chimenea creada | directo / tras_sobre, idioma, canal de llegada (wa, ig, correo, copia, nativo o directo; D34) |
 
 ## 8. Para probarla
 
@@ -102,3 +102,4 @@ No depende de otras features. Todo con correos @example.com, borrados después.
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
+| 1.1 | 26/12/2026 | crear_ok guarda también el canal de llegada (D34) |
