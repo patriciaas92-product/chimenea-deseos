@@ -14,3 +14,4 @@
 | D10 | 26/12/2026 | Textos que superan el máximo dan error en vez de recortarse (S5.3) | No perder parte de un texto sin avisar | Dejar el recorte | commit f5a3ace |
 | D11 | 26/12/2026 | CSP con object-src 'none', base-uri 'self' y form-action 'self' (S6.1) | Red de seguridad ante código colado, sin efecto visible | Dejar solo frame-ancestors | commit f5a3ace |
 | D12 | 26/12/2026 | Cerradas anular_novedades y limite sin validación propia (S3.4). Blindarlas, para 2028 | Ya solo las llama el servidor; validar ahora podría bloquear altas y códigos si falla | Añadir comprobaciones en SQL ya | seguridad.md |
+| D13 | 26/12/2026 | Aprobado el modelo de datos v1.0 (documentado a posteriori desde la base real) | Encaja con las migraciones 0001-0011; las reglas clave las garantiza la base | — | data-model.md |

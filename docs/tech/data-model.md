@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.2 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.0 · problem.md v1.0 · migraciones 0001-0011 |
 | Restricciones que le afectan | R1 a R5 (problem.md): sin cuentas, datos mínimos, borrado 31/01/2027 y 31/01/2028, deseos ocultos hasta el 1/1 |
 
@@ -133,3 +133,4 @@ El código en claro · IP en claro (solo HMAC para límites y consentimiento) ·
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta: modelo leído de la base real tras aplicar 0009-0011 |
 | 0.2 | 26/12/2026 | DP1 resuelta (D7) |
+| 1.0 | 26/12/2026 | Aprobado por Patricia (D13). Sin copia de seguridad (plan gratis): asumido para el MVP; si en 2028 hay cuentas, rehacer |
