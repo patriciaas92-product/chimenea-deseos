@@ -23,7 +23,7 @@ export function Opinion({ nombre }: { nombre: string }) {
     const r = await fetch('/api/opinion', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ texto, nombre: name, publicar, lang, web, t0: t0.current }),
+      body: JSON.stringify({ texto, nombre: name, publicar, lang, web, t0: t0.current, ms: Date.now() - t0.current }),
     }).catch(() => null);
     setEstado(r?.ok ? 'ok' : 'error');
   };
