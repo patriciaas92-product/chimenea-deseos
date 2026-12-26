@@ -12,3 +12,5 @@
 | F15-CA3 | PASA | sin clave 401; clave mala 401; buena 200 |
 | F15-CA4 | PASA | secciones: Salud de hoy, Embudo de quien crea (con factor K), Embudo de quien visita, Por dónde comparten, Por dónde llegan, Móvil u ordenador, Personalización, El 1 de enero, Opiniones (captura panel.png) |
 | F15-CA5 | PASA | 35 de 35 contadores de eventos iguales a la consulta directa; chimeneas 90, sobres 6, con sobre 4, con 12: iguales en panel y base |
+
+**Nota 26/12 17:27 (bc7a913):** /p añade `utm_content` con el origen ya validado (web, correo, pdf u otro). Comprobado en local los 4 casos (302 con utm_content correcto y evento portfolio igual que antes) y en producción /p?o=pdf → utm_content=pdf.
