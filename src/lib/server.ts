@@ -42,8 +42,12 @@ export function siteUrl(req?: Request) {
 export const validEmail = (s: unknown): s is string =>
   typeof s === 'string' && s.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.trim());
 
-export const cleanText = (s: unknown, max: number) =>
-  typeof s === 'string' ? s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max) : '';
+/** Texto limpio de caracteres de control. Si se pasa del máximo devuelve '' (la ruta responde 400): nunca se recorta en silencio. */
+export const cleanText = (s: unknown, max: number) => {
+  if (typeof s !== 'string') return '';
+  const t = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+  return [...t].length > max ? '' : t;
+};
 
 /** IP de quien hace la petición (Vercel la pone en x-forwarded-for). */
 export function ipDe(req: Request) {
