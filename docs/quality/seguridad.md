@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Versión | **2.1** |
-| Estado | **PROPUESTA** (pendiente de revisión de la PM) |
+| Estado | **APROBADO** (D26) |
 | Modo | **Pre-producción** (todos los controles, todo el proyecto) |
 | Rama | `main` |
 | Commit probado | `6a8c08a` (es también el despliegue de producción actual en Vercel, `dpl_33r2…FbT`) |
