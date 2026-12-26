@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 |
@@ -58,6 +58,7 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 
 ## Historial
 
+- v1.1 (26/12/2026): F21 en Later (seguridad para 2028, D8 y D12).
 - v1.0 (26/12/2026): aprobado por Patricia (D5, D6).
 - v0.2 (26/12/2026): F18 pasa de Later a Now y se construye este año, a petición de Patricia (commit 74014fc).
 
