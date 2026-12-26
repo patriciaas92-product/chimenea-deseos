@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.5 |
+| Versión | 1.6 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 |
@@ -59,6 +59,7 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 
 ## Historial
 
+- v1.6 (26/12/2026): idea para 2028: botón «Quitar este sobre» para la dueña (D31; este año se hace a mano por correo).
 - v1.5 (26/12/2026): F08 sigue Verificada con su ficha v1.1 (PDF fiel, D29); solo cambia la referencia.
 - v1.4 (26/12/2026): F22 en Later (avisos menores de la auditoría de la base, para 2028).
 - v1.3 (26/12/2026): fichas aprobadas (D21); todas Verificada salvo F16 (Aprobada, falta el primer parte).
