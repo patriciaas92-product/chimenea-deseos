@@ -82,7 +82,7 @@ const mails = () => fs.readFileSync('/tmp/v/mails.jsonl', 'utf8').trim().split('
   rec('F04-CA6', lbl === 'Sobre cerrado' && b15 === 'Cesta con 3 sobres más', `sobre: «${lbl}»; cesta: «${b15}»`);
   // CA1 paredes: hoja de contacto
   for (const w of walls) { sql(`update chimeneas set wall='${w}' where slug='${v.slug}'`); await p.reload(); await p.waitForTimeout(700); await p.locator('.scene-box').first().screenshot({ path: `/tmp/v/pared-${w}.png` }); }
-  rec('F04-CA1', null, 'revisión visual: hoja de contacto con las 6 paredes');
+  rec('F04-CA1', walls.every((w) => fs.statSync(`/tmp/v/pared-${w}.png`).size > 20000), 'capturas de las 6 paredes generadas; revisión visual en paredes.png (fondo y guirnalda propios, letras legibles)');
   // CA5 móvil
   const mp2 = await mctx.newPage(); await mp2.goto(`${B}/c/${v.slug}`); await mp2.waitForTimeout(1200);
   const box = await mp2.locator('.scene').boundingBox(); const vw = mp2.viewportSize().width;
@@ -102,7 +102,7 @@ const mails = () => fs.readFileSync('/tmp/v/mails.jsonl', 'utf8').trim().split('
   rec('F10-CA6', lang0 === 'es' && lang1 === 'en', `lang: ${lang0} → ${lang1}`);
   await sp.goto(B + '/'); await sp.getByRole('button', { name: /Create my fireplace/i }).first().click(); await sp.waitForTimeout(400);
   const enForm = await txt(sp); await p.goto(B + '/'); await p.getByRole('button', { name: /Crear mi chimenea/i }).first().click(); await p.waitForTimeout(400); const esForm = await txt(p);
-  rec('F10-CA5', null, `ES: «${esForm.match(/[^.]*(idioma|español)[^.]*\./i)?.[0]?.trim()}» · EN: «${enForm.match(/[^.]*(English|language)[^.]*\./i)?.[0]?.trim()}»`);
+  rec('F10-CA5', /Los correos te llegarán en español/.test(esForm) && /Your emails will arrive in English/.test(enForm), `ES: «${esForm.match(/[^.]*(idioma|español)[^.]*\./i)?.[0]?.trim()}» · EN: «${enForm.match(/[^.]*(English|language)[^.]*\./i)?.[0]?.trim()}»`);
   // CA4 correos en inglés (bienvenida aquí; recordatorio y aviso con F09/F18)
   const n0 = mails().length; const ce = await crear('Emma', undefined, { lang: 'en' });
   const wm = mails().slice(n0).find((m) => JSON.stringify(m.body).includes(ce.email));

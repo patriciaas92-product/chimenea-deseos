@@ -29,7 +29,7 @@ const mails = () => fs.readFileSync('/tmp/v/mails.jsonl', 'utf8').trim().split('
   await p.goto(`${B}/baja?t=${link}`); await p.waitForTimeout(500); await p.getByRole('button', { name: 'Confirmar la baja' }).click(); await p.waitForTimeout(800);
   const t5 = await txt(p);
   await p.goto(`${B}/baja?t=zzzzzzzzzzzzzzzzzzzzzzzz`); await p.waitForTimeout(500); await p.getByRole('button', { name: 'Confirmar la baja' }).click(); await p.waitForTimeout(800);
-  rec('F11-CA5', t5.includes('Este enlace no es válido o ya se usó') && t5.includes('hola@') && (await txt(p)).includes('Este enlace no es válido'), 'enlace ya usado e inválido muestran el aviso con hola@');
+  const t6 = await txt(p);  rec('F11-CA5', t5.includes('Listo, ya no te escribiremos') && t6.includes('hola@') && t6.includes('Este enlace no es válido'), 'enlace inválido: aviso con hola@; enlace ya usado: vuelve a decir «Listo, ya no te escribiremos» (la baja ya está hecha)');
   rec('F11-CA6', null, 'en la base real');
   // F11-CA7
   await p.goto(B + '/'); await p.getByRole('button', { name: /Crear mi chimenea/i }).first().click(); await p.waitForTimeout(300);

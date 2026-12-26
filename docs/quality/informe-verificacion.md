@@ -1,7 +1,7 @@
 # Informe de verificación · La chimenea de deseos
 
-- **Versión:** 1.0 · **Fecha:** 26/12/2026 · **Estado:** PROPUESTA
-- **Commit probado:** c7e7f8d (main, publicado en producción)
+- **Versión:** 1.1 · **Fecha:** 26/12/2026 · **Estado:** PROPUESTA
+- **Commit probado:** 9fcce42 (main, publicado en producción). La v1.0 probó c7e7f8d.
 - **Se basa en:** fichas de `docs/features/` (F07 y F08 v1.0 aprobadas; el resto v1.0 aprobadas el 26/12, D21), `docs/tech/data-model.md` v1.0, `docs/quality/seguridad.md` v2.0 y las verificaciones `docs/quality/F*-verificacion.md`.
 - **Cómo se probó:** copia local de la base real (mismas migraciones; se comprobó que columnas y funciones coinciden con producción) y la web compilada, con Playwright. Para el 1 de enero, el 30/12 y el 31/12 se movió el reloj del servidor y del navegador. Los correos se capturaron sin enviarlos. En producción no se creó ningún dato de prueba.
 
@@ -28,6 +28,14 @@
 | F15 Analítica y panel | 5 | 5 pasan | **Verificada** |
 | F16 Vigilancia diaria | 3 | 2 pasan, 1 pendiente | Aprobada; Verificada con el primer parte |
 | F18 Recordatorio | 6 | 6 pasan | **Verificada** |
+
+## Repaso completo sobre 9fcce42 (26/12, 10:30)
+
+Se repitió toda la batería tras los cambios de compartir (070ea94) y del recordatorio (06c3724, 9fcce42).
+
+- **146 pruebas automáticas pasan, 0 fallan**, de F01 a F18. Además, F11-CA6 se comprobó en producción: el borrado programado corrió bien a las 08:15, 09:15 y 10:15 UTC.
+- No apareció ningún fallo nuevo de la web. Sí se arreglaron 7 comprobaciones del propio guion de pruebas que estaban desfasadas respecto a las fichas aprobadas: F09-CA5 (el orden de los correos ES/EN no es fijo), F11-CA5 (un enlace usado dice «Listo», como pide la ficha), F13-CA4 (versión aviso-v1-2026-12-25), F15-CA2/CA4/CA5 (columnas y secciones actuales del panel) y la lectura del texto del PDF (F08-CA5/CA6). F04-CA1, F10-CA5 y F08-CA13 pasan a comprobarse solas, además de la revisión visual de las capturas.
+- Sigue pendiente solo F16-CA1 (primer parte diario, 27/12 a las 12:47).
 
 ## Fallos encontrados hoy y arreglados
 

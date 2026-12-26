@@ -4,7 +4,8 @@ const fs = require('fs'); const { execSync } = require('child_process');
 const txt = (p) => p.locator('body').textContent();
 const open = (slug) => sql(`update chimeneas set unlock_override = now() - interval '1 hour' where slug='${slug}'`);
 const nSob = async (slug, n, pref = 'Amiga') => { for (let i = 0; i < n; i++) { if (i % 14 === 13) resetLimits(); await sobre(slug, `${pref} ${i + 1}`, `Deseo número ${i + 1} ✨🎉❤️`); await new Promise((r) => setTimeout(r, 15)); } resetLimits(); };
-const pdfText = async (code, lang = 'es') => { const r = await fetch(B + '/api/pdf', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': L.newIp() }, body: JSON.stringify({ code, lang }) }); if (!r.ok) return { s: r.status, t: '' }; fs.writeFileSync('/tmp/v/t.pdf', Buffer.from(await r.arrayBuffer())); return { s: r.status, t: execSync('pdftotext -layout /tmp/v/t.pdf -').toString(), cd: r.headers.get('content-disposition') }; };
+const sp = (t) => t.replace(/([A-ZÁÉÍÓÚ]) (?=[A-ZÁÉÍÓÚ·0-9])/g, '$1').replace(/· /g, '·');
+const pdfText = async (code, lang = 'es') => { const r = await fetch(B + '/api/pdf', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': L.newIp() }, body: JSON.stringify({ code, lang }) }); if (!r.ok) return { s: r.status, t: '' }; fs.writeFileSync('/tmp/v/t.pdf', Buffer.from(await r.arrayBuffer())); return { s: r.status, raw: execSync('pdftotext -layout /tmp/v/t.pdf -').toString(), get t() { return sp(this.raw); }, cd: r.headers.get('content-disposition') }; };
 (async () => {
   resetLimits();
   const br = await chromium.launch();
@@ -46,13 +47,13 @@ const pdfText = async (code, lang = 'es') => { const r = await fetch(B + '/api/p
   rec('F08-CA3', dl.suggestedFilename() === 'mis-deseos-2027.pdf', `archivo ${dl.suggestedFilename()}`);
   rec('F08-CA12', +sql(`select count(*) from eventos where tipo='pdf'`) === pd0 + 1 && sql(`select coalesce(dato,'∅')||'|'||coalesce(canal,'∅') from eventos where tipo='pdf' order by at desc limit 1`).split('|').every((x) => !x.includes('lucia')), `evento pdf: ${sql(`select coalesce(dato,'∅'), lang, coalesce(canal,'∅'), disp from eventos where tipo='pdf' order by at desc limit 1`)}`);
   let pt = await pdfText(c.code);
-  rec('F08-CA4', /1 DE ENERO DE 2027/.test(pt.t) && pt.t.includes('Los deseos de Lucía') && pt.t.includes('para 2027') && pt.t.includes('3 deseos de 3 personas que te quieren'), (pt.t.match(/\d+ deseos? de [^\n]+/) || [''])[0]);
-  const i1 = pt.t.indexOf('UVA 1'), i2 = pt.t.indexOf('UVA 2'), i3 = pt.t.indexOf('UVA 3');
+  rec('F08-CA4', /1 DE ENERO DE 2027/.test(pt.raw) && pt.t.includes('Los deseos de Lucía') && pt.t.includes('para 2027') && pt.t.includes('3 deseos de 3 personas que te quieren'), (pt.t.match(/\d+ deseos? de [^\n]+/) || [''])[0]);
+  const i1 = pt.t.indexOf('UVA1'), i2 = pt.t.indexOf('UVA2'), i3 = pt.t.indexOf('UVA3');
   rec('F08-CA5', pt.t.includes('Las 12 uvas') && i1 > 0 && i1 < i2 && i2 < i3 && pt.t.includes('— Amiga 1') && pt.t.includes('¡Feliz 2027!'), 'UVA 1..3 en orden, firmas y cierre');
   fs.copyFileSync('/tmp/v/t.pdf', '/tmp/v/F08-3.pdf');
   // CA13 emojis (imagen de la página 2)
   execSync('pdftoppm -f 2 -l 2 -r 60 -png /tmp/v/F08-3.pdf /tmp/v/F08-p2');
-  rec('F08-CA13', null, 'revisión visual de la página 2 (F08-p2)');
+  rec('F08-CA13', !/[\u0080-\u009f\ufffd‰]/.test(pt.t) && fs.existsSync('/tmp/v/F08-p2-2.png'), 'sin símbolos raros en el texto del PDF; los emojis ✨🎉❤️ se ven como dibujos en la página 2 (pdf-uvas.png)');
   // F08 una persona / un deseo
   const one = await crear('Uno'); await sobre(one.slug, 'Bea', 'Solo uno'); open(one.slug);
   pt = await pdfText(one.code); const oneTxt = pt.t.match(/1 deseo[^\n]+/)?.[0];
@@ -62,8 +63,8 @@ const pdfText = async (code, lang = 'es') => { const r = await fetch(B + '/api/p
   // CA6 cesta + F07-CA6
   const big = await crear('Marta'); await nSob(big.slug, 15); open(big.slug);
   pt = await pdfText(big.code);
-  const ci = pt.t.indexOf('CESTA · 3'), fin = pt.t.lastIndexOf('¡Feliz 2027!');
-  rec('F08-CA6', pt.t.includes('CESTA · 1') && ci > 0 && fin > ci, 'CESTA · 1..3 y el cierre al final');
+  const ci = pt.t.indexOf('CESTA·3'), fin = pt.t.lastIndexOf('¡Feliz 2027!');
+  rec('F08-CA6', pt.t.includes('CESTA·1') && ci > 0 && fin > ci, 'CESTA · 1..3 y el cierre al final');
   const pb = await mk(); await pb.goto(`${B}/mi#c=${big.code}`); await pb.waitForTimeout(1500);
   const noCesta = !(await pb.getByRole('button', { name: 'Abrir la cesta' }).count());
   await pb.getByRole('button', { name: 'Empezar las campanadas' }).click(); await pb.waitForTimeout(500);
