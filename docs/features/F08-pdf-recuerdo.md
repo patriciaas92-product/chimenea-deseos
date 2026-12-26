@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 0.3 |
+| Versión | 1.0 |
 | Fecha | 26/12/2026 |
-| Estado | PROPUESTA |
+| Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D15 · F07 v1.0 · código en main (fb904bb) |
 | Restricciones que le afectan | R1 sin cuentas (solo con el código) · RN2 solo desde la apertura · RN6 borrado el 31/01/2027 |
 
@@ -105,3 +105,4 @@ Necesita F07 y la apertura forzada de prueba, con los mismos datos de ejemplo de
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 0.2 | 26/12/2026 | CA13 arreglado (D16) |
 | 0.3 | 26/12/2026 | PDF solo al abrir todos los sobres (D17) |
+| 1.0 | 26/12/2026 | Aprobada por Patricia (D18) |

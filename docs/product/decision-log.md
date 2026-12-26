@@ -19,3 +19,4 @@
 | D15 | 26/12/2026 | Aprobada la ficha F07 v1.0 (apertura del 1 de enero) | Describe lo construido con 15 criterios verificables | — | F07-apertura-1-enero.md |
 | D16 | 26/12/2026 | Emojis del PDF dibujados como imágenes (F08-CA13) | El PDF es el recuerdo que se guarda y salían símbolos raros | Quitarlos del PDF; dejarlo así | F08-pdf-recuerdo.md |
 | D17 | 26/12/2026 | El PDF solo se ofrece cuando se han abierto todos los sobres (sustituye el enlace pequeño previo del 22/12) | Que nadie se destripe la sorpresa leyendo el PDF antes | Mantener el enlace pequeño | F08-pdf-recuerdo.md |
+| D18 | 26/12/2026 | Aprobada la ficha F08 v1.0 (PDF de recuerdo) | Describe lo construido con 13 criterios verificables | — | F08-pdf-recuerdo.md |

@@ -23,7 +23,7 @@
 | F05 | Mi chimenea: entrar con código, «N de 12 uvas», cambiar pared, nombres ocultos | Con pantalla | Must | Construida |
 | F06 | Recuperar el código (enlace de un solo uso, 30 min) | Con pantalla | Must | Construida |
 | F07 | Apertura del 1 de enero: campanadas, sobres uno a uno, cesta ([ficha](features/F07-apertura-1-enero.md) aprobada) | Con pantalla | Must | Construida |
-| F08 | PDF de recuerdo con todos los deseos ([ficha](features/F08-pdf-recuerdo.md), propuesta) | Con pantalla | Must | Construida |
+| F08 | PDF de recuerdo con todos los deseos ([ficha](features/F08-pdf-recuerdo.md) aprobada) | Con pantalla | Must | Construida |
 | F09 | Correos: bienvenida y aviso del 1 de enero | Solo datos | Must (bienvenida) / Should (aviso) | Construida |
 | F10 | Español e inglés | Con pantalla | Must | Construida |
 | F11 | Privacidad, consentimiento, baja con un clic y preguntas frecuentes | Con pantalla | Must | Construida |
