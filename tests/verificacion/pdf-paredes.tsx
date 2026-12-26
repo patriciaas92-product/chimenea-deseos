@@ -2,6 +2,8 @@
 // Uso: mkdir -p /tmp/pdf-paredes y npx tsx con un tsconfig que mapee "server-only" a un módulo vacío (ver README).
 import { writeFileSync } from 'fs';
 import { deseosPdf } from '../../src/lib/pdf';
+import type { Chimenea } from '../../src/lib/catalogo';
+import type { Lang } from '../../src/lib/i18n';
 const walls = ['madera','ladrillo','vichy','rayas','universo','fiesta'] as const;
 const colors = ['crema','rosa','terracota','burdeos','mostaza','salvia','noche','lavanda'];
 const seals = ['corazon','estrella','flor','ninguno'];
@@ -14,8 +16,9 @@ const sc = ['rojo','dorado','verde'];
       size: i % 3 === 0 ? 'pequeno' : 'grande', shape: i % 2 ? 'cuadrado' : 'rect', color: colors[(i + wi) % 8],
       finish: ['liso', 'estampado', 'satinado'][i % 3], seal: seals[i % 4], seal_color: sc[i % 3], created_at: '2026-12-26',
     }));
-    const ch: any = { slug: 'x', owner_name: 'Lucía', wall, sobres, tz: 'Europe/Madrid' };
-    for (const lang of (wi === 0 ? ['es', 'en'] : ['es']) as const) {
+    const ch = { slug: 'x', owner_name: 'Lucía', wall, sobres, tz: 'Europe/Madrid' } as unknown as Chimenea;
+    const langs: Lang[] = wi === 0 ? ['es', 'en'] : ['es'];
+    for (const lang of langs) {
       const buf = await deseosPdf(ch, lang, 'https://chimeneadedeseos.app');
       writeFileSync(`/tmp/pdf-paredes/${wall}-${lang}.pdf`, buf);
       console.log(wall, lang, buf.length);
