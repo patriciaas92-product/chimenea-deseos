@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLang } from '@/components/Lang';
@@ -13,7 +13,12 @@ export function Recuperar() {
   const [state, setState] = useState<'listo' | 'creando' | 'hecho' | 'malo'>('listo');
   const [code, setCode] = useState('');
 
+  // El enlace se lee una sola vez. Al quitarlo de la barra de direcciones, Next vuelve a avisar
+  // con los parámetros ya vacíos: si se leyera otra vez, el enlace bueno parecería caducado.
+  const leido = useRef(false);
   useEffect(() => {
+    if (leido.current) return;
+    leido.current = true;
     const tk = params.get('t') || '';
     setToken(tk);
     if (!tk) setState('malo');
