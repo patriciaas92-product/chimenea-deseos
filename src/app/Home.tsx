@@ -134,6 +134,7 @@ export function Home() {
             <button type="button" className="link-btn" onClick={() => setStep('portada')}>{t('volver')}</button>
             <div className="kicker" style={{ marginTop: 18 }}>{t('paso1')}</div>
             <h1 className="h1">{t('enciende')}</h1>
+            <p className="lead">{t('enciendeLead')}</p>
 
             <label className="label" htmlFor="nombre">{t('tuNombre')}</label>
             <input id="nombre" className="input" value={name} maxLength={MAX_NAME} autoComplete="given-name" placeholder={t('nombrePh')} onChange={(e) => setName(e.target.value)} />

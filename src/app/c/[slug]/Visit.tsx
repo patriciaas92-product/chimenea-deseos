@@ -127,7 +127,7 @@ export function Visit() {
             <Honeypot value={web} onChange={setWeb} />
             <div className="kicker">{n >= 12 ? t('uvasCompletas', { n }) : t('nDe12', { n })}</div>
             <h1 className="h1">{t('dejaTuDeseo', { name: ch.owner_name })}</h1>
-            <p className="lead">{t('eligeSobre')}</p>
+            <p className="lead">{t('eligeSobre', { name: ch.owner_name })}</p>
 
             <div className="preview" aria-hidden="true"><Envelope e={look} scale={1.7} /></div>
 

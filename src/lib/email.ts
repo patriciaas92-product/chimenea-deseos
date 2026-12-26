@@ -36,7 +36,7 @@ const T = {
     imgCap: 'Tu chimenea, con la pared que elegiste',
     code: 'Tu código privado',
     cta: 'Ver cómo va mi chimenea',
-    opens: 'Los sobres se abren el 1 de enero a las 00:00.',
+    opens: 'Los sobres se abren el 1 de enero a las 00:00. Después podrás descargarlos todos en un PDF para conservarlos.',
     how: 'Cómo funciona',
     steps: (link: string) => [
       `Comparte tu enlace: ${link}`,
@@ -88,7 +88,7 @@ const T = {
     imgCap: 'Your fireplace, with the wallpaper you chose',
     code: 'Your private code',
     cta: 'See how my fireplace is doing',
-    opens: 'The envelopes open on 1 January at 00:00.',
+    opens: 'The envelopes open on 1 January at 00:00. Afterwards you can download them all as a PDF to keep.',
     how: 'How it works',
     steps: (link: string) => [
       `Share your link: ${link}`,
