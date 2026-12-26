@@ -1,13 +1,13 @@
 # Informe de verificación · La chimenea de deseos
 
-- **Versión:** 1.2 · **Fecha:** 26/12/2026 · **Estado:** APROBADO (D23)
+- **Versión:** 1.3 · **Fecha:** 26/12/2026 · **Estado:** PROPUESTA (la v1.2 está APROBADA, D23; la v1.3 solo añade el repaso de F08 v1.1)
 - **Commit probado:** 9fcce42 (main, publicado en producción). La v1.0 probó c7e7f8d.
-- **Se basa en:** fichas de `docs/features/` (F07 y F08 v1.0 aprobadas; el resto v1.0 aprobadas el 26/12, D21; F09 v1.1 y F18 v1.2 con las tandas de D24), `docs/tech/data-model.md` v1.1, `docs/quality/seguridad.md` v2.1 (repaso de los cambios, sin hallazgos críticos, altos ni medios) y las verificaciones `docs/quality/F*-verificacion.md`.
+- **Se basa en:** fichas de `docs/features/` (F07 v1.0 y F08 v1.1 aprobadas, D18 y D29; el resto v1.0 aprobadas el 26/12, D21; F09 v1.1 y F18 v1.2 con las tandas de D24), `docs/tech/data-model.md` v1.1, `docs/quality/seguridad.md` v2.1 (repaso de los cambios, sin hallazgos críticos, altos ni medios) y las verificaciones `docs/quality/F*-verificacion.md`.
 - **Cómo se probó:** copia local de la base real (mismas migraciones; se comprobó que columnas y funciones coinciden con producción) y la web compilada, con Playwright. Para el 1 de enero, el 30/12 y el 31/12 se movió el reloj del servidor y del navegador. Los correos se capturaron sin enviarlos. En producción no se creó ningún dato de prueba.
 
 ## Resultado
 
-**150 de 151 criterios pasan, también en el repaso completo sobre 9fcce42. 1 pendiente (F16-CA1, se comprueba mañana con el primer parte).**
+**151 de 152 criterios pasan (con F08-CA14, v1.3), también en el repaso completo sobre 9fcce42. 1 pendiente (F16-CA1, se comprueba mañana con el primer parte).**
 
 **Veredicto:** 16 features **Verificadas** y F16 **Aprobada** a falta del primer parte. Seguridad v2.1 sin Críticos ni Altos en FALLA: nada impide seguir en producción.
 
@@ -20,7 +20,7 @@
 | F05 Mi chimenea | 11 | 11 pasan | **Verificada** |
 | F06 Recuperar el código | 8 | 8 pasan (tras arreglo; confirmado en producción por Patricia) | **Verificada** |
 | F07 Apertura del 1/1 | 15 | 15 pasan | **Verificada** |
-| F08 PDF | 14 | 14 pasan (tras arreglo de texto) | **Verificada** |
+| F08 PDF | 15 | 15 pasan (CA14 añadido por D29) | **Verificada** |
 | F09 Correos | 9 | 9 pasan | **Verificada** |
 | F10 Idiomas | 7 | 7 pasan | **Verificada** |
 | F11 Privacidad | 7 | 7 pasan | **Verificada** |
@@ -61,3 +61,10 @@ F02 (mensaje a la vista), F11-CA1 (dónde se enlaza la política), F11-CA5 (un e
 - Entrega real de correos: Resend no se llamó en las pruebas. La entrega real solo está comprobada con la recuperación del código (Patricia, 26/12) y con las pruebas de los días anteriores.
 - Las tareas programadas de Vercel (11:00 UTC) y de Supabase se comprobaron por su configuración y por la ejecución de la ruta, no esperando a que salten solas. La de borrado sí consta como ejecutada cada hora en producción.
 - Navegadores probados: Chromium (ordenador y móvil emulado). No Safari real.
+
+## Repaso v1.3 · PDF fiel (D29)
+
+- **Commit probado:** 9a79636. F08 v1.1 añade F08-CA14 (la portada y cada deseo muestran los sobres como se eligieron).
+- **Local:** 7 PDF (6 paredes, ES y EN, todas las combinaciones de sobre) revisados a ojo contra la escena de la web; g5 29/29 PASA. Guion: `tests/verificacion/pdf-paredes.tsx`.
+- **Producción:** chimenea temporal (prueba-pdf@example.com) creada por SQL, PDF descargado (200, 4 páginas, ES y EN) y borrada; base verificada a 0. Se arregló el ancho de la etiqueta de la cesta en inglés.
+- **Seguridad:** el cambio no lee ni guarda datos nuevos; el servidor descarga además las fuentes Fraunces e Inter de Google Fonts, igual que ya hacía con Cormorant. Si fallan, el PDF sale con la fuente de reserva.

@@ -5,7 +5,7 @@
 | Versión | 1.1 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO (1.0: D18; 1.1: D29) |
-| Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D15 · F07 v1.0 · código en main (fb904bb) |
+| Se basa en | mvp.md v1.2 · backlog.md v1.5 · decision-log D1-D29 · F07 v1.0 · código en main (9a79636) |
 | Restricciones que le afectan | R1 sin cuentas (solo con el código) · RN2 solo desde la apertura · RN6 borrado el 31/01/2027 |
 
 > **Ficha a posteriori.** Describe lo que hace hoy el código publicado. Lo que no hace bien está en «Abierto».

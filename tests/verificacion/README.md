@@ -9,3 +9,7 @@ Prueban cada criterio de aceptación de `docs/features/` contra una **copia loca
 5. `node g1.js`, `g1b.js`, `g2.js`, `g3.js`, `g3b.js`, `g4.js`, `g4b.js`, `g5.js` (Playwright). Cada línea dice PASA o FALLA con su evidencia.
 
 Resultados y evidencias: `docs/quality/F*-verificacion.md` e `docs/quality/informe-verificacion.md`.
+
+## PDF con las 6 paredes (D29)
+
+`pdf-paredes.tsx` genera 7 PDF en `/tmp/pdf-paredes/` para revisarlos a ojo. Como `src/lib/pdf.tsx` importa `server-only`, se lanza con un tsconfig que lo mapea a un archivo vacío: `{"extends": "<repo>/tsconfig.json", "compilerOptions": {"baseUrl": "<repo>", "paths": {"@/*": ["./src/*"], "server-only": ["/tmp/empty.ts"]}}}` y `npx tsx --tsconfig ese.json tests/verificacion/pdf-paredes.tsx`.
