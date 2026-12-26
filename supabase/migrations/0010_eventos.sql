@@ -190,3 +190,14 @@ begin
 end $$;
 revoke execute on function public.marcar_avisos(text,text[]) from public, authenticated;
 grant execute on function public.marcar_avisos(text,text[]) to anon;
+
+-- Diario de lanzamiento de Patricia (lo rellena ella desde el editor SQL): sirve para cruzar sus
+-- acciones con los picos de eventos y practicar SQL. Sin datos personales de nadie.
+create table if not exists public.diario (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  accion text not null check (char_length(accion) between 1 and 300),
+  canal text
+);
+alter table public.diario enable row level security;
+revoke all on public.diario from public, anon, authenticated;
