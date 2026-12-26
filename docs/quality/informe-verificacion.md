@@ -2,7 +2,7 @@
 
 - **Versión:** 1.2 · **Fecha:** 26/12/2026 · **Estado:** APROBADO (D23)
 - **Commit probado:** 9fcce42 (main, publicado en producción). La v1.0 probó c7e7f8d.
-- **Se basa en:** fichas de `docs/features/` (F07 y F08 v1.0 aprobadas; el resto v1.0 aprobadas el 26/12, D21), `docs/tech/data-model.md` v1.0, `docs/quality/seguridad.md` v2.1 (repaso de los cambios, sin hallazgos críticos, altos ni medios) y las verificaciones `docs/quality/F*-verificacion.md`.
+- **Se basa en:** fichas de `docs/features/` (F07 y F08 v1.0 aprobadas; el resto v1.0 aprobadas el 26/12, D21; F09 v1.1 y F18 v1.2 con las tandas de D24), `docs/tech/data-model.md` v1.1, `docs/quality/seguridad.md` v2.1 (repaso de los cambios, sin hallazgos críticos, altos ni medios) y las verificaciones `docs/quality/F*-verificacion.md`.
 - **Cómo se probó:** copia local de la base real (mismas migraciones; se comprobó que columnas y funciones coinciden con producción) y la web compilada, con Playwright. Para el 1 de enero, el 30/12 y el 31/12 se movió el reloj del servidor y del navegador. Los correos se capturaron sin enviarlos. En producción no se creó ningún dato de prueba.
 
 ## Resultado

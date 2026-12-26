@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 26/12/2026 |
 | Estado | APROBADO |
-| Se basa en | problem.md v1.0 · decision-log.md (D1-D3) |
+| Se basa en | problem.md v1.0 · decision-log.md (D1-D24) |
 | Restricciones que le afectan | R1 a R5 |
 
 > **Documentación a posteriori.** El producto ya está construido y publicado en chimeneadedeseos.app. Este documento describe lo construido con el método de Product Builder. Por eso las features figuran como «Construida» y no como «Propuesta», que es como nacerían en un proyecto nuevo. Ninguna está «Verificada»: hubo pruebas de punta a punta, pero no hay criterios de aceptación escritos contra los que verificar.
@@ -50,7 +50,7 @@ Tomados de problem.md: resolver P1 (reunir y conservar los deseos) apoyándose e
 | --- | --- | --- |
 | Now (construido) | F01 a F16 y F18 (recordatorio del 30/12) | Lanzamiento 27-28/12, empujón final antes de las campanadas y apertura el 1/1 |
 | Next (enero 2027) | Resumen anónimo de la personalización antes del borrado; entrevistas; actualizar problema con datos | Aprender antes de que R2 borre los datos |
-| Later (edición 2028) | Lanzar antes; F19 doble confirmación de novedades (Patricia, 26/12: el año que viene); F20 Cloudflare Turnstile solo si la vigilancia ve spam o saturación (Patricia, 26/12); responder como hola@ | Dependen de lo que digan los datos de 2027 |
+| Later (edición 2028) | Lanzar antes; F19 doble confirmación de novedades (Patricia, 26/12: el año que viene); F20 Cloudflare Turnstile solo si la vigilancia ve spam o saturación (Patricia, 26/12); responder como hola@; F21 huella de códigos con sal (D8, D12); F22 ajustes menores de la base (auditoría 26/12) | Dependen de lo que digan los datos de 2027 |
 | Fuera, sin fecha | Borrar un sobre ya dejado (D: Patricia, 25/12); Buy Me a Coffee (descartado, 25/12); cifrar los deseos (decidido no cifrar, 25/12) | Decisiones vigentes |
 
 ## 6. PRD breve
@@ -79,7 +79,7 @@ Tomados de problem.md: resolver P1 (reunir y conservar los deseos) apoyándose e
 | --- | --- | --- | --- |
 | DU1 | ¿Se valora el PDF? | % de quien lee todo que lo descarga | F08 |
 | DU2 | ¿Juega la gente con la personalización? | % de sobres personalizados | F03 |
-| DU3 | ¿Bastan 100 correos al día de Resend? | Parte diario de salud | F09 |
+| DU3 | ¿Bastan 100 correos al día de Resend? (mitigada con D24: tandas de 50 y 40) | Parte diario de salud | F09 |
 
 ## 7. Features (resumen)
 
@@ -122,5 +122,6 @@ Además: personalización anónima por sobre y chimenea (tabla configuraciones) 
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta: documentación a posteriori de lo construido |
-| 1.0 | 26/12/2026 | Aprobado por Patricia (D5, D6) |
 | 0.2 | 26/12/2026 | F18 pasa a Now y se construye (correo del 30/12 a dueñas con la chimenea cerrada, sin las creadas en las últimas 24 h; commits 74014fc y 230684b). F19 y F20 se quedan en Later con el criterio de Patricia |
+| 1.0 | 26/12/2026 | Aprobado por Patricia (D5, D6) |
+| 1.1 | 26/12/2026 | RN8 con las tandas de D24; F21 y F22 en Later; DU3 mitigada por D24 (revisión de coherencia) |
