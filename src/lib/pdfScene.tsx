@@ -337,6 +337,7 @@ function shelfEnvelope(s: Sobre, i: number, bottom: number) {
 export function PdfScene({ wall, sobres, lang, f, width }: { wall: Wall; sobres: Sobre[]; lang: Lang; f: PdfFonts; width: number }) {
   const shelf = sobres.slice(0, 12), basket = sobres.slice(12);
   const tag = basket.length === 1 ? tr(lang, 'cesta1') : tr(lang, 'cestaN', { n: basket.length });
+  const tw = tag.length * 11; // ancho aproximado del texto de la etiqueta (Cormorant cursiva, 20)
   const b1 = basket[0] ? COLORS[basket[0].color]?.hex : null, b2 = basket[1] ? COLORS[basket[1].color]?.hex : null;
   return (
     <Svg width={width} height={(width * H) / W} viewBox={`0 0 ${W} ${H}`}>
@@ -412,8 +413,8 @@ export function PdfScene({ wall, sobres, lang, f, width }: { wall: Wall; sobres:
           </G>
           <G transform="translate(1000 700) rotate(-4)">
             <Path d="M-62 -2 Q-68 20 -60 44" fill="none" stroke="#c9a24a" strokeWidth={1.5} />
-            <Path d={`M${-tag.length * 10 - 34} -20 L-12 -20 L-12 14 L${-tag.length * 10 - 34} 14 L${-tag.length * 10 - 46} -3 Z`} fill="#f5ecdc" transform="translate(12 0)" />
-            <Circle cx={-tag.length * 10 - 25} cy={-3} r={2.5} fill="#c9a24a" />
+            <Path d={`M${-tw - 30} -20 L0 -20 L0 14 L${-tw - 30} 14 L${-tw - 42} -3 Z`} fill="#f5ecdc" />
+            <Circle cx={-tw - 31} cy={-3} r={2.5} fill="#c9a24a" />
             <Text x={-12} y={4} textAnchor="end" fill="#3a2a1c" style={{ fontFamily: f.serif, fontSize: 20, fontStyle: 'italic', fontWeight: 500 }}>{tag}</Text>
           </G>
         </G>

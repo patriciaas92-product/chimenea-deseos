@@ -29,3 +29,7 @@
 ## 26/12/2026 · PDF fiel (D29)
 
 Generados en local 7 PDF (6 paredes, ES y EN, 12-14 sobres con todas las combinaciones de forma, tamaño, color, acabado y lacre). Portada y sobres revisados a ojo contra la escena de la web (capturas en /mnt/project-files/chimenea/diseno/pdf-fiel-*.png). g5: 29/29 PASA tras el cambio. F08-CA14 PASA.
+
+## 26/12/2026 · PDF fiel en producción
+
+Chimenea temporal (pared fiesta, 14 sobres variados, prueba-pdf@example.com) creada por SQL y borrada después; base verificada a 0. POST /api/pdf: 200 en 2,6 s (ES) y 1,3 s (EN), 4 páginas, Fraunces incrustada (letras de la guirnalda). Arreglado el ancho de la etiqueta de la cesta, que se quedaba corto en inglés. Captura: /mnt/project-files/chimenea/verificacion/pdf-fiel-produccion.png.
