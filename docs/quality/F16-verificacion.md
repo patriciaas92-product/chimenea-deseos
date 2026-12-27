@@ -7,8 +7,8 @@
 
 | Criterio | Resultado | Evidencia |
 | --- | --- | --- |
-| F16-CA1 | PENDIENTE | Pendiente: la tarea «Vigilancia diaria» está activa (12:47 Canarias, del 27/12 al 05/01). Se comprueba con el primer parte, mañana. |
+| F16-CA1 | PASA | Primer parte publicado en el hilo el 27/12 a las 12:49 Canarias: alertas, cifras del día y totales frente a las hipótesis, solo cifras (sin correos, nombres, enlaces ni deseos). |
 | F16-CA2 | PASA | Configuración de la tarea revisada: alerta con correo_error, más de 20 límites, más de 80 correos y errores repetidos en Vercel. |
 | F16-CA3 | PASA | La tarea solo cuenta; añadida la regla expresa «el parte no incluye correos, nombres, enlaces ni textos» (26/12). |
 
-**Pendiente:** F16-CA1 se marca cuando llegue el primer parte (27/12, 12:47 Canarias).
+**F16-CA1 comprobado** con el primer parte (27/12, 12:49 Canarias).
