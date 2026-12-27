@@ -24,3 +24,5 @@
 | F03-CA14 | PASA | URL tras «Crea la tuya»: / |
 
 **Nota 26/12 17:55 (D33, F03 v1.1):** pantalla de gracias tras dejar el sobre. Repetidas en local g1b (35/35, F03-CA4 nuevo: panel de gracias sin formulario, «Crea la tuya», «Dejar otro sobre» vuelve al formulario con el contador; F03-CA14 sigue contando «tras_sobre»), g1 (13/13) y g3b (12 PASA + F11-CA6, que solo se comprueba en producción). Capturas en ordenador y en iPhone 13.
+
+**Nota 27/12 (D36, F03 v1.2):** «Crea la tuya» abre directo el formulario. En local: abre «Paso 1 de 2» sin pasar por la portada, visitas a portada +0, crear_inicio +1 con el canal conservado (wa), crear_ok tras_sobre +1. g1b 35/35 y g1 13/13.

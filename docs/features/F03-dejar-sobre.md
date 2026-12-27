@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.1 |
+| Versión | 1.2 |
 | Fecha | 26/12/2026 |
-| Estado | APROBADO (1.0: D21; 1.1: D33) |
-| Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19, D33 · data-model v1.0 · F01 · código en main (becd297) |
+| Estado | APROBADO (1.0: D21; 1.1: D33; 1.2: D36) |
+| Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19, D33, D36 · data-model v1.0 · F01 · código en main (becd297) |
 | Restricciones que le afectan | R1 sin cuentas (quien deja el sobre no se registra ni da su correo) · RN1 25 sobres · RN3 nombres ocultos · RN4 500 caracteres · RN5 no se borra |
 
 > **Ficha a posteriori.** Describe lo que hace hoy el código publicado. Lo que no hace bien está en «Abierto».
@@ -53,7 +53,7 @@ Resuelve **P1** (los deseos quedan juntos en un solo sitio) y es la métrica de 
 | F03-CA11 | Con más de 15 sobres al día a la misma chimenea (D20), o 30 por hora desde la misma conexión, entonces ve «Demasiados intentos seguidos…» | Sistema |
 | F03-CA12 | Si el campo para robots viene relleno o se envía en menos de 2 segundos, se rechaza. Con el reloj adelantado, una persona real sí puede (D19) | Sistema |
 | F03-CA13 | Cuando otra persona abre el enlace, ve el sobre en la repisa con su aspecto pero sin nombre | Pantalla + sistema |
-| F03-CA14 | Quien deja un sobre y después crea su chimenea desde el aviso queda contada como «tras_sobre» (F01-CA14) | Sistema |
+| F03-CA14 | Quien deja un sobre y después crea su chimenea desde el aviso queda contada como «tras_sobre» (F01-CA14) . «Crea la tuya» abre directamente el formulario de crear (sin pasar por la portada ni contar como visita a ella; D36) | Pantalla + sistema |
 
 ## 5. Estados y textos
 
@@ -107,4 +107,5 @@ Necesita F01. Correos @example.com, borrado después.
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
+| 1.2 | 27/12/2026 | «Crea la tuya» lleva directo al formulario de crear, sin portada (D36) |
 | 1.1 | 26/12/2026 | Pantalla de gracias tras dejar el sobre en vez del aviso pequeño (D33, feedback de una beta tester) |

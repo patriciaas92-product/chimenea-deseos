@@ -130,7 +130,7 @@ export function Visit() {
             <p className="lead">{t('graciasLead', { name: ch.owner_name })}</p>
             <div className="preview" aria-hidden="true"><Envelope e={look} scale={1.4} /></div>
             <p className="lead" style={{ marginTop: 18 }}>{t('graciasTuya')}</p>
-            <Link className="btn block" href="/" style={{ marginTop: 14 }}>{t('creaLaTuya')}</Link>
+            <Link className="btn block" href="/?crear=1" style={{ marginTop: 14 }}>{t('creaLaTuya')}</Link>
             <button type="button" className="btn-ghost" style={{ width: '100%', marginTop: 10 }} onClick={() => setSent(null)}>{t('otroSobre')}</button>
             <Footer />
           </div>

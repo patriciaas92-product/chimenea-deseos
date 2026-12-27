@@ -89,12 +89,14 @@ const mails = () => fs.existsSync('/tmp/v/mails.jsonl') ? fs.readFileSync('/tmp/
   await p.locator('#de').fill('Kike'); await p.locator('#deseo').fill('Salud'); await p.waitForTimeout(2100);
   await p.getByRole('button', { name: /Dejar mi sobre en la repisa/ }).click(); await p.waitForTimeout(1200);
   await p.getByRole('link', { name: 'Crea la tuya' }).first().click().catch(() => p.getByRole('button', { name: 'Crea la tuya' }).first().click());
-  await p.waitForTimeout(1000);
-  await p.getByRole('button', { name: /Crear mi chimenea/i }).first().click();
+  const port0 = +sql(`select count(*) from eventos where tipo='portada'`), ini0 = +sql(`select count(*) from eventos where tipo='crear_inicio'`);
+  await p.waitForTimeout(1500);
+  const directoForm = (await p.locator('#nombre').count()) === 1 && !p.url().includes('crear=1');
+  const port1 = +sql(`select count(*) from eventos where tipo='portada'`), ini1 = +sql(`select count(*) from eventos where tipo='crear_inicio'`);
   const ev0 = +sql(`select count(*) from eventos where tipo='crear_ok' and dato='tras_sobre'`);
   await p.locator('#nombre').fill('Kike'); await p.locator('#correo').fill(`kike${Date.now()}@example.com`); await p.waitForTimeout(2100);
   await p.getByRole('button', { name: /Encender mi chimenea/i }).click(); await p.waitForTimeout(1500);
-  rec('F03-CA14', +sql(`select count(*) from eventos where tipo='crear_ok' and dato='tras_sobre'`) === ev0 + 1, `URL tras «Crea la tuya»: ${p.url().replace(B, '')}`);
+  rec('F03-CA14', directoForm && port1 === port0 && ini1 <= ini0 + 1 && +sql(`select count(*) from eventos where tipo='crear_ok' and dato='tras_sobre'`) === ev0 + 1, `«Crea la tuya» abre directo el formulario (sin pasar por la portada): ${directoForm}; visitas a portada +${port1 - port0}; crear_inicio +${ini1 - ini0} (una vez por sesión); crear_ok tras_sobre +1`);
   await ctx.close();
   // ---------- F05 ----------
   resetLimits(); ctx = await newCtx(); p = await ctx.newPage();

@@ -49,8 +49,25 @@ export function Home() {
   useEffect(() => {
     t0.current = Date.now();
   }, []);
+  // «Crea la tuya» (tras dejar un sobre) entra directo al formulario con /?crear=1: sin pasar por la portada
+  // ni contar como visita a ella, para que «portada → crear» mida solo a quien llega de fuera.
+  const directo = useRef(false);
   useEffect(() => {
-    if (apagada !== null) trackOnce(apagada ? 'apagada' : 'portada', apagada ? 'apagada' : 'portada');
+    try {
+      const u = new URL(window.location.href);
+      if (u.searchParams.get('crear') !== '1') return;
+      directo.current = true;
+      u.searchParams.delete('crear');
+      window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+      trackOnce('crear-inicio', 'crear_inicio');
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStep('crear');
+    } catch {}
+  }, []);
+  useEffect(() => {
+    if (apagada === null) return;
+    if (apagada) trackOnce('apagada', 'apagada');
+    else if (!directo.current) trackOnce('portada', 'portada');
   }, [apagada]);
 
   const crear = async (ev: React.FormEvent) => {
