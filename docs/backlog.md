@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.6 |
-| Fecha | 26/12/2026 |
+| Versión | 1.7 |
+| Fecha | 27/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 |
 
@@ -52,6 +52,7 @@ F01 a F16 (todas construidas). Dependencias principales: F03 y F05 dependen de F
 | F21 | Huella de códigos con sal (HMAC) y validación propia en anular_novedades y limite | Seguridad, D8 y D12 |
 | F22 | Ajustes menores de la base: índice en limites (k, at), índice en recuperaciones.chimenea_id y CHECK de longitud en suscriptores.email | Avisos de la auditoría del 26/12; esperar a tener un Supabase de pruebas (Patricia, 26/12) |
 | F20 | Cloudflare Turnstile | Solo si la vigilancia detecta spam o saturación (Patricia, 26/12) |
+| F23 | Repisa con los sobres más recientes: a partir del 13.º, el nuevo se coloca en la repisa y el más antiguo pasa a la cesta, para que quien deja su sobre lo vea en la estantería (Propuesta) | Idea de Patricia (27/12): que los nuevos caigan en la cesta queda feo. Duda abierta: el 1 de enero, ¿las 12 uvas son los 12 primeros sobres o los 12 que estén en la repisa? Afecta también a F07 (orden de apertura), F08 (PDF) y las imágenes de compartir |
 
 ## Fuera del backlog
 
@@ -59,6 +60,7 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 
 ## Historial
 
+- v1.7 (27/12/2026): F23 en Later, idea de Patricia para 2028 (repisa con los más recientes), con su duda abierta.
 - v1.6 (26/12/2026): idea para 2028: botón «Quitar este sobre» para la dueña (D31; este año se hace a mano por correo).
 - v1.5 (26/12/2026): F08 sigue Verificada con su ficha v1.1 (PDF fiel, D29); solo cambia la referencia.
 - v1.4 (26/12/2026): F22 en Later (avisos menores de la auditoría de la base, para 2028).
