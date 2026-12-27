@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLang } from './Lang';
 import { track } from '@/lib/track';
 
@@ -58,22 +58,34 @@ export function Share({ link, slug }: { link: string; slug: string }) {
 
   const image = (kind: 'historia' | 'imagen') => fetch(`/c/${slug}/${kind}?lang=${lang}`).then((r) => r.blob());
 
+  // La imagen de la historia se prepara al abrir la pantalla. En iPhone, el menú de compartir solo se abre
+  // si se llama justo al pulsar; si antes hay que esperar a generar la imagen, Safari lo bloquea y acabábamos descargándola.
+  const storyFile = useRef<Promise<File> | null>(null);
+  const [storyReady, setStoryReady] = useState<File | null>(null);
+  useEffect(() => {
+    const p = image('historia').then((b) => new File([b], t('archivoHistoria'), { type: 'image/png' }));
+    storyFile.current = p;
+    p.then(setStoryReady).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug, lang]);
+
   const story = async () => {
     track('compartir', 'historia');
-    const ok = await copy('ig');
-    const blob = await image('historia');
-    const file = new File([blob], t('archivoHistoria'), { type: 'image/png' });
-    if (navigator.canShare?.({ files: [file] })) {
+    const copied = copy('ig'); // se lanza dentro del mismo toque, sin esperar
+    const file = storyReady;
+    if (file && navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({ files: [file] });
-        setNote(ok ? t('notaHistoriaCopiado') : t('notaHistoria'));
+        setNote((await copied) ? t('notaHistoriaCopiado') : t('notaHistoria'));
         return;
-      } catch {
-        /* cancelado: seguimos con la descarga */
+      } catch (e) {
+        if ((e as Error)?.name === 'AbortError') return; // la persona cerró el menú: no descargamos nada
       }
     }
-    download(blob, t('archivoHistoria'));
-    setNote(ok ? t('notaDescargadaCopiado') : t('notaDescargada'));
+    const f = file ?? (await storyFile.current) ?? null;
+    if (!f) return;
+    download(f, t('archivoHistoria'));
+    setNote((await copied) ? t('notaDescargadaCopiado') : t('notaDescargada'));
   };
 
   const post = async () => {

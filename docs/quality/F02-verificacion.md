@@ -23,3 +23,5 @@
 ## 26/12/2026 · Imágenes fieles (D32)
 
 Historia, cuadrada y vista previa generadas en local con las 6 paredes (ES y EN, 3 a 14 sobres) y por la ruta real de la web compilada (/c/[slug]/historia: 200 en 0,9 s). g2: 22/22 PASA. F02-CA11 PASA. Capturas: /mnt/project-files/chimenea/diseno/historias-fiel-6-paredes.png y cuadrada-y-vista-previa-fiel.png.
+
+**Nota 27/12 (F02, arreglo):** «Historia de Instagram o estado» a veces descargaba la imagen en iPhone: Safari solo abre el menú de compartir justo al tocar, y el botón esperaba antes a generar la imagen. Ahora la imagen se prepara al abrir la pantalla y, si se cierra el menú, no descarga. Simulado en local con el bloqueo de Safari (antes: descarga; ahora: abre el menú) y g2 22/22. Pendiente: confirmarlo Patricia en su iPhone.
