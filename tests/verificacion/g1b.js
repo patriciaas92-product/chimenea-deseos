@@ -53,18 +53,18 @@ const mails = () => fs.existsSync('/tmp/v/mails.jsonl') ? fs.readFileSync('/tmp/
   rec('F03-CA13', v.s === 200 && !vs.includes('Ana') && !vs.includes('luz') && /rosa|color/.test(vs), `respuesta pública: ${vs.slice(0, 160)}`);
   // CA8 llena + concurrencia
   const full = await crear('Rosa');
-  for (let i = 0; i < 24; i++) { if (i % 14 === 13) resetLimits(); await sobre(full.slug, 'P' + i, 'deseo ' + i); }
+  for (let i = 0; i < 29; i++) { if (i % 14 === 13) resetLimits(); await sobre(full.slug, 'P' + i, 'deseo ' + i); }
   resetLimits();
   const [x1, x2] = await Promise.all([sobre(full.slug, 'A', 'último A'), sobre(full.slug, 'B', 'último B')]);
   const n = sql(`select count(*) from sobres s join chimeneas c on c.id=s.chimenea_id where c.slug='${full.slug}'`);
   await p.goto(B + '/c/' + full.slug); await p.waitForTimeout(800); t = await txt(p);
-  rec('F03-CA8', n === '25' && [x1.s, x2.s].sort().join() === '200,409' && t.includes('Esta chimenea ya está llena') && t.includes('Rosa ya tiene sus 25 sobres esperando al 1 de enero. ¿Y si enciendes la tuya?'), `2 envíos simultáneos al 25.º: ${x1.s}/${x2.s} (${JSON.stringify([x1.j, x2.j])}); total ${n}`);
+  rec('F03-CA8', n === '30' && [x1.s, x2.s].sort().join() === '200,409' && t.includes('Esta chimenea ya está llena') && t.includes('Rosa ya tiene sus 30 sobres esperando al 1 de enero. ¿Y si enciendes la tuya?'), `2 envíos simultáneos al 30.º: ${x1.s}/${x2.s} (${JSON.stringify([x1.j, x2.j])}); total ${n}`);
   // texto del 25.º perdedor en pantalla: mock de respuesta llena
   await p.goto(B + '/c/' + c.slug); await p.waitForTimeout(600);
   await p.route('**/api/sobre', (r) => r.fulfill({ status: 409, contentType: 'application/json', body: '{"error":"llena"}' }));
   await p.locator('#de').fill('B'); await p.locator('#deseo').fill('hola'); await p.waitForTimeout(2100);
   await p.getByRole('button', { name: /Dejar mi sobre en la repisa/ }).click(); await p.waitForTimeout(600);
-  rec('F03-CA8b', (await txt(p)).includes('Esta chimenea ya está llena: tiene sus 25 sobres.'), 'mensaje para quien pierde la carrera del 25.º');
+  rec('F03-CA8b', (await txt(p)).includes('Esta chimenea ya está llena: tiene sus 30 sobres.'), 'mensaje para quien pierde la carrera del 30.º');
   await p.unroute('**/api/sobre');
   // CA9
   await p.goto(B + '/c/no-existe-zzzz'); await p.waitForTimeout(600); t = await txt(p);
@@ -140,7 +140,7 @@ const mails = () => fs.existsSync('/tmp/v/mails.jsonl') ? fs.readFileSync('/tmp/
   const ok15 = t.includes('¡12 uvas! 15 sobres') && t.includes('Los que no caben en la repisa esperan en la cesta.');
   await p.screenshot({ path: '/tmp/v/F05-15sobres.png' });
   await p.evaluate((c) => localStorage.setItem('chimenea-code', c), full.code); await p.goto(B + '/mi'); await p.waitForTimeout(1500); t = await txt(p);
-  rec('F05-CA5', ok15 && t.includes('Tu chimenea está llena: 25 sobres. ¡Enhorabuena!'), `15 sobres: ${ok15}; 25: ${t.includes('Tu chimenea está llena: 25 sobres')}`);
+  rec('F05-CA5', ok15 && t.includes('Tu chimenea está llena: 30 sobres. ¡Enhorabuena!'), `15 sobres: ${ok15}; 30: ${t.includes('Tu chimenea está llena: 30 sobres')}`);
   // CA10
   resetLimits(); const ipc = L.newIp(); const sc = [];
   for (let i = 0; i < 31; i++) sc.push((await api('/api/mi', { code: 'ZZZZ-9999' }, ipc)).s);

@@ -73,7 +73,7 @@ export type Chimenea = {
 };
 
 export const MAX_MSG = 500;
-export const MAX_SOBRES = 25;
+export const MAX_SOBRES = 30;
 export const MAX_NAME = 30;
 
 export const BRAND = {
