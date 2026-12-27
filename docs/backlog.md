@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.7 |
+| Versión | 1.8 |
 | Fecha | 27/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 |
@@ -31,7 +31,7 @@
 | F13 | Temporada cerrada y «Avísame» para 2028 ([ficha](features/F13-temporada-cerrada.md), aprobada) | Con pantalla | Should | Verificada ([informe](quality/informe-verificacion.md)) |
 | F14 | Opinión del 1 de enero con casilla para publicar ([ficha](features/F14-opinion.md), aprobada) | Con pantalla | Should | Verificada ([informe](quality/informe-verificacion.md)) |
 | F15 | Analítica anónima y panel privado de KPIs ([ficha](features/F15-analitica-panel.md), aprobada) | Medición | Should | Verificada ([informe](quality/informe-verificacion.md)) |
-| F16 | Vigilancia diaria de salud ([ficha](features/F16-vigilancia.md), aprobada) | Medición | Could | Aprobada |
+| F16 | Vigilancia diaria de salud ([ficha](features/F16-vigilancia.md), aprobada) | Medición | Could | Verificada ([informe](quality/informe-verificacion.md)) |
 | F18 | Recordatorio del 30/12 a las dueñas (sin las creadas en las últimas 24 h) ([ficha](features/F18-recordatorio.md), aprobada) | Correo | Should | Verificada ([informe](quality/informe-verificacion.md)) |
 
 ## Now
@@ -60,6 +60,7 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 
 ## Historial
 
+- v1.8 (27/12/2026): F16 Verificada con el primer parte diario (D35); ya están todas verificadas.
 - v1.7 (27/12/2026): F23 en Later, idea de Patricia para 2028 (repisa con los más recientes); las 12 uvas del 1/1 siguen siendo los 12 primeros.
 - v1.6 (26/12/2026): idea para 2028: botón «Quitar este sobre» para la dueña (D31; este año se hace a mano por correo).
 - v1.5 (26/12/2026): F08 sigue Verificada con su ficha v1.1 (PDF fiel, D29); solo cambia la referencia.
