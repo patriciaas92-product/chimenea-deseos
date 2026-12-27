@@ -53,7 +53,7 @@ Resuelve **P1** (los deseos quedan juntos en un solo sitio) y es la métrica de 
 | F03-CA11 | Con más de 15 sobres al día a la misma chimenea (D20), o 30 por hora desde la misma conexión, entonces ve «Demasiados intentos seguidos…» | Sistema |
 | F03-CA12 | Si el campo para robots viene relleno o se envía en menos de 2 segundos, se rechaza. Con el reloj adelantado, una persona real sí puede (D19) | Sistema |
 | F03-CA13 | Cuando otra persona abre el enlace, ve el sobre en la repisa con su aspecto pero sin nombre | Pantalla + sistema |
-| F03-CA14 | Quien deja un sobre y después crea su chimenea desde el aviso queda contada como «tras_sobre» (F01-CA14) . «Crea la tuya» abre directamente el formulario de crear (sin pasar por la portada ni contar como visita a ella; D36) | Pantalla + sistema |
+| F03-CA14 | Quien deja un sobre y después crea su chimenea desde el aviso queda contada como «tras_sobre» (F01-CA14). «Crea la tuya» abre directamente el formulario de crear (sin pasar por la portada ni contar como visita a ella; D36) | Pantalla + sistema |
 
 ## 5. Estados y textos
 
