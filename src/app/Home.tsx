@@ -6,7 +6,7 @@ import { Share } from '@/components/Share';
 import { Footer } from '@/components/Footer';
 import { Honeypot } from '@/components/Honeypot';
 import { Aviso, useTemporadaCerrada } from '@/components/Aviso';
-import { trackOnce, canal } from '@/lib/track';
+import { trackOnce, canal, guardarCanal } from '@/lib/track';
 import { Titulo, useLang } from '@/components/Lang';
 import type { Key } from '@/lib/i18n';
 import { WALLS, MAX_NAME, type Sobre, type Wall } from '@/lib/catalogo';
@@ -53,6 +53,7 @@ export function Home() {
   // ni contar como visita a ella, para que «portada → crear» mida solo a quien llega de fuera.
   const directo = useRef(false);
   useEffect(() => {
+    guardarCanal(); // ?d=… también en la portada (p. ej. ?d=li en el post de LinkedIn), antes de contar la visita
     try {
       const u = new URL(window.location.href);
       if (u.searchParams.get('crear') !== '1') return;

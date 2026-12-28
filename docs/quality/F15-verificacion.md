@@ -14,3 +14,5 @@
 | F15-CA5 | PASA | 35 de 35 contadores de eventos iguales a la consulta directa; chimeneas 90, sobres 6, con sobre 4, con 12: iguales en panel y base |
 
 **Nota 26/12 17:27 (bc7a913):** /p añade `utm_content` con el origen ya validado (web, correo, pdf u otro). Comprobado en local los 4 casos (302 con utm_content correcto y evento portfolio igual que antes) y en producción /p?o=pdf → utm_content=pdf.
+
+**Nota 28/12 (canal en la portada):** la portada lee `?d=` como ya hacían las chimeneas, y «li» (LinkedIn) es un canal nuevo en la web. En local: `/?d=wa` → portada y crear_inicio con canal «wa»; sin marca → «directo»; `?d=li` → vacío hasta aplicar la migración 0013, que añade «li» en la base. g1b 35/35.

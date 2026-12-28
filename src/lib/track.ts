@@ -1,6 +1,6 @@
 /** Analítica anónima desde el navegador: sin cookies ni identificadores. */
 
-export const CANALES = ['wa', 'ig', 'correo', 'copia', 'nativo'] as const;
+export const CANALES = ['wa', 'ig', 'correo', 'copia', 'nativo', 'li'] as const;
 
 /** Canal por el que llegó esta visita (marca ?d= del enlace compartido), guardado solo durante la sesión. */
 export function canal() {

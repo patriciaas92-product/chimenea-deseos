@@ -75,7 +75,7 @@ export function Panel() {
   const nombreCanal: Record<string, string> = { nativo: 'Compartir del móvil', historia: 'Historia de Instagram', whatsapp: 'WhatsApp', descargar: 'Descargar imagen', correo: 'Correo', copiar_enlace: 'Copiar enlace', mensaje: 'Copiar mensaje' };
   const pc = k.por_canal || {}, pd = k.por_disp || {};
   const canalesLlegada = Object.entries(pc).filter(([x]) => x.startsWith('visita:')).map(([x, v]) => [x.slice(7), v] as const).sort((a, b) => b[1] - a[1]);
-  const nombreLlegada: Record<string, string> = { wa: 'WhatsApp', ig: 'Historia de Instagram', correo: 'Correo', copia: 'Enlace copiado', nativo: 'Compartir del móvil (app sin identificar)', directo: 'Directo o sin marca' };
+  const nombreLlegada: Record<string, string> = { wa: 'WhatsApp', ig: 'Historia de Instagram', correo: 'Correo', copia: 'Enlace copiado', nativo: 'Compartir del móvil (app sin identificar)', li: 'LinkedIn', directo: 'Directo o sin marca' };
   const hoy = k.hoy || { correos: 0, correo_error: 0, limites: 0 };
   const horas = Array.from({ length: 24 }, (_, h) => (k.por_hora || []).find((x) => x.hora === h) || { hora: h, chimeneas: 0, sobres: 0 });
   const maxHora = Math.max(1, ...horas.map((h) => h.chimeneas + h.sobres));
