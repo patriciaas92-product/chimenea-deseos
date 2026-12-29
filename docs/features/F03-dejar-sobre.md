@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.2 |
-| Fecha | 26/12/2026 |
+| Versión | 1.3 |
+| Fecha | 29/12/2026 |
 | Estado | APROBADO (1.0: D21; 1.1: D33; 1.2: D36) |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19, D33, D36 · data-model v1.0 · F01 · código en main (becd297) |
-| Restricciones que le afectan | R1 sin cuentas (quien deja el sobre no se registra ni da su correo) · RN1 25 sobres · RN3 nombres ocultos · RN4 500 caracteres · RN5 no se borra |
+| Restricciones que le afectan | R1 sin cuentas (quien deja el sobre no se registra ni da su correo) · RN1 30 sobres · RN3 nombres ocultos · RN4 500 caracteres · RN5 no se borra |
 
 > **Ficha a posteriori.** Describe lo que hace hoy el código publicado. Lo que no hace bien está en «Abierto».
 
@@ -47,7 +47,7 @@ Resuelve **P1** (los deseos quedan juntos en un solo sitio) y es la métrica de 
 | F03-CA5 | Sin nombre o sin deseo, entonces ve «Escribe tu nombre y tu deseo para dejar el sobre.» | Pantalla |
 | F03-CA6 | Con un deseo de 501 caracteres enviado al servidor, entonces se rechaza y no se guarda nada | Sistema |
 | F03-CA7 | Con opciones que no existen (color «fucsia») enviadas al servidor, entonces se rechaza | Sistema |
-| F03-CA8 | Con 25 sobres, cuando entra alguien, entonces ve «Esta chimenea ya está llena» y «{nombre} ya tiene sus 25 sobres esperando al 1 de enero. ¿Y si enciendes la tuya?». Si dos personas envían el 25.º a la vez, solo entra uno y la otra ve «Esta chimenea ya está llena: tiene sus 25 sobres.» | Pantalla + sistema |
+| F03-CA8 | Con 30 sobres, cuando entra alguien, entonces ve «Esta chimenea ya está llena» y «{nombre} ya tiene sus 30 sobres esperando al 1 de enero. ¿Y si enciendes la tuya?». Si dos personas envían el 30.º a la vez, solo entra uno y la otra ve «Esta chimenea ya está llena: tiene sus 30 sobres.» | Pantalla + sistema |
 | F03-CA9 | Con un enlace que no existe, entonces ve «No encontramos esta chimenea» y «Revisa el enlace que te han enviado. O enciende la tuya.» | Pantalla |
 | F03-CA10 | Con la chimenea ya abierta, entonces ve «Esta chimenea ya se ha abierto» y no hay formulario. El servidor responde «cerrada» | Pantalla + sistema |
 | F03-CA11 | Con más de 15 sobres al día a la misma chimenea (D20), o 30 por hora desde la misma conexión, entonces ve «Demasiados intentos seguidos…» | Sistema |
@@ -64,7 +64,7 @@ Resuelve **P1** (los deseos quedan juntos en un solo sitio) y es la métrica de 
 | F03-EP3 | Enviando | «Dejando el sobre…» |
 | F03-EP4 | Enviado (D33) | Sustituye al formulario: «Sobre entregado» · «¡Gracias, {firma}!» · «Tu sobre ya está en la repisa de {nombre}. Lo abrirá el 1 de enero, sin saber hasta entonces que es tuyo.» · su sobre en grande · «¿Quieres que también te dejen deseos a ti?» · «Crea la tuya» (principal) · «Dejar otro sobre». En el móvil la página sube para ver caer el sobre |
 | F03-EP5 | Faltan datos | «Escribe tu nombre y tu deseo para dejar el sobre.» |
-| F03-EP6 | Llena | «Esta chimenea ya está llena» · «{nombre} ya tiene sus 25 sobres…» · «Crear mi chimenea» |
+| F03-EP6 | Llena | «Esta chimenea ya está llena» · «{nombre} ya tiene sus 30 sobres…» · «Crear mi chimenea» |
 | F03-EP7 | Ya abierta | «Esta chimenea ya se ha abierto» (ver F07-EP11) |
 | F03-EP8 | No existe | «No encontramos esta chimenea» · «Revisa el enlace que te han enviado. O enciende la tuya.» |
 | F03-EP9 | Error | «No hemos podido dejar tu sobre. Inténtalo de nuevo.» · Límite: «Demasiados intentos seguidos. Espera un rato y vuelve a probar.» |
@@ -109,3 +109,4 @@ Necesita F01. Correos @example.com, borrado después.
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
 | 1.2 | 27/12/2026 | «Crea la tuya» lleva directo al formulario de crear, sin portada (D36) |
 | 1.1 | 26/12/2026 | Pantalla de gracias tras dejar el sobre en vez del aviso pequeño (D33, feedback de una beta tester) |
+| 1.3 | 29/12/2026 | Tope de sobres de 25 a 30 (D37) |

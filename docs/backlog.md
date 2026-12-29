@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.8 |
-| Fecha | 27/12/2026 |
+| Versión | 1.9 |
+| Fecha | 29/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 |
 
@@ -19,7 +19,7 @@
 | F01 | Crear chimenea (nombre, pared, correo, código privado) ([ficha](features/F01-crear-chimenea.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
 | F02 | Compartir (móvil, WhatsApp, historia, imagen, correo, copiar) ([ficha](features/F02-compartir.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
 | F03 | Dejar un sobre personalizado (tamaño, forma, color, acabado, lacre; deseo de 500) ([ficha](features/F03-dejar-sobre.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
-| F04 | Escena de la chimenea (6 paredes, repisa de 12, cesta, máximo 25) ([ficha](features/F04-escena.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
+| F04 | Escena de la chimenea (6 paredes, repisa de 12, cesta, máximo 30) ([ficha](features/F04-escena.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
 | F05 | Mi chimenea: entrar con código, «N de 12 uvas», cambiar pared, nombres ocultos ([ficha](features/F05-mi-chimenea.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
 | F06 | Recuperar el código (enlace de un solo uso, 30 min) ([ficha](features/F06-recuperar-codigo.md), aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
 | F07 | Apertura del 1 de enero: campanadas, sobres uno a uno, cesta ([ficha](features/F07-apertura-1-enero.md) aprobada) | Con pantalla | Must | Verificada ([informe](quality/informe-verificacion.md)) |
@@ -74,3 +74,4 @@ Borrar un sobre ya dejado (decidido no); Buy Me a Coffee (descartado); cifrado d
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta inicial |
+| 1.9 | 29/12/2026 | F04/RN1: tope de 30 sobres (D37) |

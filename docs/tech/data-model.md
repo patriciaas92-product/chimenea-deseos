@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.1 |
-| Fecha | 26/12/2026 |
+| Versión | 1.2 |
+| Fecha | 29/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.0 · problem.md v1.0 · migraciones 0001-0011 |
 | Restricciones que le afectan | R1 a R5 (problem.md): sin cuentas, datos mínimos, borrado 31/01/2027 y 31/01/2028, deseos ocultos hasta el 1/1 |
@@ -37,7 +37,7 @@
 
 **T5 limites:** k (HMAC de la clave, nunca IP ni correo en claro) · at.
 
-**T7 eventos:** id · at · tipo · dato (`[a-z0-9_]`) · lang · canal (wa, ig, correo, copia, nativo, directo) · disp (movil, ordenador). Sin IP, cookie, correo ni id de chimenea.
+**T7 eventos:** id · at · tipo · dato (`[a-z0-9_]`) · lang · canal (wa, ig, correo, copia, nativo, directo, li) · disp (movil, ordenador). Sin IP, cookie, correo ni id de chimenea.
 
 **T8 configuraciones:** id · at · tipo (sobre, chimenea) · wall, size, shape, color, finish, seal, seal_color · distintos (0-10) · toques (0-200) · largo (0-600, caracteres; nunca el texto).
 
@@ -47,13 +47,13 @@
 
 ## 3. Relaciones
 
-- Una chimenea tiene de 0 a 25 sobres; al borrar la chimenea se borran sus sobres.
+- Una chimenea tiene de 0 a 30 sobres; al borrar la chimenea se borran sus sobres.
 - Una chimenea tiene de 0 a n recuperaciones; se borran con ella.
 - Un suscriptor puede venir de una chimenea (chimenea_slug, sin clave ajena, para que sobreviva al borrado del 31/01/2027).
 - T5 a T10 no se relacionan con nada, a propósito: así no se puede saber de quién son.
 
 ```
-chimeneas 1 ──< sobres (≤25)
+chimeneas 1 ──< sobres (≤30)
 chimeneas 1 ──< recuperaciones
 suscriptores ··· chimenea_slug (texto, sin clave)
 eventos · configuraciones · opiniones · diario · limites · app_config (sueltas)
@@ -63,7 +63,7 @@ eventos · configuraciones · opiniones · diario · limites · app_config (suel
 
 | Regla | Cómo |
 | --- | --- |
-| Máximo 25 sobres por chimenea, también con dos personas a la vez | dejar_sobre() bloquea la chimenea (`for update`) antes de contar |
+| Máximo 30 sobres por chimenea, también con dos personas a la vez | dejar_sobre() bloquea la chimenea (`for update`) antes de contar |
 | Deseos ocultos hasta el 1/1 00:00 en la zona de la dueña (RN) | abrir_chimenea() solo devuelve textos si `now() >= unlock_at(tz)` |
 | La vista pública no da textos ni nombres | ver_chimenea() devuelve solo el aspecto de los sobres |
 | Slug único | UNIQUE + reintento en el servidor |
@@ -100,7 +100,7 @@ Todo se guarda en UTC (`timestamptz`). Cada chimenea guarda su zona horaria (tz)
 
 ## 7. Datos de ejemplo
 
-No hay fichas que los definan. Para probar: una chimenea «Lucía» (vichy, Europe/Madrid) con 3 sobres de colores distintos, una con 25 sobres (límite) y una con unlock_override en el pasado. Siempre con correos @example.com y borradas antes de cualquier envío programado.
+No hay fichas que los definan. Para probar: una chimenea «Lucía» (vichy, Europe/Madrid) con 3 sobres de colores distintos, una con 30 sobres (límite) y una con unlock_override en el pasado. Siempre con correos @example.com y borradas antes de cualquier envío programado.
 
 ## 8. Medición
 
@@ -116,7 +116,7 @@ El código en claro · IP en claro (solo HMAC para límites y consentimiento) ·
 | --- | --- |
 | Deseos ocultos hasta el 1/1 | BD: abrir_chimenea |
 | Nombres ocultos en la vista pública | BD: ver_chimenea |
-| 25 sobres como máximo | BD: dejar_sobre (con bloqueo) |
+| 30 sobres como máximo | BD: dejar_sobre (con bloqueo) |
 | 500 caracteres | BD: CHECK + servidor |
 | No se puede borrar un sobre | No existe ninguna función que lo haga |
 | No se crean chimeneas desde el 1/1 | Servidor (410). No en BD: tras 0011 solo el servidor llama a crear_chimenea |
@@ -137,3 +137,4 @@ El código en claro · IP en claro (solo HMAC para límites y consentimiento) ·
 | 0.2 | 26/12/2026 | DP1 resuelta (D7) |
 | 1.0 | 26/12/2026 | Aprobado por Patricia (D13). Sin copia de seguridad (plan gratis): asumido para el MVP; si en 2028 hay cuentas, rehacer |
 | 1.1 | 26/12/2026 | Tras la auditoría de la base: nombradas las funciones auxiliares chimeneas_de_correo, kpis y registrar_config. Solo documentación, sin cambios en la base (Patricia, «vale») |
+| 1.2 | 29/12/2026 | Tope de 30 sobres en dejar_sobre y canal «li» en eventos (migraciones 0012 y 0013, aplicadas el 29/12; D37) |

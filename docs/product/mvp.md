@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.2 |
-| Fecha | 26/12/2026 |
+| Versión | 1.3 |
+| Fecha | 29/12/2026 |
 | Estado | APROBADO |
 | Se basa en | problem.md v1.0 · decision-log.md (D1-D24) |
 | Restricciones que le afectan | R1 a R5 |
@@ -62,7 +62,7 @@ Tomados de problem.md: resolver P1 (reunir y conservar los deseos) apoyándose e
 
 | ID | Regla | Origen |
 | --- | --- | --- |
-| RN1 | Máximo 25 sobres por chimenea: 12 en la repisa y el resto en la cesta | Patricia, 18/12 y 22/12 |
+| RN1 | Máximo 30 sobres por chimenea: 12 en la repisa y el resto en la cesta | Patricia, 18/12 y 22/12; 30 desde el 29/12 (D37) |
 | RN2 | Los sobres se abren el 1/1/2027 a las 00:00 en la zona horaria de la dueña | Patricia, 18/12 |
 | RN3 | Hasta el 1 de enero nadie ve los nombres; la vista pública no los muestra nunca, solo la dueña con su código | Patricia, 25/12 |
 | RN4 | El deseo tiene como máximo 500 caracteres | Patricia, 22/12 |
@@ -126,3 +126,4 @@ Además: personalización anónima por sobre y chimenea (tabla configuraciones) 
 | 1.0 | 26/12/2026 | Aprobado por Patricia (D5, D6) |
 | 1.2 | 26/12/2026 | RN8 con las tandas de D25; DU3 cerrada (D25) |
 | 1.1 | 26/12/2026 | RN8 con las tandas de D24; F21 y F22 en Later; DU3 mitigada por D24 (revisión de coherencia) |
+| 1.3 | 29/12/2026 | RN1: tope de 25 a 30 sobres (D37) |

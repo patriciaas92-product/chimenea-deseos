@@ -22,7 +22,7 @@
 
 - 10 tablas, las 10 del modelo, con sus campos, tipos, obligatoriedad y listas cerradas (CHECK). Ni una columna de más ni de menos.
 - Seguridad por filas activada en las 10, con 0 políticas. `anon` y `authenticated` no leen ninguna tabla ni ejecutan ninguna función; `service_role` ejecuta las 24. Las 23 funciones `SECURITY DEFINER` fijan `search_path`. 0 vistas.
-- Reglas del modelo presentes: slug único, 25 sobres con `for update`, cascada de sobres y recuperaciones, borrado por `purgar()` (pg_cron cada hora, activo).
+- Reglas del modelo presentes: slug único, 30 sobres con `for update`, cascada de sobres y recuperaciones, borrado por `purgar()` (pg_cron cada hora, activo).
 - Nada de lo que las restricciones excluyen: sin IP ni correo en claro en `limites` ni `eventos`; el código solo como huella.
 - Filas: 1 chimenea (prueba de Patricia), 1 sobre, 2 suscriptores (1 activo), 79 eventos, 2 configuraciones, 78 límites, 1 recuperación. Ninguna con `unlock_override`.
 - Clave de servicio en el código: solo en el servidor, por la variable `SUPABASE_SECRET_KEY` (desviación aceptada, D7).

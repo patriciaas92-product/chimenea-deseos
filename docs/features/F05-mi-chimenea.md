@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
-| Fecha | 26/12/2026 |
+| Versión | 1.1 |
+| Fecha | 29/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D19 · F01 · F07 v1.0 · código en main |
 | Restricciones que le afectan | R1 sin cuentas (se entra con el código) · RN3 nombres ocultos hasta el 1/1 · D9 código guardado en el navegador hasta «Salir» |
@@ -30,7 +30,7 @@ Sostiene **P2** (que la gente se anime): ver «7 de 12 uvas» empuja a pedir má
 
 | RN | Cómo se aplica aquí |
 | --- | --- |
-| RN1 | Muestra cuántos hay, con 12 en la repisa y el resto en la cesta, hasta 25 |
+| RN1 | Muestra cuántos hay, con 12 en la repisa y el resto en la cesta, hasta 30 |
 | RN3 | Antes del 1/1 la dueña no ve nombres ni textos, ni en pantalla ni en lo que llega del servidor |
 | D9 | El código se guarda en el navegador hasta pulsar «Salir». En el enlace del correo va tras «#», así no llega al servidor ni queda en registros |
 
@@ -42,7 +42,7 @@ Sostiene **P2** (que la gente se anime): ver «7 de 12 uvas» empuja a pedir má
 | F05-CA2 | Dado el enlace del correo, cuando lo abre, entonces entra sin escribir el código y el código desaparece de la barra de direcciones | Pantalla |
 | F05-CA3 | Dado que ya entró en ese navegador, cuando vuelve a /mi, entonces entra sola | Pantalla |
 | F05-CA4 | Con 3 sobres, entonces se encienden 3 de las 12 uvas y la escena muestra 3 sobres cerrados sin nombre | Pantalla |
-| F05-CA5 | Con 15 sobres, entonces ve «¡12 uvas! 15 sobres» y «Los que no caben en la repisa esperan en la cesta.» Con 25: «Tu chimenea está llena: 25 sobres. ¡Enhorabuena!» | Pantalla |
+| F05-CA5 | Con 15 sobres, entonces ve «¡12 uvas! 15 sobres» y «Los que no caben en la repisa esperan en la cesta.» Con 30: «Tu chimenea está llena: 30 sobres. ¡Enhorabuena!» | Pantalla |
 | F05-CA6 | Cuando pide los datos al servidor con su código antes del 1/1, entonces no recibe nombres ni textos | Sistema |
 | F05-CA7 | Cuando elige otra pared, entonces cambia al momento y se mantiene al volver. Si falla el guardado, vuelve la anterior | Pantalla + sistema |
 | F05-CA8 | Cuando pulsa «Salir de esta chimenea», entonces vuelve a la pantalla del código y al recargar no entra sola | Pantalla |
@@ -59,7 +59,7 @@ Sostiene **P2** (que la gente se anime): ver «7 de 12 uvas» empuja a pedir má
 | F05-EP3 | Código erróneo | «Ese código no corresponde a ninguna chimenea. Revísalo o pide uno nuevo abajo.» |
 | F05-EP4 | Límite | «Demasiados intentos seguidos. Espera un rato y vuelve a probar.» |
 | F05-EP5 | Sin sobres | «Tu chimenea» · «Todavía no hay sobres» |
-| F05-EP6 | Con sobres | «{n} de 12 uvas» · «¡12 uvas! {n} sobres» · «Los que no caben en la repisa esperan en la cesta.» · «Tu chimenea está llena: 25 sobres. ¡Enhorabuena!» |
+| F05-EP6 | Con sobres | «{n} de 12 uvas» · «¡12 uvas! {n} sobres» · «Los que no caben en la repisa esperan en la cesta.» · «Tu chimenea está llena: 30 sobres. ¡Enhorabuena!» |
 | F05-EP7 | Cuenta atrás | «Se abren en {tiempo}, el 1 de enero a las 00:00.» |
 | F05-EP8 | Resto | «Consigue más sobres» (F02) · «Papel de pared» · «Salir de esta chimenea» |
 
@@ -91,3 +91,4 @@ Necesita F01 y F03. Mismos datos de ejemplo que F07 («Lucía» con 3 sobres, «
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
+| 1.1 | 29/12/2026 | Tope de sobres de 25 a 30 (D37) |

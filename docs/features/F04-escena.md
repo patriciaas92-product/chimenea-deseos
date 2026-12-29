@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.0 |
-| Fecha | 26/12/2026 |
+| Versión | 1.1 |
+| Fecha | 29/12/2026 |
 | Estado | APROBADO |
 | Se basa en | mvp.md v1.0 · backlog.md v1.1 · decision-log D1-D20 · código en main |
-| Restricciones que le afectan | RN1 12 + cesta hasta 25 · RN3 nombres ocultos |
+| Restricciones que le afectan | RN1 12 + cesta hasta 30 · RN3 nombres ocultos |
 
 > **Ficha a posteriori.** Describe lo que hace hoy el código publicado.
 
@@ -22,7 +22,7 @@ Sostiene **P1** (más ilusión que un mensaje suelto) y **P2** (ganas de partici
 | --- | --- |
 | 6 paredes (madera, ladrillo, vichy rosa, rayas oliva, universo, fiesta) con su guirnalda «Feliz 2027» | Cambiar la pared (F01, F05) |
 | Fuego animado | Abrir sobres (F07) |
-| Repisa con 12 sobres y cesta con el resto, hasta 25 | |
+| Repisa con 12 sobres y cesta con el resto, hasta 30 | |
 | Cada sobre con su tamaño, forma, color, acabado y lacre | |
 | Placa con «La chimenea de {nombre}» | |
 | En el móvil, en dos filas | |
@@ -76,3 +76,4 @@ Chimeneas de prueba con 0, 5, 13 y 15 sobres, una por pared.
 | --- | --- | --- |
 | 0.1 | 26/12/2026 | Propuesta a posteriori desde el código publicado |
 | 1.0 | 26/12/2026 | Aprobada por Patricia (D21), tras la verificación |
+| 1.1 | 29/12/2026 | Tope de sobres de 25 a 30 (D37) |
