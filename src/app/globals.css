@@ -216,3 +216,16 @@ button.basket { cursor: pointer; }
 .pop { border-bottom: 1px solid rgba(201,162,74,.12); padding: 10px 0; }
 .pop p { margin: 0 0 4px; font-size: 14px; }
 .palerta { border-color: #d98a6a; background: rgba(217,138,106,.1); }
+
+/* ——— Encuesta del recorrido (/opina) ——— */
+.opina { align-items: flex-start; }
+.opina .card { width: min(560px, 100%); margin: 40px 0; }
+.opina-lista { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.opina-lista .pill { min-height: 48px; padding: 0 18px; border-radius: 2px; font-size: 15px; text-align: left; }
+.opina-pasos { list-style: none; margin: 14px 0 0; padding: 0; }
+.opina-pasos li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(201, 162, 74, .25); }
+.opina-pasos img { flex: none; width: 104px; height: 150px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 2px; }
+.opina-pasos h3 { margin: 0; font: 500 22px/1.15 var(--serif); color: var(--cream); }
+.opina-check { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); cursor: pointer; }
+.opina-check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--gold); }
+@media (max-width: 480px) { .opina .card { padding: 32px 20px; } .opina-pasos li { gap: 14px; } .opina-pasos .pill { padding: 0 12px; } }

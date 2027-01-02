@@ -5,7 +5,7 @@ import { BRAND } from '@/lib/catalogo';
 
 type S = { h: string; p: string[] };
 
-const UPDATED = { es: 'Última actualización: 26 de diciembre de 2026.', en: 'Last updated: 26 December 2026.' };
+const UPDATED = { es: 'Última actualización: 2 de enero de 2027.', en: 'Last updated: 2 January 2027.' };
 
 const ES: S[] = [
   { h: 'Quién es la responsable', p: [`La chimenea de deseos es un proyecto personal y sin ánimo de lucro de ${BRAND.name}. Para cualquier cosa sobre tus datos, escribe a ${BRAND.contact}.`] },
@@ -13,6 +13,7 @@ const ES: S[] = [
     'Si creas una chimenea: tu nombre, tu correo, la pared que eliges, tu idioma y tu zona horaria (para abrir los sobres a tu medianoche). Tu código privado no se guarda tal cual, solo una huella que sirve para comprobarlo.',
     'Si dejas un sobre: el nombre que firmas, tu deseo y cómo es tu sobre.',
     'Si dejas tu opinión el 1 de enero: el texto y, solo si marcas que se puede publicar, tu nombre y el texto que aceptaste. No se guarda tu correo ni se asocia a tu chimenea.',
+    'Si respondes a la encuesta de /opina: lo que marcas y el comentario que escribas, con las mismas reglas que la opinión. Es voluntaria.',
     'Si pulsas «Avísame» (sale a partir del 1 de enero): tu correo y tu idioma, para avisarte de la chimenea de 2028.',
     'Si marcas la casilla de próximos proyectos o pulsas «Avísame»: además, la fecha, el texto exacto que aceptaste, tu idioma, el navegador que usaste y una huella (no la dirección) de tu IP, para poder demostrar que diste tu permiso.',
     'Para frenar abusos guardamos, como mucho 48 horas, una huella de la IP y del correo. La huella es un código calculado con una clave secreta del servidor: es un dato seudonimizado, no la IP ni el correo tal cual.',
@@ -40,7 +41,7 @@ const ES: S[] = [
   { h: 'Cuánto tiempo', p: [
     'Las chimeneas, los sobres y los deseos se borran automáticamente el 31 de enero de 2027. Antes de esa fecha puedes descargar tus deseos en PDF. Después del borrado pueden quedar unos días en las copias de seguridad automáticas del proveedor, que no se consultan y caducan solas.',
     'Si marcaste la casilla de próximos proyectos o pulsaste «Avísame», tu nombre y tu correo no se borran el 31 de enero de 2027: los conservamos para ese fin hasta que te des de baja y, como máximo, hasta el 31 de enero de 2028, cuando se borran automáticamente.',
-    'Las opiniones del 1 de enero se conservan hasta el 31 de enero de 2028, cuando se borran automáticamente.',
+    'Las opiniones y las respuestas de la encuesta se conservan hasta el 31 de enero de 2028, cuando se borran automáticamente.',
   ] },
   { h: 'Cómo darte de baja', p: [`Si marcaste la casilla, en el correo de bienvenida tienes un enlace para darte de baja con un clic; si pulsaste «Avísame», lo tienes en el correo de confirmación, y lo tendrás en cualquier correo de novedades que te enviemos. También puedes escribir a ${BRAND.contact}. Al darte de baja borramos tu nombre y tu correo de la lista, con todas las veces que te hubieras apuntado. Solo guardamos, como prueba y hasta el 31 de enero de 2028, las fechas en que diste y retiraste tu permiso y el texto que aceptaste.`] },
   { h: 'Menores', p: ['Si tienes menos de 14 años, pide a tu madre, padre o tutor que cree la chimenea o deje el sobre por ti.'] },
@@ -54,6 +55,7 @@ const EN: S[] = [
     'If you create a fireplace: your name, your email, the wallpaper you choose, your language and your time zone (to open the envelopes at your midnight). Your private code is not stored as is, only a fingerprint used to check it.',
     'If you leave an envelope: the name you sign with, your wish and what your envelope looks like.',
     'If you leave your opinion on 1 January: the text and, only if you tick that it can be published, your name and the text you accepted. Your email is not stored and it is not linked to your fireplace.',
+    'If you answer the survey at /opina: the options you tap and any comment you write, under the same rules as the opinion. It is optional.',
     'If you tap «Let me know» (shown from 1 January): your email and language, to tell you about the 2028 fireplace.',
     'If you tick the upcoming projects box or tap «Let me know»: also the date, the exact text you accepted, your language, the browser you used and a fingerprint (not the address) of your IP, so we can prove you gave your permission.',
     'To stop abuse we keep, for up to 48 hours, a fingerprint of the IP and the email. A fingerprint is a code computed with a secret server key: it is pseudonymised data, not the IP or email itself.',
@@ -81,7 +83,7 @@ const EN: S[] = [
   { h: 'How long', p: [
     'Fireplaces, envelopes and wishes are deleted automatically on 31 January 2027. Before then you can download your wishes as a PDF. After deletion they may remain for a few days in the provider’s automatic backups, which are not accessed and expire on their own.',
     'If you ticked the upcoming projects box or tapped «Let me know», your name and email are not deleted on 31 January 2027: we keep them for that purpose until you unsubscribe and, at the latest, until 31 January 2028, when they are deleted automatically.',
-    'Opinions left on 1 January are kept until 31 January 2028, when they are deleted automatically.',
+    'Opinions and survey answers are kept until 31 January 2028, when they are deleted automatically.',
   ] },
   { h: 'How to unsubscribe', p: [`If you ticked the box, your welcome email has a one-click unsubscribe link; if you tapped «Let me know», it is in the confirmation email, and so will any news email we send you. You can also write to ${BRAND.contact}. When you unsubscribe we delete your name and email from the list, including every time you signed up. As proof, and until 31 January 2028, we only keep the dates you gave and withdrew your permission and the text you accepted.`] },
   { h: 'Children', p: ['If you are under 14, ask a parent or guardian to create the fireplace or leave the envelope for you.'] },
